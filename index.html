@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="palco" data-gc-tema-padrao="palco">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrooveClass Ferramentas</title>
+<meta name="description" content="Afinador, campo harmônico e trilha de estudos de baixo. Grátis, no navegador.">
+<link rel="icon" href="design-system/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Big+Shoulders+Display:wght@600..900&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/components.css">
+<script src="design-system/gc-tema.js"></script>
+<style>
+  
+  .hero{padding:var(--gc-s-8) 0 var(--gc-s-7);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--gc-s-6);align-items:end}
+  .hero img{width:100%;max-width:720px;height:auto}
+  .hero p{font-size:var(--gc-fs-lead);max-width:40ch;margin:0}
+  @media (max-width:820px){.hero{grid-template-columns:1fr}}
+  .lista{list-style:none;margin:0;padding:0;border-top:var(--gc-bw-heavy) solid var(--gc-rule)}
+  .lista li{border-bottom:1px solid var(--gc-rule-soft)}
+  .lista a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:var(--gc-s-5);align-items:center;padding:var(--gc-s-5) 0;color:var(--gc-text);text-decoration:none}
+  .lista a:hover .lista__t{color:var(--gc-accent)}
+  .lista__n{font:900 2.6rem/1 var(--gc-font-display);color:var(--gc-text-2)}
+  .lista__t{font:900 clamp(2rem,5vw,3.4rem)/1 var(--gc-font-display);text-transform:uppercase;transition:color var(--gc-dur-1)}
+  .lista__d{margin:6px 0 0;color:var(--gc-text-2);max-width:60ch}
+  .lista .gc-i{width:36px;height:36px}
+  @media (max-width:560px){.lista a{grid-template-columns:44px minmax(0,1fr)}.lista .gc-i{display:none}.lista__n{font-size:1.8rem}}
+  .rodape{padding:var(--gc-s-7) 0;color:var(--gc-text-2);font-size:.9rem}
+</style>
+</head>
+<body>
+<script src="design-system/icons.js"></script>
+<header class="gc-nav">
+  <div class="gc-wrap gc-nav__in">
+    <span class="gc-label gc-muted">Protótipo · nov/2026</span>
+    <nav class="gc-nav__links" aria-label="Seções">
+      <a href="ferramentas/afinador.html">Afinador</a>
+      <a href="ferramentas/acordes.html">Acordes</a>
+      <a href="ferramentas/exercicios.html">Exercícios</a>
+      <a href="roadmap/gerador.html">Roadmap</a>
+      <a href="design-system/index.html">Design system</a>
+    </nav>
+    <button class="gc-btn gc-btn--contorno gc-btn--sm" type="button" data-gc-tema>Tema</button>
+  </div>
+</header>
+<main class="gc-wrap">
+  <section class="hero">
+    <div>
+      <img class="logo-papel" src="design-system/logo-empilhado.svg" alt="GrooveClass">
+      <img class="logo-palco" src="design-system/logo-horizontal-palco.svg" alt="GrooveClass">
+    </div>
+    <p>Afine, entenda o tom da música e saiba o que estudar na semana que vem. De graça, no navegador, sem cadastro.</p>
+  </section>
+  <ol class="lista">
+    <li><a href="ferramentas/afinador.html"><span class="lista__n">01</span><div><span class="lista__t">Afinador</span><p class="lista__d">Pelo microfone. Baixo de 4, 5 e 6 cordas, drop D, meio tom abaixo, e modo harmônico para o B grave.</p></div><svg class="gc-i" aria-hidden="true"><use href="#gc-afinador"/></svg></a></li>
+    <li><a href="ferramentas/acordes.html"><span class="lista__n">02</span><div><span class="lista__t">Campo harmônico</span><p class="lista__d">Os acordes de qualquer tom desenhados no braço, com arpejo tocando e progressões de rock, blues, jazz e metal.</p></div><svg class="gc-i" aria-hidden="true"><use href="#gc-acordes"/></svg></a></li>
+    <li><a href="ferramentas/exercicios.html"><span class="lista__n">03</span><div><span class="lista__t">Primeiro contato</span><p class="lista__d">Onze exercícios para a primeira semana: mão direita alternada, um dedo por casa, 1-2-3-4, escala e a primeira levada, com metrônomo.</p></div><svg class="gc-i" aria-hidden="true"><use href="#gc-tab"/></svg></a></li>
+    <li><a href="roadmap/gerador.html"><span class="lista__n">04</span><div><span class="lista__t">Trilha de estudo</span><p class="lista__d">Seu nível, seu estilo, seu tempo. Sai a ordem dos módulos, os pré-requisitos e quanto tempo cada um leva.</p></div><svg class="gc-i" aria-hidden="true"><use href="#gc-trilha"/></svg></a></li>
+    <li><a href="design-system/index.html"><span class="lista__n">05</span><div><span class="lista__t">Design system</span><p class="lista__d">Tokens, componentes, logo e tom de voz. Para quem vai construir a plataforma.</p></div><svg class="gc-i" aria-hidden="true"><use href="#gc-nivel"/></svg></a></li>
+  </ol>
+  <p class="rodape">GrooveClass é um nome provisório: veja DECISOES.md antes de registrar domínio ou marca.</p>
+</main>
+</body>
+</html>

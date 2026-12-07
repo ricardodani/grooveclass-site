@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grooveclass.example/schemas/catalogo.schema.json",
+  "title": "Catálogo de conteúdo GrooveClass",
+  "description": "Modelo único para front-end, gerador de roadmap e backend. Um catálogo por família de instrumento; módulos referenciam instrumentos, nível, categoria, estilos e pré-requisitos por id estável. Ids nunca mudam depois de publicados (o progresso do aluno aponta para eles).",
+  "type": "object",
+  "required": ["versao", "atualizadoEm", "instrumentos", "niveis", "categorias", "estilos", "formatos", "modulos"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "versao": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "SemVer do catálogo. Major quando um id some ou muda de significado." },
+    "atualizadoEm": { "type": "string", "format": "date" },
+    "aviso": { "type": "string" },
+    "instrumentos": { "type": "array", "items": { "$ref": "#/$defs/instrumento" }, "minItems": 1 },
+    "niveis": { "type": "array", "items": { "$ref": "#/$defs/nivel" }, "minItems": 1 },
+    "categorias": { "type": "array", "items": { "$ref": "#/$defs/rotulo" } },
+    "estilos": { "type": "array", "items": { "$ref": "#/$defs/rotulo" } },
+    "formatos": { "type": "array", "items": { "$ref": "#/$defs/rotulo" } },
+    "modulos": { "type": "array", "items": { "$ref": "#/$defs/modulo" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "rotulo": {
+      "type": "object", "required": ["id", "nome"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "nome": { "type": "string" } }
+    },
+    "instrumento": {
+      "type": "object", "required": ["id", "nome", "familia"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Mesmo id usado em ferramentas/gc-musica.js (INSTRUMENTOS)." },
+        "nome": { "type": "string" },
+        "familia": { "type": "string", "description": "Agrupa variações (baixo 4/5/6 cordas = baixo)." },
+        "status": { "enum": ["ativo", "futuro"], "default": "ativo" }
+      }
+    },
+    "nivel": {
+      "type": "object", "required": ["n", "id", "nome", "saida"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "id": { "$ref": "#/$defs/id" },
+        "nome": { "type": "string", "description": "Nome de marca (Garagem, Ensaio, Palco, Estúdio, Turnê)." },
+        "equivale": { "type": "string", "description": "Nome comum (Iniciante, Básico...) para SEO e clareza." },
+        "saida": { "type": "string", "description": "Critério observável para sair do nível. Base da avaliação de nivelamento." }
+      }
+    },
+    "aula": {
+      "type": "object", "required": ["id", "titulo", "formato", "minutos"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "titulo": { "type": "string" },
+        "formato": { "enum": ["video", "pdf", "exercicio", "quiz", "ferramenta", "ao-vivo"] },
+        "minutos": { "type": "integer", "minimum": 1 },
+        "midia": { "type": "object", "description": "Preenchido pelo backend: provedor de vídeo, URL assinada, PDF etc.", "additionalProperties": true }
+      }
+    },
+    "modulo": {
+      "type": "object",
+      "required": ["id", "titulo", "resumo", "instrumentos", "nivel", "categoria", "estilos", "preRequisitos", "essencial", "ordem", "formatos", "duracao", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "titulo": { "type": "string", "maxLength": 80 },
+        "resumo": { "type": "string", "maxLength": 280 },
+        "instrumentos": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "description": "Ids de instrumento aos quais o módulo se aplica." },
+        "nivel": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "categoria": { "$ref": "#/$defs/id", "description": "Um id de categorias[]." },
+        "estilos": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Vazio = fundamento que serve a todos os estilos." },
+        "preRequisitos": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Módulos que precisam estar concluídos (ou dominados) antes. Nunca de nível maior. Sem ciclos." },
+        "essencial": { "type": "boolean", "description": "true = entra em toda trilha que passa por este nível." },
+        "ordem": { "type": "integer", "description": "Desempate na ordenação: menor vem antes, quando os pré-requisitos permitem." },
+        "formatos": { "type": "array", "items": { "type": "string" } },
+        "duracao": {
+          "type": "object", "required": ["conteudoMin", "praticaRecomendadaMin"],
+          "properties": {
+            "conteudoMin": { "type": "integer", "minimum": 0, "description": "Soma das aulas assistíveis/legíveis (sem ao vivo)." },
+            "praticaRecomendadaMin": { "type": "integer", "minimum": 0, "description": "Prática mínima para consolidar. Calibrar com dados reais de alunos." }
+          }
+        },
+        "habilidades": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "O que o aluno sabe fazer ao concluir. Usado no nivelamento e em recomendações." },
+        "ferramentas": { "type": "array", "items": { "enum": ["afinador", "acordes", "metronomo"] } },
+        "avaliacao": {
+          "type": "object", "required": ["tipo", "criterio"],
+          "properties": { "tipo": { "enum": ["quiz", "gravacao", "ao-vivo"] }, "criterio": { "type": "string" } }
+        },
+        "aulas": { "type": "array", "items": { "$ref": "#/$defs/aula" } },
+        "professor": { "type": "string" },
+        "status": { "enum": ["rascunho", "planejado", "publicado", "arquivado"] },
+        "versao": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "roadmap": {
+      "description": "Saída do gerador. O backend pode salvar como está e recalcular quando o catálogo mudar.",
+      "type": "object",
+      "required": ["entrada", "geradoEm", "catalogoVersao", "itens", "resumo"],
+      "properties": {
+        "entrada": {
+          "type": "object",
+          "required": ["instrumento", "nivelAtual", "nivelAlvo", "estilos", "minutosSemana"],
+          "properties": {
+            "instrumento": { "$ref": "#/$defs/id" },
+            "nivelAtual": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "nivelAlvo": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "estilos": { "type": "array", "items": { "$ref": "#/$defs/id" }, "maxItems": 3 },
+            "foco": { "enum": ["equilibrado", "tocar-logo", "base-solida"] },
+            "minutosSemana": { "type": "integer", "minimum": 30 },
+            "prazoSemanas": { "type": ["integer", "null"] },
+            "concluidos": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+            "incluir": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Módulos que o aluno pediu para revisar mesmo estando abaixo do nível dele." }
+          }
+        },
+        "geradoEm": { "type": "string", "format": "date-time" },
+        "catalogoVersao": { "type": "string" },
+        "itens": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["moduloId", "semanaInicio", "semanaFim", "motivo"],
+            "properties": {
+              "moduloId": { "$ref": "#/$defs/id" },
+              "semanaInicio": { "type": "integer", "minimum": 1 },
+              "semanaFim": { "type": "integer", "minimum": 1 },
+              "motivo": { "type": "string" },
+              "planejado": { "type": "boolean" }
+            }
+          }
+        },
+        "resumo": {
+          "type": "object",
+          "properties": { "semanas": { "type": "integer" }, "horas": { "type": "number" }, "modulos": { "type": "integer" }, "avisos": { "type": "array", "items": { "type": "string" } } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="papel" data-gc-tema-padrao="papel">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap de Estudos GrooveClass</title>
+<meta name="description" content="Monte sua trilha de estudos de baixo por nível, estilo e tempo disponível.">
+<link rel="icon" href="../design-system/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Big+Shoulders+Display:wght@600..900&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/components.css">
+<script src="../design-system/gc-tema.js"></script>
+<style>
+  
+  .top{padding:var(--gc-s-6) 0 var(--gc-s-5)}
+  .top p{margin:var(--gc-s-2) 0 0;color:var(--gc-text-2);max-width:60ch}
+  .layout{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:var(--gc-s-7);padding-bottom:var(--gc-s-8);align-items:start}
+  @media (max-width:960px){.layout{grid-template-columns:1fr;gap:var(--gc-s-6)}}
+  .form{display:grid;gap:var(--gc-s-5);position:sticky;top:84px}
+  @media (max-width:960px){.form{position:static}}
+  .form fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+  .form legend{padding:0;margin-bottom:8px}
+  .niveis{display:grid;gap:6px}
+  .niveis label{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:10px 12px;border:2px solid var(--gc-border-input);cursor:pointer;background:var(--gc-surface)}
+  .niveis input{position:absolute;opacity:0;pointer-events:none}
+  .niveis label small{grid-column:2;color:var(--gc-text-2);font-size:.85rem;line-height:1.35}
+  .niveis input:checked + label{border-color:var(--gc-text);box-shadow:inset 6px 0 0 var(--gc-accent)}
+  .niveis input:focus-visible + label{outline:3px solid var(--gc-focus);outline-offset:2px}
+  .estilos{display:flex;flex-wrap:wrap;gap:6px}
+  .estilos input{position:absolute;opacity:0;pointer-events:none}
+  .estilos label{min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border:2px solid var(--gc-border-input);cursor:pointer;font:700 .85rem/1 var(--gc-font-body);font-stretch:87.5%;background:var(--gc-surface)}
+  .estilos input:checked + label{background:var(--gc-text);color:var(--gc-bg);border-color:var(--gc-text)}
+  .estilos input:checked + label::before{content:"";width:8px;height:8px;background:var(--gc-accent-2)}
+  .estilos input:focus-visible + label{outline:3px solid var(--gc-focus);outline-offset:2px}
+  .estilos input:disabled + label{opacity:.45;cursor:not-allowed;border-style:dashed}
+  .tempo-v{font:900 2rem/1 var(--gc-font-display)}
+  .linkbtn{background:none;border:0;padding:0;color:var(--gc-link);text-decoration:underline;font:inherit;cursor:pointer;text-underline-offset:.2em}
+  dialog{border:var(--gc-bw-heavy) solid var(--gc-rule);background:var(--gc-bg);color:var(--gc-text);padding:var(--gc-s-6);max-width:560px;width:calc(100% - 32px);box-shadow:var(--gc-shadow-overlay)}
+  dialog::backdrop{background:rgb(22 19 15 / .6)}
+  dialog ol{padding-left:1.2em;display:grid;gap:var(--gc-s-4)}
+
+  /* resultado */
+  .placar{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:var(--gc-s-6);align-items:end;padding:var(--gc-s-5) var(--gc-s-5);background:var(--gc-inverse);color:var(--gc-on-inverse);position:relative;overflow:hidden}
+  .placar::after{content:"";position:absolute;right:-30px;top:-30px;width:280px;height:220px;color:var(--gc-raw-mostarda);opacity:.55;background-image:radial-gradient(currentColor 1.3px,transparent 1.6px);background-size:8px 8px;-webkit-mask-image:radial-gradient(circle at 70% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(circle at 70% 30%,#000 10%,transparent 70%);pointer-events:none}
+  .placar div{position:relative;z-index:1}
+  .placar b{display:block;font:900 clamp(2.6rem,6vw,4.4rem)/1 var(--gc-font-display)}
+  .placar span{font:700 .8rem/1.2 var(--gc-font-body);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .placar .acoes{justify-self:end;display:flex;gap:8px;flex-wrap:wrap}
+  .placar .gc-btn--contorno{--_fg:var(--gc-on-inverse);--_bd:var(--gc-on-inverse)}
+  .placar .gc-btn--contorno:hover{--_bg:var(--gc-on-inverse);--_fg:var(--gc-inverse)}
+  @media (max-width:640px){.placar{grid-template-columns:repeat(3,1fr)}.placar .acoes{grid-column:1/-1;justify-self:start}}
+  .avisos{display:grid;gap:8px;margin-top:var(--gc-s-4)}
+  .trilha{margin-top:var(--gc-s-5)}
+  .marco{display:flex;align-items:center;gap:var(--gc-s-3);padding:var(--gc-s-4) 0 var(--gc-s-3);border-top:var(--gc-bw-heavy) solid var(--gc-rule);margin-top:var(--gc-s-4)}
+  .marco:first-child{margin-top:0}
+  .marco p{margin:0;color:var(--gc-text-2);font-size:.92rem}
+  .item{display:grid;grid-template-columns:100px minmax(0,1fr) 150px;gap:var(--gc-s-4);padding:var(--gc-s-3) 0;border-bottom:1px solid var(--gc-rule-soft);align-items:start}
+  .item__sem{font:700 .85rem/1.3 var(--gc-font-mono);padding-top:3px;white-space:nowrap}
+  .item__sem small{display:block;color:var(--gc-text-2);font-weight:400}
+  .item__t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .item__t .gc-h3{font-size:1.15rem}
+  .item__m{font-size:.88rem;color:var(--gc-text-2);margin:4px 0 0}
+  .item__m strong{color:var(--gc-text);font-weight:600}
+  .item__dep{font-size:.82rem;color:var(--gc-text-2);margin-top:2px}
+  .barra-sem{height:10px;background:var(--gc-bg-sunken);position:relative;margin-top:8px}
+  .barra-sem i{position:absolute;top:0;bottom:0;background:var(--gc-text)}
+  .item.est .barra-sem i{background:var(--gc-accent)}
+  .item.plan{opacity:.75}
+  .item__dur{text-align:right;font:700 .9rem/1.3 var(--gc-font-mono)}
+  .item__dur small{display:block;font-weight:400;color:var(--gc-text-2)}
+  @media (max-width:640px){.item{grid-template-columns:78px minmax(0,1fr)}.item__sem{white-space:normal}.item__dur{grid-column:2;text-align:left}}
+  .lado{display:grid;grid-template-columns:1fr 1fr;gap:var(--gc-s-5);margin-top:var(--gc-s-6)}
+  @media (max-width:760px){.lado{grid-template-columns:1fr}}
+  .rotina{border-top:var(--gc-bw-heavy) solid var(--gc-rule);padding-top:var(--gc-s-4)}
+  .rotina__barra{display:flex;height:44px;margin:var(--gc-s-3) 0;border:2px solid var(--gc-rule)}
+  .rotina__barra div{display:flex;align-items:center;justify-content:center;font:800 .9rem/1 var(--gc-font-mono);border-right:2px solid var(--gc-rule);overflow:hidden}
+  .rotina__barra div:last-child{border-right:0}
+  .rotina li{margin-bottom:4px}
+  .revisar{border-top:var(--gc-bw-heavy) solid var(--gc-rule-soft);padding-top:var(--gc-s-4)}
+  @media print{.gc-nav,.form,.placar .acoes,.top button{display:none!important}.layout{grid-template-columns:1fr}body{background:#fff}}
+</style>
+</head>
+<body>
+<script src="../design-system/icons.js"></script>
+<header class="gc-nav">
+  <div class="gc-wrap gc-nav__in">
+    <a href="../index.html" aria-label="GrooveClass, início">
+      <img class="gc-nav__logo logo-papel" src="../design-system/logo-horizontal.svg" alt="GrooveClass">
+      <img class="gc-nav__logo logo-palco" src="../design-system/logo-horizontal-palco.svg" alt="GrooveClass">
+    </a>
+    <nav class="gc-nav__links" aria-label="Ferramentas">
+      <a href="../ferramentas/afinador.html">Afinador</a>
+      <a href="../ferramentas/acordes.html">Acordes</a>
+      <a href="../ferramentas/exercicios.html">Exercícios</a>
+      <a href="gerador.html" aria-current="page">Roadmap</a>
+    </nav>
+    <button class="gc-btn gc-btn--contorno gc-btn--sm" type="button" data-gc-tema>Tema</button>
+  </div>
+</header>
+
+<main class="gc-wrap">
+  <div class="top">
+    <h1 class="gc-h1">Sua trilha de estudo</h1>
+    <p>Diga onde você está, o que quer tocar e quanto tempo tem. A trilha sai na ordem certa, com cada pré-requisito explicado e o tempo estimado de cada etapa.</p>
+  </div>
+
+  <div class="layout">
+    <form class="form" id="form" onsubmit="return false" aria-label="Seus dados">
+      <div class="gc-field"><label class="gc-label" for="inst">Instrumento</label>
+        <select class="gc-select" id="inst"></select></div>
+
+      <fieldset><legend class="gc-label">Seu nível hoje</legend>
+        <div class="niveis" id="niveis"></div>
+        <button type="button" class="linkbtn" id="naoSei" style="justify-self:start">Não sei meu nível: 4 perguntas rápidas</button>
+      </fieldset>
+
+      <div class="gc-field"><label class="gc-label" for="alvo">Quero chegar até</label><select class="gc-select" id="alvo"></select></div>
+
+      <fieldset><legend class="gc-label">O que você quer tocar <span class="gc-muted" style="text-transform:none;letter-spacing:0;font-weight:400">(até 3)</span></legend>
+        <div class="estilos" id="estilos"></div></fieldset>
+
+      <fieldset><legend class="gc-label">Foco</legend>
+        <div class="gc-chave" id="foco">
+          <input type="radio" name="foco" id="fEq" value="equilibrado" checked><label for="fEq">Equilibrado</label>
+          <input type="radio" name="foco" id="fLogo" value="tocar-logo"><label for="fLogo">Tocar logo</label>
+          <input type="radio" name="foco" id="fBase" value="base-solida"><label for="fBase">Base sólida</label>
+        </div>
+        <span class="gc-field__help" id="focoHelp"></span>
+      </fieldset>
+
+      <div class="gc-field"><label class="gc-label" for="tempo">Tempo por semana</label>
+        <div style="display:flex;align-items:baseline;gap:10px"><span class="tempo-v" id="tempoV"></span><span class="gc-muted" id="tempoD"></span></div>
+        <input class="gc-range" type="range" id="tempo" min="60" max="900" step="30" value="180" aria-describedby="tempoD"></div>
+
+      <div class="gc-field"><label class="gc-label" for="prazo">Prazo</label>
+        <select class="gc-select" id="prazo"><option value="">Sem prazo</option><option value="12">3 meses</option><option value="26">6 meses</option><option value="52">1 ano</option><option value="104">2 anos</option></select></div>
+    </form>
+
+    <section aria-live="polite" aria-label="Trilha gerada" id="saida"></section>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <h2 class="gc-h2" id="dlgT">Qual é seu nível?</h2>
+  <p class="gc-muted">Responda com sinceridade: ninguém está olhando. Paramos no primeiro "não".</p>
+  <ol id="perg"></ol>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--gc-s-5)"><button class="gc-btn" type="button" id="dlgOk">Usar este nível</button><button class="gc-btn gc-btn--texto" type="button" id="dlgX">Cancelar</button></div>
+</dialog>
+
+<script src="catalogo-contrabaixo.js"></script>
+<script src="gc-roadmap.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var CAT=window.GC_CATALOGO; var porId={};CAT.modulos.forEach(function(m){porId[m.id]=m});
+  var FOCO_HELP={'equilibrado':'Fundamentos do nível + o que o seu estilo pede.','tocar-logo':'Só o essencial e o estilo primeiro. Para quem tem banda ou ensaio marcado.','base-solida':'Todos os complementos (leitura, percepção) antes do estilo.'};
+  var est={inst:'baixo-eletrico-4',nivel:1,alvo:2,estilos:['rock'],foco:'equilibrado',tempo:180,prazo:'',concluidos:[]};
+
+  $('inst').innerHTML=CAT.instrumentos.map(function(i){return '<option value="'+i.id+'"'+(i.status==='futuro'?' disabled':'')+'>'+i.nome+(i.status==='futuro'?' (em breve)':'')+'</option>'}).join('');
+  $('niveis').innerHTML=CAT.niveis.map(function(n){return '<input type="radio" name="nivel" id="nv'+n.n+'" value="'+n.n+'"'+(n.n===est.nivel?' checked':'')+'><label for="nv'+n.n+'"><span class="gc-nivel" data-nivel="'+n.n+'"><b>'+n.n+'</b> '+n.nome+'</span><span class="gc-muted" style="font-size:.88rem">'+n.equivale+'</span><small>'+n.saida+'</small></label>'}).join('');
+  $('estilos').innerHTML=CAT.estilos.map(function(s){return '<input type="checkbox" id="es-'+s.id+'" value="'+s.id+'"'+(est.estilos.indexOf(s.id)>=0?' checked':'')+'><label for="es-'+s.id+'">'+s.nome+'</label>'}).join('');
+  function montarAlvo(){$('alvo').innerHTML=CAT.niveis.filter(function(n){return n.n>=est.nivel}).map(function(n){return '<option value="'+n.n+'"'+(n.n===est.alvo?' selected':'')+'>Nível '+n.n+' · '+n.nome+' ('+n.equivale.toLowerCase()+')</option>'}).join('')}
+
+  function ler(){
+    est.inst=$('inst').value;var nv=document.querySelector('input[name=nivel]:checked');est.nivel=+nv.value;
+    if(est.alvo<est.nivel)est.alvo=Math.min(5,est.nivel+1);montarAlvo();est.alvo=+$('alvo').value;
+    est.estilos=[].slice.call(document.querySelectorAll('#estilos input:checked')).map(function(i){return i.value});
+    document.querySelectorAll('#estilos input').forEach(function(i){i.disabled=!i.checked&&est.estilos.length>=3});
+    est.foco=document.querySelector('input[name=foco]:checked').value;$('focoHelp').textContent=FOCO_HELP[est.foco];
+    est.tempo=+$('tempo').value;$('tempoV').textContent=GCRoadmap.fmtMin(est.tempo);var dias=est.tempo<=120?4:est.tempo<=300?5:6;$('tempoD').textContent='≈ '+Math.round(est.tempo/dias)+' min por dia, '+dias+' dias';
+    est.prazo=$('prazo').value;
+  }
+  function nivelNome(n){return CAT.niveis[n-1].nome}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  var ultimo=null;
+  function gerar(){
+    ler();
+    var r=GCRoadmap.gerar(CAT,{instrumento:est.inst,nivelAtual:est.nivel,nivelAlvo:est.alvo,estilos:est.estilos,foco:est.foco,minutosSemana:est.tempo,prazoSemanas:est.prazo||null,concluidos:est.concluidos,incluir:Object.keys(incluir)});
+    ultimo=r;render(r);
+  }
+  function render(r){
+    var S=r.resumo.semanas||0,h='';
+    var fim=new Date();fim.setDate(fim.getDate()+S*7);
+    var meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    h+='<div class="placar"><div><b>'+r.resumo.modulos+'</b><span>módulos</span></div><div><b>'+S+'</b><span>semanas</span></div><div><b>'+Math.round(r.resumo.horas)+' h</b><span>de estudo</span></div>'+
+       '<div class="acoes"><button class="gc-btn gc-btn--amarelo gc-btn--sm" type="button" id="baixar">Baixar JSON</button><button class="gc-btn gc-btn--contorno gc-btn--sm" type="button" onclick="print()">Imprimir</button></div></div>';
+    h+='<p class="gc-muted" style="margin:var(--gc-s-3) 0 0">Do nível '+r.entrada.nivelAtual+' ('+nivelNome(r.entrada.nivelAtual)+') ao fim do nível '+r.entrada.nivelAlvo+' ('+nivelNome(r.entrada.nivelAlvo)+'), terminando por volta de <strong style="color:var(--gc-text)">'+meses[fim.getMonth()]+' de '+fim.getFullYear()+'</strong> se você mantiver o ritmo. Estimativa: cada pessoa anda num passo.</p>';
+    if(r.resumo.avisos.length)h+='<div class="avisos">'+r.resumo.avisos.map(function(a){var tipo=/Não cabe|Nada|Ciclo/.test(a)?'erro':'atencao';return '<div class="gc-aviso gc-aviso--'+tipo+'"><svg class="gc-i"><use href="#gc-'+(tipo==='erro'?'alerta':'info')+'"/></svg><span>'+esc(a)+'</span></div>'}).join('')+'</div>';
+
+    h+='<div class="trilha">';
+    var marcos={};(r._marcos||[]).forEach(function(m){marcos[m.antesDe||'_fim']=m});
+    var nivelVisto=null;
+    r.itens.forEach(function(it,ix){
+      var m=porId[it.moduloId];
+      if(ix===0||marcos[it.moduloId]){
+        var nv=ix===0?Math.max(m.nivel,r.entrada.nivelAtual):m.nivel;
+        if(ix===0&&m.nivel<r.entrada.nivelAtual)nv=r.entrada.nivelAtual;
+        h+='<div class="marco"><span class="gc-nivel" data-nivel="'+nv+'"><b>'+nv+'</b> '+nivelNome(nv)+'</span><p>'+(marcos[it.moduloId]?'<strong style="color:var(--gc-text)">Fim do nível '+marcos[it.moduloId].nivel+', semana '+marcos[it.moduloId].semana+'.</strong> '+esc(CAT.niveis[marcos[it.moduloId].nivel-1].saida):'Começo da trilha.')+'</p></div>';
+      }
+      var carga=m.duracao.conteudoMin+m.duracao.praticaRecomendadaMin,left=(it.semanaInicio-1)/S*100,w=Math.max(1.2,(it.semanaFim-it.semanaInicio+1)/S*100);
+      var deps=m.preRequisitos.filter(function(p){return r.itens.some(function(x){return x.moduloId===p})}).map(function(p){return porId[p].titulo});
+      h+='<div class="item'+(m.estilos.length?' est':'')+(it.planejado?' plan':'')+'">'+
+         '<div class="item__sem">'+(it.semanaInicio===it.semanaFim?'Sem. '+it.semanaInicio:'Sem. '+it.semanaInicio+'–'+it.semanaFim)+'<small>'+(ix+1<10?'0':'')+(ix+1)+'</small></div>'+
+         '<div><div class="item__t"><h3 class="gc-h3">'+esc(m.titulo)+'</h3>'+(it.planejado?'<span class="gc-chip">Em produção</span>':'')+'</div>'+
+         '<p class="item__m"><strong>'+esc(it.motivo)+'.</strong> '+esc(m.resumo)+'</p>'+
+         (deps.length?'<p class="item__dep">Depois de: '+deps.map(esc).join(' · ')+'</p>':'')+
+         '<div class="barra-sem" aria-hidden="true"><i style="left:'+left+'%;width:'+w+'%"></i></div></div>'+
+         '<div class="item__dur">'+GCRoadmap.fmtMin(carga)+'<small>'+m.aulas.length+' aulas · '+GCRoadmap.fmtMin(m.duracao.conteudoMin)+' de aula</small></div></div>';
+    });
+    if(r._marcos.length){var f=r._marcos[r._marcos.length-1];h+='<div class="marco"><span class="gc-nivel" data-nivel="'+f.nivel+'"><b>'+f.nivel+'</b> '+nivelNome(f.nivel)+' concluído</span><p><strong style="color:var(--gc-text)">Semana '+f.semana+'.</strong> '+esc(CAT.niveis[f.nivel-1].saida)+'</p></div>'}
+    h+='</div>';
+
+    var ro=r._rotina,cores=['var(--gc-surface-2)','var(--gc-text)','var(--gc-accent)','var(--gc-surface)'],fg=['var(--gc-text)','var(--gc-bg)','var(--gc-on-accent)','var(--gc-text)'];
+    h+='<div class="lado"><div class="rotina"><h2 class="gc-h3">Rotina sugerida</h2><p class="gc-muted" style="margin:4px 0 0">'+ro.dias+' dias por semana, '+ro.minutosDia+' min por dia.</p><div class="rotina__barra" aria-hidden="true">'+
+      ro.blocos.map(function(b,i){return '<div style="flex:'+b.minutos+';background:'+cores[i]+';color:'+fg[i]+'">'+b.minutos+'</div>'}).join('')+'</div><ol style="padding-left:1.2em;margin:0">'+ro.blocos.map(function(b){return '<li>'+b.nome+' · '+b.minutos+' min</li>'}).join('')+'</ol></div>';
+    var rev=(r._revisar||[]).concat(Object.keys(incluir).filter(function(k){return (r._revisar||[]).indexOf(k)<0}));
+    h+='<div class="revisar"><h2 class="gc-h3">Já domina? Confirme</h2>'+(rev.length?'<p class="gc-muted" style="margin:4px 0 8px">Pelo seu nível, assumimos que você sabe isto. Desmarque o que ainda não está firme e a trilha inclui de volta.</p>'+rev.map(function(id){return '<label class="gc-check"><input type="checkbox" data-rev="'+id+'"'+(incluir[id]?'':' checked')+'><span>'+esc(porId[id].titulo)+' <span class="gc-muted">· nível '+porId[id].nivel+'</span></span></label>'}).join(''):'<p class="gc-muted" style="margin:4px 0 0">Nada para revisar: a trilha começa do zero.</p>')+'</div></div>';
+
+    $('saida').innerHTML=h;
+    $('baixar').onclick=function(){var o=JSON.parse(JSON.stringify(ultimo));Object.keys(o).forEach(function(k){if(k[0]==='_')delete o[k]});var b=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='roadmap-grooveclass.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+    document.querySelectorAll('[data-rev]').forEach(function(c){c.onchange=function(){if(c.checked)delete incluir[c.dataset.rev];else incluir[c.dataset.rev]=1;gerar()}});
+  }
+  /* desmarcar "já domina" devolve o módulo à trilha (entrada.incluir) */
+  var incluir={};
+  function gerarComForcados(){gerar()}
+  $('form').addEventListener('change',function(){incluir={};gerar()});
+  $('tempo').addEventListener('input',gerar);
+
+  /* nivelamento */
+  $('perg').innerHTML=GCRoadmap.NIVELAMENTO.map(function(q,i){return '<li><p style="margin:0 0 8px">'+q+'</p><div class="gc-chave"><input type="radio" name="q'+i+'" id="q'+i+'s" value="1"><label for="q'+i+'s">Sim</label><input type="radio" name="q'+i+'" id="q'+i+'n" value="0" checked><label for="q'+i+'n">Ainda não</label></div></li>'}).join('');
+  $('naoSei').onclick=function(){$('dlg').showModal()};
+  $('dlgX').onclick=function(){$('dlg').close()};
+  $('dlgOk').onclick=function(){var resp=GCRoadmap.NIVELAMENTO.map(function(_,i){return document.querySelector('input[name=q'+i+']:checked').value==='1'});
+    var n=GCRoadmap.nivelPorRespostas(resp);$('nv'+n).checked=true;est.alvo=Math.min(5,n+1);$('dlg').close();incluir={};gerar();$('nv'+n).focus()};
+
+  gerar();
+  window.__gcRoadmap={gerar:gerar};
+})();
+</script>
+</body>
+</html>

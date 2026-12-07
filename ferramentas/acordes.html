@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="palco" data-gc-tema-padrao="palco">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de Acordes GrooveClass</title>
+<meta name="description" content="Campo harmônico no braço do baixo: veja e ouça os acordes de qualquer tom, com progressões de rock, jazz, blues e metal.">
+<link rel="icon" href="../design-system/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Big+Shoulders+Display:wght@600..900&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/components.css">
+<script src="../design-system/gc-tema.js"></script>
+<style>
+  
+  .top{padding:var(--gc-s-6) 0 var(--gc-s-5);display:grid;grid-template-columns:1fr auto;gap:var(--gc-s-4);align-items:end}
+  .top p{margin:var(--gc-s-2) 0 0;color:var(--gc-text-2);max-width:56ch}
+  @media (max-width:760px){.top{grid-template-columns:1fr}}
+  .barra{display:flex;flex-wrap:wrap;gap:var(--gc-s-4) var(--gc-s-5);align-items:end;padding:var(--gc-s-4) 0;border-top:2px solid var(--gc-rule);border-bottom:1px solid var(--gc-rule-soft)}
+  .barra .gc-field{min-width:170px;flex:1}
+  .tons{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:2px solid var(--gc-text);margin-top:6px}
+  .tons button{min-height:44px;border:0;border-left:2px solid var(--gc-text);background:transparent;color:var(--gc-text);font:800 1.15rem/1 var(--gc-font-display);cursor:pointer;padding:0}
+  .tons button:first-child{border-left:0}
+  .tons button[aria-pressed="true"]{background:var(--gc-text);color:var(--gc-bg)}
+  @media (max-width:640px){.tons{grid-template-columns:repeat(6,1fr)}.tons button:nth-child(7){border-left:0}.tons button:nth-child(n+7){border-top:2px solid var(--gc-text)}}
+
+  /* campo harmônico: setlist */
+  .campo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:var(--gc-s-5);border-top:var(--gc-bw-heavy) solid var(--gc-rule)}
+  .ac{background:transparent;color:var(--gc-text);border:0;border-right:1px solid var(--gc-rule-soft);padding:var(--gc-s-3) var(--gc-s-3) var(--gc-s-4);text-align:left;cursor:pointer;display:grid;gap:4px;min-height:132px;align-content:start;font:inherit;position:relative}
+  .ac:last-child{border-right:0}
+  .ac:hover{background:var(--gc-surface)}
+  .ac[aria-pressed="true"]{background:var(--gc-accent-2);color:var(--gc-on-accent-2)}
+  .ac[aria-pressed="true"] .ac__fn,.ac[aria-pressed="true"] .ac__notas{color:var(--gc-on-accent-2)}
+  .ac.tocando::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--gc-accent)}
+  .ac__rom{font:700 .9rem/1 var(--gc-font-mono)}
+  .ac__nome{font:900 clamp(1.5rem,3.2vw,2.4rem)/1 var(--gc-font-display);text-transform:none;white-space:nowrap}
+  .ac__nome small{font-size:.6em;font-weight:800}
+  .ac__notas{font:400 .8rem/1.3 var(--gc-font-mono);color:var(--gc-text-2)}
+  .ac__fn{font:700 .72rem/1 var(--gc-font-body);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:var(--gc-text-2)}
+  @media (max-width:820px){.campo{grid-template-columns:repeat(4,1fr)}.ac{border-bottom:1px solid var(--gc-rule-soft);min-height:112px}}
+
+  /* braço */
+  .braco-wrap{margin-top:var(--gc-s-5);overflow-x:auto;border:2px solid var(--gc-rule);background:var(--gc-bg-sunken);-webkit-overflow-scrolling:touch}
+  .braco{display:block;min-width:820px;width:100%;height:auto}
+  .braco .madeira{fill:var(--gc-fret-wood)}
+  .braco .traste{stroke:var(--gc-fret-metal);stroke-width:3}
+  .braco .pestana{fill:#E9DFC9}
+  .braco .corda{stroke:var(--gc-fret-string)}
+  .braco .marca{fill:#3E3228}
+  .braco .num{fill:var(--gc-text-2);font:700 13px var(--gc-font-mono)}
+  .braco .ncorda{fill:var(--gc-text-2);font:700 13px var(--gc-font-mono)}
+  .braco .hit{fill:transparent;cursor:pointer}
+  .braco .hit:hover + .nt circle{stroke:#F1E8D4;stroke-width:2}
+  .braco .esc circle{fill:none;stroke:#B3A78F;stroke-width:2}
+  .braco .esc text{fill:#CDBF9F}
+  .braco .nt text{font:800 13px var(--gc-font-body);font-stretch:75%;pointer-events:none}
+  .braco .t-1 circle{fill:#F0624B;stroke:#16130F;stroke-width:1.5}.braco .t-1 text{fill:#16130F}
+  .braco .t-3 circle{fill:#E9A825;stroke:#16130F;stroke-width:1.5}.braco .t-3 text{fill:#16130F}
+  .braco .t-5 circle{fill:#F1E8D4;stroke:#16130F;stroke-width:1.5}.braco .t-5 text{fill:#16130F}
+  .braco .t-7 circle{fill:#8EA6F5;stroke:#16130F;stroke-width:1.5}.braco .t-7 text{fill:#16130F}
+  .braco .t-1 rect{fill:#F0624B;stroke:#16130F;stroke-width:1.5}
+  .braco .pulso circle{animation:pulso .45s var(--gc-ease)}
+  @keyframes pulso{from{transform:scale(1.35)}}
+  .braco .nt{transform-box:fill-box;transform-origin:center}
+  @media (prefers-reduced-motion:reduce){.braco .pulso circle{animation:none}}
+  .legenda{display:flex;flex-wrap:wrap;gap:var(--gc-s-2) var(--gc-s-5);margin-top:var(--gc-s-3);font-size:.9rem;color:var(--gc-text-2);align-items:center}
+  .legenda span{display:inline-flex;align-items:center;gap:8px}
+  .legenda i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 12px/1 var(--gc-font-body);font-style:normal;color:#16130F;border:1.5px solid #16130F}
+
+  .so-mobile{display:none} @media (max-width:820px){.so-mobile{display:inline}}
+  .player{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--gc-s-6);margin-top:var(--gc-s-6);padding-bottom:var(--gc-s-8)}
+  @media (max-width:900px){.player{grid-template-columns:1fr}}
+  .prog-lista{display:grid;gap:0;border-top:2px solid var(--gc-rule)}
+  .prog{display:grid;grid-template-columns:auto 1fr auto;gap:var(--gc-s-4);align-items:center;padding:var(--gc-s-3) 0;border-bottom:1px solid var(--gc-rule-soft)}
+  .prog__estilo{font:900 1.4rem/1 var(--gc-font-display);text-transform:uppercase;min-width:4.5ch}
+  .prog__cifra{font:700 1rem/1.3 var(--gc-font-mono)}
+  .prog__desc{font-size:.88rem;color:var(--gc-text-2)}
+  .info-ac{border-top:var(--gc-bw-heavy) solid var(--gc-accent);background:var(--gc-surface);padding:var(--gc-s-5)}
+  .info-ac .gc-h2{text-transform:none}
+  .info-ac table{width:100%;border-collapse:collapse;margin-top:var(--gc-s-3);font-size:.95rem}
+  .info-ac td{padding:6px 8px 6px 0;border-bottom:1px solid var(--gc-rule-soft)}
+  .info-ac td:first-child{font-family:var(--gc-font-mono);color:var(--gc-text-2);width:5.5ch}
+  .acoes{display:flex;flex-wrap:wrap;gap:var(--gc-s-3);margin-top:var(--gc-s-4);align-items:center}
+</style>
+</head>
+<body>
+<script src="../design-system/icons.js"></script>
+<header class="gc-nav">
+  <div class="gc-wrap gc-nav__in">
+    <a href="../index.html" aria-label="GrooveClass, início">
+      <img class="gc-nav__logo logo-papel" src="../design-system/logo-horizontal.svg" alt="GrooveClass">
+      <img class="gc-nav__logo logo-palco" src="../design-system/logo-horizontal-palco.svg" alt="GrooveClass">
+    </a>
+    <nav class="gc-nav__links" aria-label="Ferramentas">
+      <a href="afinador.html">Afinador</a>
+      <a href="acordes.html" aria-current="page">Acordes</a>
+      <a href="exercicios.html">Exercícios</a>
+      <a href="../roadmap/gerador.html">Roadmap</a>
+    </nav>
+    <button class="gc-btn gc-btn--contorno gc-btn--sm" type="button" data-gc-tema>Tema</button>
+  </div>
+</header>
+
+<main class="gc-wrap">
+  <div class="top">
+    <div>
+      <h1 class="gc-h1">Campo harmônico</h1>
+      <p>Escolha um tom e veja onde cada acorde mora no braço. No baixo, o acorde vira arpejo: é isso que você toca embaixo da banda.</p>
+    </div>
+    <div class="gc-chave" role="radiogroup" aria-label="Tipo de acorde">
+      <input type="radio" name="tipo" id="tTri" value="3" checked><label for="tTri">Tríades</label><input type="radio" name="tipo" id="tTet" value="4"><label for="tTet">Tétrades</label>
+    </div>
+  </div>
+
+  <div class="barra">
+    <div class="gc-field" style="flex:3;min-width:min(100%,420px)"><span class="gc-label" id="tomLbl">Tom</span><div class="tons" id="tons" role="group" aria-labelledby="tomLbl"></div></div>
+    <div class="gc-field"><label class="gc-label" for="escala">Escala</label><select class="gc-select" id="escala"></select></div>
+    <div class="gc-field"><label class="gc-label" for="inst">Instrumento</label><select class="gc-select" id="inst"></select></div>
+    <div class="gc-field"><label class="gc-label" for="rotulo">Nas notas mostrar</label><select class="gc-select" id="rotulo"><option value="int">Função (1 3 5 7)</option><option value="nome">Nome (C E G)</option><option value="solf">Nome (Dó Mi Sol)</option></select></div>
+  </div>
+
+  <div class="campo" id="campo" role="group" aria-label="Acordes do campo harmônico"></div>
+
+  <div class="braco-wrap" id="bracoWrap"><svg class="braco" id="braco" role="img" aria-label="Braço do instrumento"></svg></div>
+  <div class="legenda" aria-hidden="false">
+    <span><i style="background:#F0624B">1</i>Fundamental</span>
+    <span><i style="background:#E9A825">3</i>Terça</span>
+    <span><i style="background:#F1E8D4">5</i>Quinta</span>
+    <span><i style="background:#8EA6F5">7</i>Sétima</span>
+    <span><i style="background:transparent;border:2px solid #B3A78F;width:16px;height:16px"></i>Outras notas da escala</span>
+    <span class="gc-muted">Toque numa nota do braço para ouvir.<span class="so-mobile"> Arraste o braço para os lados.</span></span>
+  </div>
+
+  <div class="player">
+    <section aria-labelledby="progT">
+      <h2 class="gc-h2" id="progT">Progressões</h2>
+      <p class="gc-muted" style="margin:4px 0 var(--gc-s-4)">O baixo toca o arpejo de cada acorde, um compasso por acorde. Mesma progressão, tom que você escolheu.</p>
+      <div class="prog-lista" id="progs"></div>
+      <div class="acoes">
+        <label class="gc-label" for="bpm" style="flex:1;min-width:220px">Andamento · <span id="bpmV">96</span> bpm<input class="gc-range" type="range" id="bpm" min="50" max="200" value="96"></label>
+        <button class="gc-btn gc-btn--contorno" type="button" id="parar"><svg class="gc-i"><use href="#gc-stop"/></svg>Parar</button>
+      </div>
+    </section>
+    <section class="info-ac" aria-live="polite" id="info"></section>
+  </div>
+</main>
+
+<script src="sons-baixo.js"></script>
+<script src="gc-musica.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var st={tom:0,escala:'maior',tet:false,inst:'baixo-eletrico-4',rot:'int',sel:0};
+  var PROGS=[
+    {id:'rock',estilo:'Rock',graus:[0,4,5,3],desc:'I–V–vi–IV. Metade das músicas de rádio desde os anos 90.',modo:'maior'},
+    {id:'blues',estilo:'Blues',graus:[0,0,3,0,4,3,0,4],desc:'I–IV–V em 12 compassos, resumido. Base do rock clássico.',modo:'maior'},
+    {id:'jazz',estilo:'Jazz',graus:[1,4,0,0],desc:'ii–V–I. A cadência que todo walking bass precisa resolver.',modo:'maior',tet:true},
+    {id:'swing',estilo:'Swing',graus:[0,5,1,4],desc:'I–vi–ii–V. O turnaround de standard e de bossa.',modo:'maior',tet:true},
+    {id:'metal',estilo:'Metal',graus:[0,5,6,0],desc:'i–VI–VII–i em menor natural. Riff de palheta, colcheias.',modo:'menor-natural'}
+  ];
+  var FUNC_NOME={T:'Tônica',SD:'Subdominante',D:'Dominante'};
+  var BEMOL_MAIOR={5:1,10:1,3:1,8:1,1:1,6:1};
+  var REL={maior:0,'menor-natural':3,'menor-harmonica':3,'menor-melodica':3,mixolidio:5,dorico:10,frigio:8};
+  function usaBemol(){return !!BEMOL_MAIOR[(st.tom+REL[st.escala])%12]}
+  function nome(pc){return GC.classeNome(pc,{bemol:usaBemol(),solfejo:st.rot==='solf'})}
+  function inst(){return GC.INSTRUMENTOS[st.inst]}
+  function cordas(){var i=inst();return i.afinacoes.padrao.cordas.map(GC.nomeParaMidi)}
+  function campo(){return GC.campoHarmonico(st.tom,st.escala,st.tet)}
+
+  /* ---------- UI fixa ---------- */
+  function montarTons(){$('tons').innerHTML=GC.NOMES_SUST.map(function(n,i){var b=BEMOL_MAIOR[i]?GC.classeNome(i,{bemol:true}):GC.classeNome(i);return '<button type="button" data-pc="'+i+'" aria-pressed="'+(i===st.tom)+'">'+b+'</button>'}).join('')}
+  $('escala').innerHTML=Object.keys(GC.ESCALAS).map(function(k){return '<option value="'+k+'">'+GC.ESCALAS[k].nome+'</option>'}).join('');
+  $('inst').innerHTML=Object.keys(GC.INSTRUMENTOS).map(function(k){return '<option value="'+k+'">'+GC.INSTRUMENTOS[k].nome+'</option>'}).join('');
+  $('tons').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.tom=+b.dataset.pc;render()};
+  $('escala').onchange=function(){st.escala=this.value;render()};
+  $('inst').onchange=function(){st.inst=this.value;render()};
+  $('rotulo').onchange=function(){st.rot=this.value;render()};
+  document.querySelectorAll('input[name=tipo]').forEach(function(r){r.onchange=function(){st.tet=this.value==='4';render()}});
+
+  /* ---------- campo harmônico ---------- */
+  function cifra(c){return nome(c.fundamental)+'<small>'+c.sufixo.replace('7M','7M').replace('m7(b5)','m7(♭5)')+'</small>'}
+  function cifraTxt(c){return nome(c.fundamental)+c.sufixo.replace('m7(b5)','m7(♭5)')}
+  function renderCampo(){
+    var cs=campo();
+    $('campo').innerHTML=cs.map(function(c,i){var fn=st.escala==='maior'?FUNC_NOME[GC.FUNCOES[i]]:'';
+      return '<button class="ac" type="button" data-g="'+i+'" aria-pressed="'+(i===st.sel)+'" aria-label="Grau '+c.romano+', '+cifraTxt(c)+'"><span class="ac__rom">'+c.romano+'</span><span class="ac__nome">'+cifra(c)+'</span><span class="ac__notas">'+c.notas.map(nome).join(' · ')+'</span>'+(fn?'<span class="ac__fn">'+fn+'</span>':'')+'</button>'}).join('');
+  }
+  $('campo').onclick=function(e){var b=e.target.closest('.ac');if(!b)return;st.sel=+b.dataset.g;renderCampo();renderBraco();renderInfo();var cc=campo()[st.sel];comSom(function(){tocarAcorde(cc,0)})};
+
+  /* ---------- braço ---------- */
+  var G={x0:64,larg:0,y0:34,esp:0,trastes:15};
+  function fretX(f){ // espaçamento real (regra dos 17,817), normalizado
+    var L=1,tot=1-Math.pow(2,-G.trastes/12);return G.x0+(1-Math.pow(2,-f/12))/tot*G.larg}
+  function renderBraco(){
+    var cs=cordas(),n=cs.length,W=1200,esp=n>5?34:40,H=G.y0*2+esp*(n-1)+24;G.esp=esp;G.larg=W-G.x0-24;
+    var c=campo()[st.sel],esc=GC.ESCALAS[st.escala].int.map(function(x){return (x+st.tom)%12});
+    var s='<rect class="madeira" x="'+G.x0+'" y="'+(G.y0-16)+'" width="'+G.larg+'" height="'+(esp*(n-1)+32)+'"/>';
+    var mid=G.y0+esp*(n-1)/2;
+    [3,5,7,9,15].forEach(function(f){if(f<=G.trastes)s+='<circle class="marca" cx="'+(fretX(f-1)+fretX(f))/2+'" cy="'+mid+'" r="7"/>'});
+    s+='<circle class="marca" cx="'+(fretX(11)+fretX(12))/2+'" cy="'+(mid-esp)+'" r="7"/><circle class="marca" cx="'+(fretX(11)+fretX(12))/2+'" cy="'+(mid+esp)+'" r="7"/>';
+    s+='<rect class="pestana" x="'+(G.x0-6)+'" y="'+(G.y0-16)+'" width="8" height="'+(esp*(n-1)+32)+'"/>';
+    for(var f=1;f<=G.trastes;f++){var x=fretX(f);s+='<line class="traste" x1="'+x+'" y1="'+(G.y0-16)+'" x2="'+x+'" y2="'+(G.y0+esp*(n-1)+16)+'"/>';
+      if([3,5,7,9,12,15].indexOf(f)>=0)s+='<text class="num" x="'+(fretX(f-1)+x)/2+'" y="'+(H-6)+'" text-anchor="middle">'+f+'</text>'}
+    // cordas: grave embaixo (convenção de tablatura)
+    for(var k=0;k<n;k++){var y=G.y0+esp*(n-1-k),grossura=inst().familia==='baixo'?(4.2-k*0.55):(2.6-k*0.35);
+      s+='<line class="corda" x1="'+(G.x0-6)+'" y1="'+y+'" x2="'+(W-24)+'" y2="'+y+'" stroke-width="'+Math.max(1,grossura)+'"/>';
+      s+='<text class="ncorda" x="'+(G.x0-34)+'" y="'+(y+5)+'" text-anchor="middle">'+GC.classeNome(cs[k]%12,{bemol:usaBemol()})+'</text>';
+      for(f=0;f<=G.trastes;f++){
+        var midi=cs[k]+f,pc=midi%12,cx=f===0?G.x0-30+0:(fretX(f-1)+fretX(f))/2;if(f===0)cx=G.x0-14;
+        var idx=c.notas.indexOf(pc),r=f===0?10:13;
+        var hit='<rect class="hit" x="'+(cx-22)+'" y="'+(y-esp/2)+'" width="44" height="'+esp+'" data-midi="'+midi+'"><title>'+GC.midiNome(midi,{bemol:usaBemol()})+'</title></rect>';
+        if(idx>=0){var t=[1,3,5,7][idx],lab=st.rot==='int'?String(t):nome(pc);
+          s+=hit+'<g class="nt t-'+t+'" data-midi="'+midi+'"><circle cx="'+cx+'" cy="'+y+'" r="'+r+'"/><text x="'+cx+'" y="'+(y+4.5)+'" text-anchor="middle">'+lab+'</text></g>'}
+        else if(esc.indexOf(pc)>=0){s+=hit+'<g class="nt esc" data-midi="'+midi+'"><circle cx="'+cx+'" cy="'+y+'" r="6"/></g>'}
+        else s+=hit;
+      }
+    }
+    var b=$('braco');b.setAttribute('viewBox','0 0 '+W+' '+H);b.innerHTML=s;
+    b.setAttribute('aria-label','Braço com as notas de '+cifraTxt(c)+': '+c.notas.map(nome).join(', '));
+  }
+  $('braco').addEventListener('click',function(e){var h=e.target.closest('[data-midi]');if(!h)return;var m=+h.dataset.midi;comSom(function(){tocar(m,0,1.4)});piscar([m])});
+
+  function renderInfo(){
+    var c=campo()[st.sel],ints=['Fundamental','Terça '+(c.intervalos[1]===4?'maior':'menor'),'Quinta '+(c.intervalos[2]===7?'justa':c.intervalos[2]===6?'diminuta':'aumentada')];
+    if(st.tet)ints.push('Sétima '+(c.intervalos[3]-c.intervalos[0]===11?'maior':c.intervalos[3]===9?'diminuta':'menor'));
+    var fn=st.escala==='maior'?FUNC_NOME[GC.FUNCOES[st.sel]]:null;
+    $('info').innerHTML='<p class="gc-label gc-muted" style="margin:0">Grau '+c.romano+(fn?' · '+fn:'')+'</p><h2 class="gc-h2" style="margin-top:6px">'+cifraTxt(c)+'</h2>'+
+      '<table>'+c.notas.map(function(pc,i){return '<tr><td>'+[1,3,5,7][i]+'</td><td><strong>'+nome(pc)+'</strong></td><td class="gc-muted">'+ints[i]+'</td></tr>'}).join('')+'</table>'+
+      '<div class="acoes"><button class="gc-btn gc-btn--accent" type="button" id="tocarAc"><svg class="gc-i"><use href="#gc-play"/></svg>Ouvir arpejo</button><button class="gc-btn gc-btn--contorno" type="button" id="tocarCampo">Ouvir o campo inteiro</button></div>'+
+      '<p class="gc-muted" style="margin:var(--gc-s-4) 0 0;font-size:.9rem">Dica: comece o arpejo pela fundamental na corda '+(inst().familia==='baixo'?'E ou A':'mais grave')+' e procure 1, 3 e 5 sem mover a mão mais que 4 casas.</p>';
+    $('tocarAc').onclick=function(){parar();comSom(function(){tocarAcorde(c,0)})};
+    $('tocarCampo').onclick=function(){parar();comSom(function(){tocarSequencia(campo().map(function(_,i){return i}),'campo')})};
+  }
+
+  /* ---------- áudio ---------- */
+  var ctx=null,master=null,timers=[];
+  function audio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.9;master.connect(ctx.destination)}ctx.resume();return ctx}
+  function comSom(fn){audio();GC.prepararSons(ctx).then(fn,fn)}
+  function tocar(midi,quando,dur){audio();GC.tocarNota(ctx,master,GC.midiParaFreq(midi),ctx.currentTime+(quando||0)+0.03,dur||0.6,0.75)}
+  function piscar(ms){ms.forEach(function(m){document.querySelectorAll('#braco .nt[data-midi="'+m+'"]').forEach(function(g){g.classList.remove('pulso');void g.getBBox();g.classList.add('pulso')})})}
+  function vozes(c){ // arpejo na região grave: fundamental mais grave possível ≥ corda mais grave
+    var base=cordas()[0],r=c.fundamental;var m=base+((r-base%12)+12)%12;
+    return c.intervalos.map(function(iv){return m+iv-c.intervalos[0]})}
+  function tocarAcorde(c,t0,beat){
+    audio();beat=beat||60/(+$('bpm').value);var v=vozes(c),familia=inst().familia;
+    if(familia==='baixo'){var pat=st.tet?[0,1,2,3]:[0,1,2,1];pat.forEach(function(k,i){var m=v[k]+(k===0&&i===0?0:0);tocar(m,t0+i*beat,beat*0.95);agendar(function(){piscar([m])},t0+i*beat)})}
+    else{var acorde=v.map(function(m){return m+12});acorde.forEach(function(m,i){tocar(m,t0+i*0.03,beat*3.8)});tocar(v[0],t0,beat*3.8);agendar(function(){piscar(acorde)},t0)}
+  }
+  function agendar(fn,t){timers.push(setTimeout(fn,t*1000+30))}
+  function parar(){timers.forEach(clearTimeout);timers=[];if(ctx){master.disconnect();master=ctx.createGain();master.gain.value=0.9;master.connect(ctx.destination)}
+    document.querySelectorAll('.ac.tocando').forEach(function(a){a.classList.remove('tocando')});document.querySelectorAll('.prog [aria-pressed=true]').forEach(function(b){b.setAttribute('aria-pressed','false')})}
+  $('parar').onclick=parar;
+  $('bpm').oninput=function(){$('bpmV').textContent=this.value};
+  function tocarSequencia(graus,btnId){
+    var beat=60/(+$('bpm').value),comp=beat*4;
+    graus.forEach(function(g,i){agendar(function(){st.sel=g;renderCampo();renderBraco();renderInfo();var a=document.querySelector('.ac[data-g="'+g+'"]');if(a)a.classList.add('tocando')},i*comp);tocarAcorde(campo()[g],i*comp,beat)});
+    agendar(function(){document.querySelectorAll('.ac.tocando').forEach(function(a){a.classList.remove('tocando')});var b=$(btnId);if(b)b.setAttribute('aria-pressed','false')},graus.length*comp);
+  }
+
+  /* ---------- progressões ---------- */
+  function renderProgs(){
+    $('progs').innerHTML=PROGS.map(function(p){
+      return '<div class="prog"><span class="prog__estilo">'+p.estilo+'</span><div><div class="prog__cifra" data-p="'+p.id+'"></div><div class="prog__desc">'+p.desc+'</div></div><button class="gc-btn gc-btn--contorno gc-btn--sm gc-btn--icone" type="button" id="pb-'+p.id+'" aria-pressed="false" aria-label="Tocar progressão '+p.estilo+'"><svg class="gc-i"><use href="#gc-play"/></svg></button></div>'}).join('');
+    PROGS.forEach(function(p){
+      var cs=GC.campoHarmonico(st.tom,p.modo,p.tet||st.tet);
+      document.querySelector('[data-p="'+p.id+'"]').textContent=p.graus.map(function(g){return cifraTxt(cs[g])}).join('  |  ');
+      $('pb-'+p.id).onclick=function(){parar();this.setAttribute('aria-pressed','true');
+        if(st.escala!==p.modo){st.escala=p.modo;$('escala').value=p.modo}
+        if(p.tet&&!st.tet){st.tet=true;$('tTet').checked=true}
+        render(true);comSom(function(){tocarSequencia(p.graus,'pb-'+p.id)});this.setAttribute('aria-pressed','true')}
+    });
+  }
+
+  function render(manterProg){montarTons();renderCampo();renderBraco();renderInfo();if(!manterProg)renderProgs();else renderProgsTexto()}
+  function renderProgsTexto(){var keep=document.querySelector('.prog [aria-pressed=true]');var id=keep&&keep.id;renderProgs();if(id)$(id).setAttribute('aria-pressed','true')}
+  render();
+  window.__gcAcordes={st:st,render:render};
+})();
+</script>
+</body>
+</html>

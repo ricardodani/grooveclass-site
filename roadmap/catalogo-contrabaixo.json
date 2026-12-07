@@ -1,0 +1,3559 @@
+{
+  "$schema": "./catalogo.schema.json",
+  "versao": "0.1.0",
+  "atualizadoEm": "2026-11-30",
+  "aviso": "Catálogo de exemplo para validar o modelo de dados e o gerador de roadmap. Títulos e durações são realistas, mas ilustrativos: o professor responsável deve revisar.",
+  "instrumentos": [
+    {
+      "id": "baixo-eletrico-4",
+      "nome": "Baixo elétrico 4 cordas",
+      "familia": "baixo"
+    },
+    {
+      "id": "baixo-eletrico-5",
+      "nome": "Baixo elétrico 5 cordas",
+      "familia": "baixo"
+    },
+    {
+      "id": "baixo-eletrico-6",
+      "nome": "Baixo elétrico 6 cordas",
+      "familia": "baixo"
+    },
+    {
+      "id": "violao-6",
+      "nome": "Violão / guitarra",
+      "familia": "violao",
+      "status": "futuro"
+    }
+  ],
+  "niveis": [
+    {
+      "n": 1,
+      "id": "garagem",
+      "nome": "Garagem",
+      "equivale": "Iniciante absoluto",
+      "saida": "Afina sozinho, toca tônicas no tempo seguindo uma cifra a 80 bpm."
+    },
+    {
+      "n": 2,
+      "id": "ensaio",
+      "nome": "Ensaio",
+      "equivale": "Básico",
+      "saida": "Toca colcheias travado com a bateria, usa arpejos de tríade e entende o campo harmônico maior."
+    },
+    {
+      "n": 3,
+      "id": "palco",
+      "nome": "Palco",
+      "equivale": "Intermediário",
+      "saida": "Toca semicolcheias com ghost notes, arpejos de tétrade e segura um show inteiro num estilo."
+    },
+    {
+      "n": 4,
+      "id": "estudio",
+      "nome": "Estúdio",
+      "equivale": "Avançado",
+      "saida": "Lê à primeira vista, usa modos e transita entre dois ou mais estilos com segurança."
+    },
+    {
+      "n": 5,
+      "id": "turne",
+      "nome": "Turnê",
+      "equivale": "Profissional",
+      "saida": "Grava, tira repertório rápido e é chamado de volta."
+    }
+  ],
+  "categorias": [
+    {
+      "id": "tecnica",
+      "nome": "Técnica"
+    },
+    {
+      "id": "ritmo",
+      "nome": "Ritmo"
+    },
+    {
+      "id": "teoria",
+      "nome": "Teoria"
+    },
+    {
+      "id": "harmonia",
+      "nome": "Harmonia"
+    },
+    {
+      "id": "leitura",
+      "nome": "Leitura"
+    },
+    {
+      "id": "percepcao",
+      "nome": "Percepção"
+    },
+    {
+      "id": "estilo",
+      "nome": "Estilo"
+    },
+    {
+      "id": "equipamento",
+      "nome": "Equipamento"
+    },
+    {
+      "id": "carreira",
+      "nome": "Carreira"
+    }
+  ],
+  "estilos": [
+    {
+      "id": "rock",
+      "nome": "Rock"
+    },
+    {
+      "id": "metal",
+      "nome": "Metal"
+    },
+    {
+      "id": "jazz",
+      "nome": "Jazz"
+    },
+    {
+      "id": "swing",
+      "nome": "Swing"
+    },
+    {
+      "id": "blues",
+      "nome": "Blues"
+    },
+    {
+      "id": "funk",
+      "nome": "Funk e soul"
+    },
+    {
+      "id": "pop",
+      "nome": "Pop"
+    },
+    {
+      "id": "gospel",
+      "nome": "Gospel e louvor"
+    },
+    {
+      "id": "samba",
+      "nome": "Samba e pagode"
+    },
+    {
+      "id": "mpb",
+      "nome": "MPB e bossa"
+    }
+  ],
+  "formatos": [
+    {
+      "id": "video",
+      "nome": "Vídeo"
+    },
+    {
+      "id": "pdf",
+      "nome": "PDF"
+    },
+    {
+      "id": "exercicio",
+      "nome": "Exercício"
+    },
+    {
+      "id": "quiz",
+      "nome": "Teste"
+    },
+    {
+      "id": "ferramenta",
+      "nome": "Ferramenta"
+    },
+    {
+      "id": "ao-vivo",
+      "nome": "Ao vivo"
+    }
+  ],
+  "modulos": [
+    {
+      "id": "bx-n1-instrumento",
+      "titulo": "O baixo, o amplificador e a postura",
+      "resumo": "Partes do baixo, como ligar no amp ou na interface, altura da correia e postura sentado e em pé.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 1,
+      "categoria": "equipamento",
+      "estilos": [],
+      "preRequisitos": [],
+      "essencial": true,
+      "ordem": 10,
+      "formatos": [
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 33,
+        "praticaRecomendadaMin": 90
+      },
+      "habilidades": [
+        "postura",
+        "regulagem-basica"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n1-instrumento-a1",
+          "titulo": "Conheça o seu baixo",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n1-instrumento-a2",
+          "titulo": "Ligando no amp ou no fone",
+          "formato": "video",
+          "minutos": 7
+        },
+        {
+          "id": "bx-n1-instrumento-a3",
+          "titulo": "Postura sentado e em pé",
+          "formato": "video",
+          "minutos": 9
+        },
+        {
+          "id": "bx-n1-instrumento-a4",
+          "titulo": "Checklist de postura",
+          "formato": "pdf",
+          "minutos": 5
+        },
+        {
+          "id": "bx-n1-instrumento-a5",
+          "titulo": "Teste rápido",
+          "formato": "quiz",
+          "minutos": 4
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n1-afinacao",
+      "titulo": "Afinar com afinador e de ouvido",
+      "resumo": "Afinação padrão, uso do afinador GrooveClass e afinação pela 5ª casa e por harmônicos.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 1,
+      "categoria": "equipamento",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-instrumento"
+      ],
+      "essencial": true,
+      "ordem": 20,
+      "formatos": [
+        "ferramenta",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 23,
+        "praticaRecomendadaMin": 60
+      },
+      "habilidades": [
+        "afinar"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n1-afinacao-a1",
+          "titulo": "Afinação padrão E A D G",
+          "formato": "video",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n1-afinacao-a2",
+          "titulo": "Usando o afinador",
+          "formato": "ferramenta",
+          "minutos": 5
+        },
+        {
+          "id": "bx-n1-afinacao-a3",
+          "titulo": "Afinação pela 5ª casa",
+          "formato": "video",
+          "minutos": 7
+        },
+        {
+          "id": "bx-n1-afinacao-a4",
+          "titulo": "Teste de ouvido: afinado ou não?",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "ferramentas": [
+        "afinador"
+      ],
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n1-mao-direita",
+      "titulo": "Mão direita: dois dedos alternados",
+      "resumo": "Indicador e médio alternados, apoio do polegar e troca de corda sem perder o tempo.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 1,
+      "categoria": "tecnica",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-instrumento"
+      ],
+      "essencial": true,
+      "ordem": 30,
+      "formatos": [
+        "ao-vivo",
+        "exercicio",
+        "pdf",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 42,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "dedilhado-alternado",
+        "apoio-polegar"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n1-mao-direita-a1",
+          "titulo": "Apoio e alternância",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n1-mao-direita-a2",
+          "titulo": "Trocando de corda",
+          "formato": "video",
+          "minutos": 9
+        },
+        {
+          "id": "bx-n1-mao-direita-a3",
+          "titulo": "Exercício com metrônomo a 60 bpm",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n1-mao-direita-a4",
+          "titulo": "PDF: 10 exercícios de mão direita",
+          "formato": "pdf",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n1-mao-direita-a5",
+          "titulo": "Plantão ao vivo: tire dúvidas da mão direita",
+          "formato": "ao-vivo",
+          "minutos": 45
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n1-mao-esquerda",
+      "titulo": "Mão esquerda: um dedo por casa",
+      "resumo": "Posição da mão, pressão mínima, exercício cromático 1-2-3-4 e alongamento seguro.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 1,
+      "categoria": "tecnica",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-instrumento"
+      ],
+      "essencial": true,
+      "ordem": 40,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "digitacao-1-dedo-por-casa"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n1-mao-esquerda-a1",
+          "titulo": "Mão esquerda: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n1-mao-esquerda-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n1-mao-esquerda-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n1-mao-esquerda-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n1-mao-esquerda-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n1-tab",
+      "titulo": "Ler tablatura e cifra",
+      "resumo": "Como a tablatura representa cordas e casas, e como ler a cifra que o resto da banda usa.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 1,
+      "categoria": "leitura",
+      "estilos": [],
+      "preRequisitos": [],
+      "essencial": true,
+      "ordem": 50,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 90
+      },
+      "habilidades": [
+        "ler-tab",
+        "ler-cifra"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n1-tab-a1",
+          "titulo": "Ler tablatura e cifra: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n1-tab-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n1-tab-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n1-tab-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n1-tab-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n1-pulso",
+      "titulo": "Pulso, metrônomo e semínimas",
+      "resumo": "Sentir o pulso, contar 1-2-3-4 e tocar semínimas a 60, 80 e 100 bpm.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 1,
+      "categoria": "ritmo",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-mao-direita"
+      ],
+      "essencial": true,
+      "ordem": 60,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "tocar-no-metronomo",
+        "seminima"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n1-pulso-a1",
+          "titulo": "Pulso, metrônomo e semínimas: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n1-pulso-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n1-pulso-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n1-pulso-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n1-pulso-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n1-pulso-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "ferramentas": [
+        "metronomo"
+      ],
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n1-notas-braco",
+      "titulo": "Notas nas cordas E e A",
+      "resumo": "Nomes das notas até a 12ª casa nas duas cordas mais graves, com atalhos de oitava.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 1,
+      "categoria": "teoria",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-tab",
+        "bx-n1-mao-esquerda"
+      ],
+      "essencial": true,
+      "ordem": 70,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 180
+      },
+      "habilidades": [
+        "notas-cordas-graves"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n1-notas-braco-a1",
+          "titulo": "Notas nas cordas E e A: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n1-notas-braco-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n1-notas-braco-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n1-notas-braco-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n1-notas-braco-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n1-primeiras-levadas",
+      "titulo": "Primeiras levadas: a tônica no tempo",
+      "resumo": "Seguir a cifra tocando só a tônica, trocar de acorde na hora certa e terminar junto com a banda.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 1,
+      "categoria": "ritmo",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-pulso",
+        "bx-n1-notas-braco"
+      ],
+      "essencial": true,
+      "ordem": 80,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "levada-tonica"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n1-primeiras-levadas-a1",
+          "titulo": "Primeiras levadas: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n1-primeiras-levadas-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n1-primeiras-levadas-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n1-primeiras-levadas-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n1-primeiras-levadas-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n1-primeiras-levadas-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "gravacao",
+        "criterio": "Gravar 8 compassos de levada com tônicas sobre playback a 80 bpm, sem atrasar a troca."
+      }
+    },
+    {
+      "id": "bx-n2-colcheias",
+      "titulo": "Colcheias e o bumbo",
+      "resumo": "Colcheias contínuas e acentuadas, e como encaixar a nota no bumbo da bateria.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "ritmo",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-primeiras-levadas"
+      ],
+      "essencial": true,
+      "ordem": 90,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "colcheia",
+        "travar-com-bumbo"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-colcheias-a1",
+          "titulo": "Colcheias e o bumbo: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-colcheias-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-colcheias-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-colcheias-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n2-colcheias-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-colcheias-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-intervalos",
+      "titulo": "Intervalos no braço: terça, quinta e oitava",
+      "resumo": "Os desenhos de 3ª maior e menor, 5ª justa e oitava, iguais em qualquer tom.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "teoria",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-notas-braco"
+      ],
+      "essencial": true,
+      "ordem": 100,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "intervalos-basicos"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-intervalos-a1",
+          "titulo": "Intervalos no braço: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-intervalos-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-intervalos-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-intervalos-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-intervalos-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-escala-maior",
+      "titulo": "Escala maior em dois desenhos",
+      "resumo": "A escala maior a partir da corda E e da corda A, com digitação e exercícios em terças.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "teoria",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n2-intervalos"
+      ],
+      "essencial": true,
+      "ordem": 110,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "escala-maior"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-escala-maior-a1",
+          "titulo": "Escala maior em dois desenhos: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-escala-maior-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-escala-maior-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-escala-maior-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-escala-maior-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-triades",
+      "titulo": "Arpejos de tríades",
+      "resumo": "Arpejos maior, menor e diminuto, e como usá-los numa levada.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "harmonia",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n2-intervalos"
+      ],
+      "essencial": true,
+      "ordem": 120,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "arpejo-triade"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-triades-a1",
+          "titulo": "Arpejos de tríades: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-triades-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-triades-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-triades-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-triades-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "ferramentas": [
+        "acordes"
+      ],
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-abafamento",
+      "titulo": "Abafamento e notas limpas",
+      "resumo": "Abafar com as duas mãos, controlar a duração da nota e eliminar ruído de corda solta.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "tecnica",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n1-primeiras-levadas"
+      ],
+      "essencial": true,
+      "ordem": 130,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 180
+      },
+      "habilidades": [
+        "abafamento"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-abafamento-a1",
+          "titulo": "Abafamento e notas limpas: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-abafamento-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-abafamento-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-abafamento-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-abafamento-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-campo-harmonico",
+      "titulo": "Campo harmônico maior na prática",
+      "resumo": "Os sete acordes de um tom, graus em algarismo romano e por que o baixo pensa em graus.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "harmonia",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n2-escala-maior",
+        "bx-n2-triades"
+      ],
+      "essencial": true,
+      "ordem": 140,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "campo-harmonico-maior",
+        "graus"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-campo-harmonico-a1",
+          "titulo": "Campo harmônico maior na prática: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-campo-harmonico-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-campo-harmonico-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-campo-harmonico-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-campo-harmonico-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "ferramentas": [
+        "acordes"
+      ],
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-pentatonica",
+      "titulo": "Pentatônicas maior e menor",
+      "resumo": "Os dois desenhos mais usados em rock, blues e pop, e como sair da pentatônica para a linha.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "teoria",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n2-escala-maior"
+      ],
+      "essencial": false,
+      "ordem": 150,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "pentatonica"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-pentatonica-a1",
+          "titulo": "Pentatônicas maior e menor: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-pentatonica-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-pentatonica-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-pentatonica-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-pentatonica-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-percepcao",
+      "titulo": "Ouvir a tônica e a mudança de acorde",
+      "resumo": "Treino de ouvido: achar a tônica de uma música e perceber quando o acorde muda.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "percepcao",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n2-triades"
+      ],
+      "essencial": true,
+      "ordem": 160,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 180
+      },
+      "habilidades": [
+        "ouvir-tonica"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-percepcao-a1",
+          "titulo": "Ouvir a tônica e a mudança de acorde: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-percepcao-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-percepcao-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-percepcao-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-percepcao-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-rock-oitavas",
+      "titulo": "Rock: oitavas e colcheias de pegada",
+      "resumo": "Colcheias com dedo ou palheta, oitavas e quintas: o motor do rock.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "estilo",
+      "estilos": [
+        "rock",
+        "metal"
+      ],
+      "preRequisitos": [
+        "bx-n2-colcheias"
+      ],
+      "essencial": false,
+      "ordem": 170,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "oitavas-rock"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-rock-oitavas-a1",
+          "titulo": "Rock: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-rock-oitavas-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-rock-oitavas-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-rock-oitavas-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n2-rock-oitavas-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-rock-oitavas-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-blues-shuffle",
+      "titulo": "Blues: shuffle e o I–IV–V",
+      "resumo": "A forma de 12 compassos, o balanço do shuffle e o boogie do baixo.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "estilo",
+      "estilos": [
+        "blues",
+        "rock",
+        "jazz"
+      ],
+      "preRequisitos": [
+        "bx-n2-colcheias",
+        "bx-n2-triades"
+      ],
+      "essencial": false,
+      "ordem": 180,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "shuffle",
+        "blues-12"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-blues-shuffle-a1",
+          "titulo": "Blues: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-blues-shuffle-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-blues-shuffle-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-blues-shuffle-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n2-blues-shuffle-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-blues-shuffle-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-pop-levadas",
+      "titulo": "Pop e louvor: ancorar no bumbo e na caixa",
+      "resumo": "Menos notas, mais tempo: semibreves, colcheias e o espaço que o pop pede.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "estilo",
+      "estilos": [
+        "pop",
+        "gospel"
+      ],
+      "preRequisitos": [
+        "bx-n2-colcheias"
+      ],
+      "essencial": false,
+      "ordem": 190,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 180
+      },
+      "habilidades": [
+        "levada-pop"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-pop-levadas-a1",
+          "titulo": "Pop e louvor: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-pop-levadas-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-pop-levadas-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-pop-levadas-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n2-pop-levadas-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-pop-levadas-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n2-samba-baiao",
+      "titulo": "Samba e baião: a síncope brasileira",
+      "resumo": "A levada de samba de surdo, o baião de zabumba e a síncope que estrangeiro não pega.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 2,
+      "categoria": "estilo",
+      "estilos": [
+        "samba",
+        "mpb",
+        "gospel"
+      ],
+      "preRequisitos": [
+        "bx-n2-colcheias"
+      ],
+      "essencial": false,
+      "ordem": 200,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "samba-basico",
+        "baiao"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n2-samba-baiao-a1",
+          "titulo": "Samba e baião: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n2-samba-baiao-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n2-samba-baiao-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n2-samba-baiao-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n2-samba-baiao-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n2-samba-baiao-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-semicolcheias",
+      "titulo": "Semicolcheias e subdivisão",
+      "resumo": "Contar 1-e-&-a, deslocar acentos e manter o tempo nas subdivisões.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "ritmo",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n2-colcheias"
+      ],
+      "essencial": true,
+      "ordem": 210,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 360
+      },
+      "habilidades": [
+        "semicolcheia"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-semicolcheias-a1",
+          "titulo": "Semicolcheias e subdivisão: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-semicolcheias-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-semicolcheias-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-semicolcheias-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n3-semicolcheias-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-semicolcheias-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-tetrades",
+      "titulo": "Arpejos de tétrades",
+      "resumo": "7M, 7, m7 e m7(b5): os quatro arpejos de que o jazz, o gospel e a MPB dependem.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "harmonia",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n2-campo-harmonico"
+      ],
+      "essencial": true,
+      "ordem": 220,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "arpejo-tetrade"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-tetrades-a1",
+          "titulo": "Arpejos de tétrades: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-tetrades-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-tetrades-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-tetrades-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-tetrades-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "ferramentas": [
+        "acordes"
+      ],
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-braco-todo",
+      "titulo": "O braço inteiro: notas em todas as cordas",
+      "resumo": "Achar qualquer nota em qualquer corda em menos de 2 segundos.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "teoria",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n2-escala-maior"
+      ],
+      "essencial": true,
+      "ordem": 230,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "notas-braco-todo"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-braco-todo-a1",
+          "titulo": "O braço inteiro: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-braco-todo-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-braco-todo-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-braco-todo-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-braco-todo-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-ghost-notes",
+      "titulo": "Ghost notes e dinâmica",
+      "resumo": "A nota que não soa mas faz o groove, e como tocar forte e fraco de propósito.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "tecnica",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n3-semicolcheias",
+        "bx-n2-abafamento"
+      ],
+      "essencial": true,
+      "ordem": 240,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "ghost-note",
+        "dinamica"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-ghost-notes-a1",
+          "titulo": "Ghost notes e dinâmica: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-ghost-notes-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-ghost-notes-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-ghost-notes-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-ghost-notes-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-partitura",
+      "titulo": "Clave de fá: leitura básica",
+      "resumo": "Pauta, clave de fá e figuras rítmicas, para ler método e partitura de banda.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "leitura",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n3-braco-todo"
+      ],
+      "essencial": false,
+      "ordem": 250,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 360
+      },
+      "habilidades": [
+        "ler-clave-de-fa"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-partitura-a1",
+          "titulo": "Clave de fá: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-partitura-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-partitura-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-partitura-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-partitura-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-aproximacao",
+      "titulo": "Notas de aproximação cromática",
+      "resumo": "Chegar no próximo acorde por meio-tom: o tempero de walking, funk e gospel.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "harmonia",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n3-tetrades"
+      ],
+      "essencial": false,
+      "ordem": 260,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "aproximacao-cromatica"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-aproximacao-a1",
+          "titulo": "Notas de aproximação cromática: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-aproximacao-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-aproximacao-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-aproximacao-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-aproximacao-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-swing-feel",
+      "titulo": "Swing feel: a tercina por dentro",
+      "resumo": "Colcheia de swing, o \"ding, ding-a-ding\" do prato e a semínima longa do contrabaixo.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "ritmo",
+      "estilos": [
+        "jazz",
+        "swing",
+        "blues"
+      ],
+      "preRequisitos": [
+        "bx-n3-semicolcheias"
+      ],
+      "essencial": false,
+      "ordem": 270,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "swing-feel"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-swing-feel-a1",
+          "titulo": "Swing feel: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-swing-feel-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-swing-feel-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-swing-feel-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n3-swing-feel-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-swing-feel-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-walking-1",
+      "titulo": "Walking bass 1: semínimas sobre ii–V–I",
+      "resumo": "Fundamental no tempo 1, arpejo e aproximação: construir linhas de 4 semínimas por compasso.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "estilo",
+      "estilos": [
+        "jazz",
+        "swing"
+      ],
+      "preRequisitos": [
+        "bx-n3-tetrades",
+        "bx-n3-aproximacao"
+      ],
+      "essencial": false,
+      "ordem": 280,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 480
+      },
+      "habilidades": [
+        "walking-basico"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-walking-1-a1",
+          "titulo": "Walking bass 1: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-walking-1-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-walking-1-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-walking-1-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n3-walking-1-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-walking-1-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "gravacao",
+        "criterio": "Gravar 2 voltas de blues em F com walking a 120 bpm."
+      }
+    },
+    {
+      "id": "bx-n3-metal-palheta",
+      "titulo": "Metal: palheta alternada e galope",
+      "resumo": "Palheta alternada, galope e abafamento de palma com a precisão de bumbo duplo.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "estilo",
+      "estilos": [
+        "metal"
+      ],
+      "preRequisitos": [
+        "bx-n2-rock-oitavas",
+        "bx-n3-semicolcheias"
+      ],
+      "essencial": false,
+      "ordem": 290,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 420
+      },
+      "habilidades": [
+        "palheta-alternada",
+        "galope"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-metal-palheta-a1",
+          "titulo": "Metal: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-metal-palheta-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-metal-palheta-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-metal-palheta-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n3-metal-palheta-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-metal-palheta-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-metal-afinacoes",
+      "titulo": "Metal: afinações baixas e baixo de 5 cordas",
+      "resumo": "Drop D, um tom abaixo e corda B: tensão de corda, regulagem e como não embolar o grave.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "equipamento",
+      "estilos": [
+        "metal"
+      ],
+      "preRequisitos": [
+        "bx-n3-metal-palheta"
+      ],
+      "essencial": false,
+      "ordem": 300,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 180
+      },
+      "habilidades": [
+        "afinacoes-baixas"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-metal-afinacoes-a1",
+          "titulo": "Metal: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-metal-afinacoes-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-metal-afinacoes-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-metal-afinacoes-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-metal-afinacoes-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "ferramentas": [
+        "afinador"
+      ],
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-rock-linhas",
+      "titulo": "Rock: linhas melódicas de baixo",
+      "resumo": "Sair da tônica: passagens, pentatônica e linhas que respondem ao vocal (estudos originais no estilo).",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "estilo",
+      "estilos": [
+        "rock"
+      ],
+      "preRequisitos": [
+        "bx-n2-rock-oitavas",
+        "bx-n2-pentatonica"
+      ],
+      "essencial": false,
+      "ordem": 310,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "linha-melodica"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-rock-linhas-a1",
+          "titulo": "Rock: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-rock-linhas-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-rock-linhas-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-rock-linhas-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n3-rock-linhas-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-rock-linhas-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-slap-1",
+      "titulo": "Slap 1: polegar e pop",
+      "resumo": "Golpe de polegar, puxada de indicador e oitavas no slap, devagar e com metrônomo.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "tecnica",
+      "estilos": [
+        "funk",
+        "gospel",
+        "pop"
+      ],
+      "preRequisitos": [
+        "bx-n3-ghost-notes"
+      ],
+      "essencial": false,
+      "ordem": 320,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 480
+      },
+      "habilidades": [
+        "slap-basico"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-slap-1-a1",
+          "titulo": "Slap 1: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-slap-1-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-slap-1-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-slap-1-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-slap-1-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-louvor",
+      "titulo": "Louvor: dinâmica de igreja e transposição",
+      "resumo": "Tocar com ministério: mudar de tom na hora, crescer e descer com a banda, número em vez de cifra.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "estilo",
+      "estilos": [
+        "gospel"
+      ],
+      "preRequisitos": [
+        "bx-n2-campo-harmonico",
+        "bx-n2-pop-levadas"
+      ],
+      "essencial": false,
+      "ordem": 330,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 300
+      },
+      "habilidades": [
+        "transpor",
+        "dinamica-louvor"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-louvor-a1",
+          "titulo": "Louvor: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-louvor-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-louvor-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-louvor-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n3-louvor-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-louvor-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n3-bossa-mpb",
+      "titulo": "Bossa nova e MPB: o baixo do violão",
+      "resumo": "Fundamental e quinta da bossa, a levada de MPB e o diálogo com o violão.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 3,
+      "categoria": "estilo",
+      "estilos": [
+        "mpb",
+        "samba",
+        "jazz"
+      ],
+      "preRequisitos": [
+        "bx-n2-samba-baiao",
+        "bx-n3-tetrades"
+      ],
+      "essencial": false,
+      "ordem": 340,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 360
+      },
+      "habilidades": [
+        "bossa"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n3-bossa-mpb-a1",
+          "titulo": "Bossa nova e MPB: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n3-bossa-mpb-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n3-bossa-mpb-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n3-bossa-mpb-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n3-bossa-mpb-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n3-bossa-mpb-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n4-modos",
+      "titulo": "Modos gregos no braço",
+      "resumo": "Dórico, mixolídio, frígio e cia.: o som de cada um e onde aparecem no rock, no jazz e no metal.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 4,
+      "categoria": "teoria",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n3-braco-todo",
+        "bx-n3-tetrades"
+      ],
+      "essencial": true,
+      "ordem": 350,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 360
+      },
+      "habilidades": [
+        "modos"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n4-modos-a1",
+          "titulo": "Modos gregos no braço: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n4-modos-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n4-modos-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n4-modos-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n4-modos-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n4-leitura-ritmica",
+      "titulo": "Leitura à primeira vista",
+      "resumo": "Ler e tocar partitura de banda sem ensaiar, do jeito que estúdio e big band pedem.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 4,
+      "categoria": "leitura",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n3-partitura"
+      ],
+      "essencial": true,
+      "ordem": 360,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 480
+      },
+      "habilidades": [
+        "leitura-primeira-vista"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n4-leitura-ritmica-a1",
+          "titulo": "Leitura à primeira vista: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n4-leitura-ritmica-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n4-leitura-ritmica-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n4-leitura-ritmica-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n4-leitura-ritmica-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n4-improvisacao",
+      "titulo": "Improvisação e solo de baixo",
+      "resumo": "Frasear em cima de acordes, usar arpejos como mapa e deixar espaço.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 4,
+      "categoria": "harmonia",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n4-modos",
+        "bx-n3-aproximacao"
+      ],
+      "essencial": false,
+      "ordem": 370,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 480
+      },
+      "habilidades": [
+        "solo"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n4-improvisacao-a1",
+          "titulo": "Improvisação e solo de baixo: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n4-improvisacao-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n4-improvisacao-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n4-improvisacao-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n4-improvisacao-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n4-walking-2",
+      "titulo": "Walking bass 2: blues de jazz e rhythm changes",
+      "resumo": "Duas formas que todo jazz session usa, com variação de registro e de ritmo.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 4,
+      "categoria": "estilo",
+      "estilos": [
+        "jazz",
+        "swing"
+      ],
+      "preRequisitos": [
+        "bx-n3-walking-1",
+        "bx-n3-swing-feel"
+      ],
+      "essencial": false,
+      "ordem": 380,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 600
+      },
+      "habilidades": [
+        "walking-avancado"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n4-walking-2-a1",
+          "titulo": "Walking bass 2: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n4-walking-2-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n4-walking-2-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n4-walking-2-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n4-walking-2-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n4-walking-2-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n4-slap-2",
+      "titulo": "Slap 2: double thumb e ghost no slap",
+      "resumo": "Double thumb, hammer, ghost e frases de gospel e funk com slap.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 4,
+      "categoria": "tecnica",
+      "estilos": [
+        "funk",
+        "gospel"
+      ],
+      "preRequisitos": [
+        "bx-n3-slap-1"
+      ],
+      "essencial": false,
+      "ordem": 390,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 600
+      },
+      "habilidades": [
+        "double-thumb"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n4-slap-2-a1",
+          "titulo": "Slap 2: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n4-slap-2-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n4-slap-2-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n4-slap-2-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n4-slap-2-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n4-metal-velocidade",
+      "titulo": "Metal: velocidade, tapping e frígio",
+      "resumo": "Plano de velocidade com metrônomo, tapping de duas mãos e o som do frígio e do menor harmônico.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 4,
+      "categoria": "estilo",
+      "estilos": [
+        "metal"
+      ],
+      "preRequisitos": [
+        "bx-n3-metal-palheta",
+        "bx-n4-modos"
+      ],
+      "essencial": false,
+      "ordem": 400,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 600
+      },
+      "habilidades": [
+        "velocidade",
+        "tapping"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n4-metal-velocidade-a1",
+          "titulo": "Metal: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n4-metal-velocidade-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n4-metal-velocidade-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n4-metal-velocidade-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n4-metal-velocidade-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n4-metal-velocidade-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n4-compassos-impares",
+      "titulo": "Rock progressivo: compassos ímpares",
+      "resumo": "5/4, 7/8 e polirritmia: contar sem se perder e travar com a bateria.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 4,
+      "categoria": "ritmo",
+      "estilos": [
+        "rock",
+        "metal"
+      ],
+      "preRequisitos": [
+        "bx-n3-semicolcheias",
+        "bx-n3-braco-todo"
+      ],
+      "essencial": false,
+      "ordem": 410,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 420
+      },
+      "habilidades": [
+        "compasso-impar"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n4-compassos-impares-a1",
+          "titulo": "Rock progressivo: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n4-compassos-impares-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n4-compassos-impares-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n4-compassos-impares-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n4-compassos-impares-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n4-compassos-impares-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n4-groove-brasileiro",
+      "titulo": "Partido-alto, maracatu e ijexá",
+      "resumo": "Os ritmos que separam o baixista brasileiro do resto, transcritos do instrumento de percussão.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 4,
+      "categoria": "estilo",
+      "estilos": [
+        "samba",
+        "mpb"
+      ],
+      "preRequisitos": [
+        "bx-n2-samba-baiao",
+        "bx-n3-semicolcheias"
+      ],
+      "essencial": false,
+      "ordem": 420,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 480
+      },
+      "habilidades": [
+        "partido-alto",
+        "maracatu",
+        "ijexa"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n4-groove-brasileiro-a1",
+          "titulo": "Partido-alto, maracatu e ijexá: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n4-groove-brasileiro-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n4-groove-brasileiro-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n4-groove-brasileiro-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n4-groove-brasileiro-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n4-groove-brasileiro-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "planejado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n5-estudio",
+      "titulo": "Gravação e timbre: DI, amp e plugins",
+      "resumo": "Gravar em casa e em estúdio: DI, microfonação de amp, compressor e o que o técnico vai pedir.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 5,
+      "categoria": "equipamento",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n4-leitura-ritmica"
+      ],
+      "essencial": true,
+      "ordem": 430,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 240
+      },
+      "habilidades": [
+        "gravar",
+        "timbre"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n5-estudio-a1",
+          "titulo": "Gravação e timbre: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n5-estudio-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n5-estudio-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n5-estudio-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n5-estudio-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n5-sideman",
+      "titulo": "Profissão sideman: ensaio, setlist e cachê",
+      "resumo": "Tirar repertório rápido, montar mapa de música, negociar cachê e se manter chamado.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 5,
+      "categoria": "carreira",
+      "estilos": [],
+      "preRequisitos": [
+        "bx-n4-leitura-ritmica"
+      ],
+      "essencial": true,
+      "ordem": 440,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 120
+      },
+      "habilidades": [
+        "carreira"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n5-sideman-a1",
+          "titulo": "Profissão sideman: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n5-sideman-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n5-sideman-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n5-sideman-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n5-sideman-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "publicado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n5-standards",
+      "titulo": "Formas de standards: tocar em jam",
+      "resumo": "AABA, blues e rhythm changes de cabeça, com temas originais da GrooveClass para treinar a forma.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 5,
+      "categoria": "estilo",
+      "estilos": [
+        "jazz",
+        "swing"
+      ],
+      "preRequisitos": [
+        "bx-n4-walking-2",
+        "bx-n4-leitura-ritmica"
+      ],
+      "essencial": false,
+      "ordem": 450,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 56,
+        "praticaRecomendadaMin": 900
+      },
+      "habilidades": [
+        "jam-jazz"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n5-standards-a1",
+          "titulo": "Formas de standards: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n5-standards-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n5-standards-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n5-standards-a4",
+          "titulo": "Toque junto com a banda (playback)",
+          "formato": "exercicio",
+          "minutos": 12
+        },
+        {
+          "id": "bx-n5-standards-a5",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n5-standards-a6",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "planejado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    },
+    {
+      "id": "bx-n5-rearmonizacao",
+      "titulo": "Rearmonização e substituição de trítono",
+      "resumo": "Substituto de trítono, dominantes secundários e como o baixo conduz uma rearmonização.",
+      "instrumentos": [
+        "baixo-eletrico-4",
+        "baixo-eletrico-5",
+        "baixo-eletrico-6"
+      ],
+      "nivel": 5,
+      "categoria": "harmonia",
+      "estilos": [
+        "jazz",
+        "gospel",
+        "mpb"
+      ],
+      "preRequisitos": [
+        "bx-n4-walking-2",
+        "bx-n4-modos"
+      ],
+      "essencial": false,
+      "ordem": 460,
+      "formatos": [
+        "exercicio",
+        "pdf",
+        "quiz",
+        "video"
+      ],
+      "duracao": {
+        "conteudoMin": 44,
+        "praticaRecomendadaMin": 600
+      },
+      "habilidades": [
+        "rearmonizar"
+      ],
+      "aulas": [
+        {
+          "id": "bx-n5-rearmonizacao-a1",
+          "titulo": "Rearmonização e substituição de trítono: conceito",
+          "formato": "video",
+          "minutos": 10
+        },
+        {
+          "id": "bx-n5-rearmonizacao-a2",
+          "titulo": "Demonstração lenta",
+          "formato": "video",
+          "minutos": 8
+        },
+        {
+          "id": "bx-n5-rearmonizacao-a3",
+          "titulo": "Exercícios guiados",
+          "formato": "exercicio",
+          "minutos": 15
+        },
+        {
+          "id": "bx-n5-rearmonizacao-a4",
+          "titulo": "Material em PDF",
+          "formato": "pdf",
+          "minutos": 6
+        },
+        {
+          "id": "bx-n5-rearmonizacao-a5",
+          "titulo": "Teste do módulo",
+          "formato": "quiz",
+          "minutos": 5
+        }
+      ],
+      "status": "planejado",
+      "versao": 1,
+      "avaliacao": {
+        "tipo": "quiz",
+        "criterio": "Acertar 80% do teste do módulo."
+      }
+    }
+  ]
+}

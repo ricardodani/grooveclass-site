@@ -1,0 +1,834 @@
+<title>Tônica Contrabaixo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: app shell com cabeçalho fixo; cada tela é uma "view" roteada por #hash. O braço do baixo (jacarandá + trastes níquel) é o elemento-assinatura. */
+:root{
+  --bg:#EEF0F3; --surface:#FFFFFF; --surface-2:#F6F7F9; --ink:#17161D; --muted:#5B5A68; --line:#D9DBE2;
+  --accent:#C9741A; --accent-ink:#8C4A06; --accent-soft:#F7E6D2;
+  --wood:#3A1F26; --wood-2:#4A2830; --nickel:#C7CAD1; --fret:#9EA3AD; --inlay:#E9E1D3;
+  --good:#23845A; --good-soft:#DDF1E7; --warn:#B4531A;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121116; --surface:#1B1A21; --surface-2:#23212A; --ink:#ECEAF1; --muted:#A3A0B1; --line:#2F2C38;
+  --accent:#EE9A45; --accent-ink:#F6C389; --accent-soft:#3A2816;
+  --wood:#2B161B; --wood-2:#381E24; --nickel:#AEB2BA; --fret:#7E838D; --inlay:#CFC6B6;
+  --good:#4CC28A; --good-soft:#173527; --warn:#F08A4B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121116; --surface:#1B1A21; --surface-2:#23212A; --ink:#ECEAF1; --muted:#A3A0B1; --line:#2F2C38;
+  --accent:#EE9A45; --accent-ink:#F6C389; --accent-soft:#3A2816;
+  --wood:#2B161B; --wood-2:#381E24; --nickel:#AEB2BA; --fret:#7E838D; --inlay:#CFC6B6;
+  --good:#4CC28A; --good-soft:#173527; --warn:#F08A4B; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent-ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--muted)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.tab-nums{font-variant-numeric:tabular-nums}
+
+/* faixa de protótipo */
+.demo-bar{background:var(--wood);color:#F3E9DC;font-size:.8rem}
+.demo-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:6px}
+.demo-bar a{color:#F6C389}
+
+/* cabeçalho */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em;flex:none}
+.logo svg{display:block}
+.logo small{font-family:var(--body);font-weight:600;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+nav.main{display:flex;gap:4px;align-items:center;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav.main::-webkit-scrollbar{display:none}
+nav.main .grp{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:0 6px 0 12px;white-space:nowrap;font-weight:600}
+nav.main .grp:first-child{padding-left:0}
+nav.main a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:7px 11px;border-radius:7px;font-weight:500;font-size:.92rem}
+nav.main a:hover{background:var(--surface-2)}
+nav.main a.on{background:var(--ink);color:var(--surface)}
+nav.main .sep{width:1px;height:22px;background:var(--line);margin:0 6px;flex:none}
+
+main{padding-block:32px 64px}
+.view{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+.view>*,.stack>*,.grid>*,.tabpane>*{min-width:0}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1A0F04}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.sm{padding:6px 11px;font-size:.85rem}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.good{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.chip.acc{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.sup{display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;letter-spacing:.04em;border:1px dashed var(--accent);color:var(--accent-ink);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:middle;text-decoration:none;line-height:1.5}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.stack{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+
+/* ===== braço do baixo ===== */
+.fb-scroll{overflow-x:auto;border-radius:var(--r);background:var(--wood)}
+.fb{--cols:13;display:grid;grid-template-columns:44px repeat(12,minmax(46px,1fr));min-width:640px;position:relative;padding:10px 10px 0 0;background:linear-gradient(180deg,var(--wood-2),var(--wood) 40%,var(--wood-2))}
+.fb.compact{min-width:560px;grid-template-columns:36px repeat(12,minmax(38px,1fr))}
+.fb .cell{position:relative;height:42px;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0;border-right:3px solid var(--fret)}
+.fb.compact .cell{height:34px}
+.fb .cell.nut{border-right:6px solid var(--inlay);justify-content:flex-start;padding-left:10px}
+.fb .cell::before{content:"";position:absolute;left:0;right:-3px;top:50%;height:var(--sw,2px);background:var(--nickel);transform:translateY(-50%);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.fb .cell.nut::before{left:30px}
+.fb .sname{position:relative;z-index:1;font-family:var(--mono);font-size:.72rem;color:#D8CCBB;font-weight:600}
+.fb .dot{position:relative;z-index:2;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.68rem;font-weight:600;background:#EDE7DC;color:#2A1A1E;box-shadow:0 1px 2px rgba(0,0,0,.4);transition:transform .12s}
+.fb.compact .dot{width:24px;height:24px;font-size:.62rem}
+.fb .dot.root{background:var(--accent);color:#1A0F04}
+.fb .cell:hover .dot{transform:scale(1.12)}
+.fb .cell.flash .dot{transform:scale(1.3);box-shadow:0 0 0 6px rgba(238,154,69,.35)}
+.fb .cell.ghost:hover::after{content:"";position:absolute;z-index:2;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25)}
+.fb-marks{display:grid;grid-template-columns:44px repeat(12,minmax(46px,1fr));min-width:640px;padding:4px 10px 8px 0;color:#CDBFAD;font-family:var(--mono);font-size:.68rem}
+.fb-marks.compact{min-width:560px;grid-template-columns:36px repeat(12,minmax(38px,1fr))}
+.fb-marks span{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fb-marks i{width:7px;height:7px;border-radius:50%;background:var(--inlay);display:block}
+.fb-marks i.dbl{box-shadow:10px 0 0 var(--inlay);transform:translateX(-5px)}
+.fb-marks i.no{background:transparent}
+
+/* ===== landing ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero .lead{font-size:1.1rem;color:var(--muted);max-width:52ch;margin-top:14px}
+.hero .ctas{margin-top:24px}
+.hero .proof{margin-top:20px;display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.hero .proof b{color:var(--ink);font-family:var(--display);font-size:1.15rem;display:block}
+.hero-tool{display:grid;gap:10px}
+.hero-tool .cap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.toolcard{display:grid;gap:10px;align-content:start;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.toolcard:hover{border-color:var(--accent)}
+.toolcard .ic{width:40px;height:40px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.section-head p{max-width:60ch}
+.trilha{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.trilha:last-child{border-bottom:1px solid var(--line)}
+.trilha .lvl{font-family:var(--mono);font-size:.75rem;color:var(--muted);width:7ch}
+.feat{display:grid;gap:8px}
+.feat .num{font-family:var(--mono);font-size:.8rem;color:var(--accent-ink)}
+
+/* ===== ferramentas ===== */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.ctrl label{display:grid;gap:4px;font-size:.78rem;font-weight:600;color:var(--muted)}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--ink);color:var(--surface)}
+.notes-row{display:flex;gap:6px;flex-wrap:wrap}
+.notes-row span{font-family:var(--mono);font-size:.82rem;padding:3px 9px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line)}
+.notes-row span.r{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:600}
+
+.metro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:720px){.metro{grid-template-columns:1fr}}
+.bpm{font-family:var(--display);font-size:5rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.beats{display:flex;gap:12px;margin-top:16px}
+.beats i{width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:2px solid var(--line);transition:background .05s}
+.beats i.on{background:var(--ink);border-color:var(--ink)}
+.beats i.on.first{background:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.tun{display:grid;gap:18px}
+.tun-strings{display:flex;gap:8px;flex-wrap:wrap}
+.tun-strings button{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 12px;display:grid;justify-items:center;min-width:56px;line-height:1.1}
+.tun-strings button b{font-family:var(--display);font-size:1.3rem}
+.tun-strings button span{font-family:var(--mono);font-size:.66rem;color:var(--muted)}
+.tun-strings button.on{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.tun-strings button.on span{color:var(--surface);opacity:.75}
+.tun-strings button.hit{box-shadow:0 0 0 2px var(--accent) inset}
+.tun-read{display:flex;align-items:baseline;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center}
+.tun-read b{font-family:var(--display);font-size:4rem;font-weight:800;line-height:1;min-width:2ch;transition:color .15s}
+.tun-read span{font-family:var(--mono);font-size:.9rem;color:var(--muted);min-width:9ch}
+.tun-track{position:relative;height:64px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);margin:0 8px}
+.tun-track::before{content:"";position:absolute;left:18px;right:18px;top:50%;height:2px;background:var(--line);transform:translateY(-50%)}
+.tun-track .tick{position:absolute;top:50%;width:2px;height:16px;background:var(--line);transform:translate(-50%,-50%)}
+.tun-track .zone{position:absolute;top:8px;bottom:8px;left:calc(50% - 5%);width:10%;border-radius:999px;background:var(--good-soft)}
+.tun-target{position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;border:3px solid var(--muted);transform:translate(-50%,-50%);background:var(--surface);transition:border-color .15s,background .15s}
+.tun-needle{position:absolute;left:50%;top:50%;width:28px;height:28px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);transition:left .12s linear,background .15s,opacity .2s;box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:.25}
+.tun.sig .tun-needle{opacity:1}
+.tun.ok .tun-needle{background:var(--good)}
+.tun.ok .tun-target{border-color:var(--good);background:var(--good-soft)}
+.tun.ok .tun-read b{color:var(--good)}
+.tun-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:-10px 26px 0}
+.tun-msg{text-align:center;min-height:1.5em;font-weight:600}
+.tun.ok .tun-msg{color:var(--good)}
+.ear-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.ear-opts button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:12px;font-weight:600}
+.ear-opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.ear-opts button.wrong{border-color:var(--warn);color:var(--warn)}
+
+/* ===== painel ===== */
+.dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.dash{grid-template-columns:1fr}}
+.next{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:520px){.next{grid-template-columns:1fr}}
+.thumb{aspect-ratio:16/10;max-width:100%;border-radius:8px;background:var(--wood);position:relative;overflow:hidden}
+.thumb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 34px,var(--fret) 34px 36px),repeating-linear-gradient(180deg,transparent 0 14px,var(--nickel) 14px 15px);opacity:.55}
+.thumb .play{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar.good>i{background:var(--good)}
+.mod{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mod .st{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;border:2px solid var(--line);color:var(--muted)}
+.mod .st.done{background:var(--good);border-color:var(--good);color:#fff}
+.mod .st.cur{border-color:var(--accent);color:var(--accent-ink)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px;margin-top:12px;position:relative}
+.week .col{display:grid;gap:6px;justify-items:center;height:100%;grid-template-rows:1fr auto}
+.week .b{width:100%;max-width:28px;align-self:end;background:var(--ink);opacity:.82;border-radius:4px 4px 0 0;min-height:2px}
+.week .b.today{background:var(--accent);opacity:1}
+.week small{font-size:.72rem;color:var(--muted)}
+.goal-line{position:absolute;left:0;right:0;border-top:1px dashed var(--muted);font-size:.65rem;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpis b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.kpis span{font-size:.78rem;color:var(--muted)}
+.list-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.datebox{width:46px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px 0;line-height:1.1}
+.datebox b{display:block;font-family:var(--display);font-size:1.2rem}
+.datebox small{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* ===== aula ===== */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media (max-width:960px){.lesson{grid-template-columns:1fr}}
+.player{aspect-ratio:16/9;max-width:100%;border-radius:var(--r);background:#0E0C10;position:relative;overflow:hidden;color:#F3E9DC}
+.player .stage{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,#4A2830 0%,#1A0E12 70%)}
+.player .stage::after{content:"";position:absolute;left:8%;right:8%;top:38%;height:26%;background:repeating-linear-gradient(90deg,transparent 0 46px,#9EA3AD 46px 49px),repeating-linear-gradient(180deg,transparent 0 13px,#C7CAD1 13px 15px);opacity:.35;transform:perspective(500px) rotateX(18deg)}
+.player .big{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--accent);border:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.player .label{position:absolute;left:16px;top:14px;z-index:2;font-size:.8rem;opacity:.85}
+.player .ctrls{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:10px 14px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);display:grid;gap:6px}
+.player .prog{height:5px;background:rgba(255,255,255,.2);border-radius:9px;position:relative;cursor:pointer}
+.player .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:9px}
+.player .prog b{position:absolute;top:-3px;width:2px;height:11px;background:rgba(255,255,255,.6)}
+.player .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.75rem}
+.chapters{display:grid;gap:2px}
+.chapters button{display:grid;grid-template-columns:52px minmax(0,1fr);text-align:left;border:0;background:none;padding:7px 8px;border-radius:6px}
+.chapters button:hover{background:var(--surface-2)}
+.chapters button.on{background:var(--accent-soft)}
+.chapters .t{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.tabpane{padding-top:18px}
+.tab-tab{font-family:var(--mono);font-size:.88rem;line-height:1.5;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0}
+.pdf{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center}
+.pdf .sheet{width:64px;height:82px;border-radius:4px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.pdf .sheet::before{content:"";position:absolute;left:8px;right:8px;top:12px;height:40px;background:repeating-linear-gradient(180deg,var(--muted) 0 1px,transparent 1px 5px);opacity:.5}
+.pdf .sheet::after{content:"PDF";position:absolute;bottom:6px;left:8px;font-size:.6rem;font-weight:700;color:var(--warn)}
+.q{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.q .opts{display:flex;gap:8px;flex-wrap:wrap}
+.q .opts button{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:7px 12px}
+.q .opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:600}
+.q .opts button.wrong{border-color:var(--warn);color:var(--warn);text-decoration:line-through}
+.q .fb-msg{font-size:.86rem}
+.lessons-nav .li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 6px;border-radius:6px;font-size:.9rem}
+.lessons-nav .li.cur{background:var(--accent-soft);font-weight:600}
+.lessons-nav .ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.6rem}
+.lessons-nav .ck.done{background:var(--good);border-color:var(--good);color:#fff}
+.comment{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.av.prof{background:var(--accent);border-color:var(--accent);color:#1A0F04}
+
+/* ===== ao vivo ===== */
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+@media (max-width:900px){.live{grid-template-columns:1fr}}
+.sess{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-align:left;width:100%}
+.sess.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.live-detail .when{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.livetag{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
+.livetag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn)}
+
+/* ===== planos ===== */
+.plan{display:grid;gap:14px;align-content:start}
+.plan.feat-plan{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.price{font-family:var(--display);font-size:2.4rem;font-weight:800;line-height:1}
+.price small{font-family:var(--body);font-size:.85rem;font-weight:500;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.92rem}
+.plan li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.plan li::before{content:"✓";color:var(--good);font-weight:700}
+.plan li.no::before{content:"–";color:var(--muted)}
+.plan li.no{color:var(--muted)}
+
+/* ===== suposições ===== */
+.assume{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.assume .k{font-family:var(--mono);font-size:.78rem;color:var(--accent-ink);padding-top:2px;width:3ch}
+.assume p{max-width:75ch}
+.risk{border-left:3px solid var(--warn);padding:4px 0 4px 14px}
+
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:.82rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:.9rem;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="demo-bar"><div class="wrap"><span><b>Protótipo de telas.</b> Nome “Tônica” provisório, dados e pessoas fictícios. Itens marcados com <span class="sup" style="border-color:#F6C389;color:#F6C389">S</span> são suposições.</span><a href="#suposicoes">Ver suposições e riscos</a></div></div>
+
+<header class="top">
+<meta name="robots" content="noindex, nofollow"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Tônica, início">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--wood)"/><line x1="6" y1="9" x2="22" y2="9" stroke="var(--nickel)" stroke-width="1.2"/><line x1="6" y1="13" x2="22" y2="13" stroke="var(--nickel)" stroke-width="1.4"/><line x1="6" y1="17" x2="22" y2="17" stroke="var(--nickel)" stroke-width="1.7"/><line x1="6" y1="21" x2="22" y2="21" stroke="var(--nickel)" stroke-width="2"/><circle cx="15" cy="17" r="4" fill="var(--accent)"/></svg>
+    tônica <small>baixo</small>
+  </a>
+  <nav class="main" aria-label="Telas">
+    <span class="grp">Site aberto</span>
+    <a href="#inicio" data-v="inicio">Início</a>
+    <a href="#ferramentas" data-v="ferramentas">Ferramentas grátis</a>
+    <a href="#planos" data-v="planos">Planos</a>
+    <span class="sep"></span>
+    <span class="grp">Área do aluno</span>
+    <a href="#painel" data-v="painel">Painel</a>
+    <a href="#aula" data-v="aula">Aula</a>
+    <a href="#ao-vivo" data-v="ao-vivo">Ao vivo</a>
+    <span class="sep"></span>
+    <a href="#suposicoes" data-v="suposicoes">Suposições</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- ================= INÍCIO ================= -->
+<section class="view" id="v-inicio">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Curso online de contrabaixo</div>
+      <h1 style="margin-top:10px">Do primeiro groove ao walking bass, com método.</h1>
+      <p class="lead">Trilhas em vídeo com PDF e exercícios que corrigem na hora, aulas ao vivo toda semana e ferramentas de estudo que você usa de graça, sem cadastro.</p>
+      <div class="row ctas"><a class="btn primary" href="#ferramentas">Usar as ferramentas grátis</a><a class="btn" href="#planos">Ver planos</a></div>
+      <div class="proof"><div><b>4 trilhas</b>iniciante ao intermediário</div><div><b>1 aula ao vivo</b>por semana<span class="sup" title="Suposição">S</span></div><div><b>7 dias</b>para desistir e receber de volta</div></div>
+    </div>
+    <div class="hero-tool">
+      <div class="cap"><span><b>Pentatônica menor em Lá</b> <span class="muted">· toque nas notas</span></span><a href="#ferramentas">Abrir o braço completo →</a></div>
+      <div class="fb-scroll" id="heroFb"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-head"><div><div class="eyebrow">Abertas para todo mundo</div><h2 style="margin-top:6px">Ferramentas de estudo</h2></div><p class="muted">Funcionam no navegador, sem login. São a porta de entrada: quem usa o metrônomo hoje é quem assina amanhã.</p></div>
+    <div class="grid g4">
+      <a class="panel toolcard" href="#ferramentas" data-tool="braco"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18M8 4v16M14 4v16"/></svg></span><h3>Braço interativo</h3><p class="muted">Escalas e arpejos em qualquer tom, com som.</p></a>
+      <a class="panel toolcard" href="#ferramentas" data-tool="metro"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l4 18H5L9 3zM12 16l5-9"/></svg></span><h3>Metrônomo</h3><p class="muted">De 40 a 220 bpm, com tap tempo e compassos.</p></a>
+      <a class="panel toolcard" href="#ferramentas" data-tool="afinador"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18a8 8 0 1116 0M12 18l4-7"/></svg></span><h3>Afinador</h3><p class="muted">Pelo microfone, com nota de referência para cada corda.</p></a>
+      <a class="panel toolcard" href="#ferramentas" data-tool="ouvido"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15c0 3 2 5 4 5s3-2 3-4 4-3 4-7a6 6 0 10-12 0"/></svg></span><h3>Treino de ouvido</h3><p class="muted">Reconheça intervalos em rodadas de 10.</p></a>
+    </div>
+  </div>
+
+  <div class="grid g3">
+    <div class="feat"><span class="num">vídeo + PDF + exercício</span><h3>Cada aula fecha um ciclo</h3><p class="muted">Você assiste, baixa a tablatura, toca no andamento do metrônomo e só avança depois do teste.</p></div>
+    <div class="feat"><span class="num">correção na hora</span><h3>Testes e jogos de teoria</h3><p class="muted">Perguntas sobre o que acabou de ver e treino de ouvido ligado à aula, não a um banco genérico.</p></div>
+    <div class="feat"><span class="num">toda semana</span><h3>Aulas ao vivo e plantão</h3><p class="muted">Masterclass, plantão de dúvidas e correção dos vídeos que os alunos enviam.</p></div>
+  </div>
+
+  <div>
+    <div class="section-head"><div><div class="eyebrow">Conteúdo da área do aluno</div><h2 style="margin-top:6px">Trilhas</h2></div><a class="btn sm" href="#painel">Ver como aluno →</a></div>
+    <div>
+      <div class="trilha"><span class="lvl">nível 1</span><div><h3>Fundamentos do contrabaixo</h3><p class="muted">Postura, mão direita com dois dedos, escalas e os primeiros shapes.</p></div><span class="chip">27 aulas</span></div>
+      <div class="trilha"><span class="lvl">nível 2</span><div><h3>Groove e levadas brasileiras</h3><p class="muted">Colcheias, semicolcheias, samba, baião e pop com o bumbo.</p></div><span class="chip">32 aulas</span></div>
+      <div class="trilha"><span class="lvl">nível 2</span><div><h3>Leitura e teoria aplicada</h3><p class="muted">Tablatura, partitura em clave de fá, intervalos e campo harmônico.</p></div><span class="chip">24 aulas</span></div>
+      <div class="trilha"><span class="lvl">nível 3</span><div><h3>Walking bass e jazz</h3><p class="muted">Arpejos de tétrade, notas de aproximação e linhas sobre ii–V–I.</p></div><span class="chip acc">em breve</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FERRAMENTAS ================= -->
+<section class="view" id="v-ferramentas" hidden>
+  <div><div class="eyebrow">Grátis, sem cadastro</div><h1 style="margin-top:8px;font-size:clamp(1.8rem,4vw,2.6rem)">Ferramentas de estudo</h1></div>
+  <div>
+    <div class="tabs" role="tablist">
+      <button data-t="braco" class="on">Braço interativo</button><button data-t="metro">Metrônomo</button><button data-t="afinador">Afinador</button><button data-t="ouvido">Treino de ouvido</button>
+    </div>
+
+    <div class="tabpane" data-p="braco">
+      <div class="stack" style="gap:16px">
+        <div class="ctrl">
+          <label for="fbRoot">Tônica<select id="fbRoot"></select></label>
+          <label for="fbScale">Escala ou arpejo<select id="fbScale"></select></label>
+          <label>Mostrar<span class="seg" id="fbLabels"><button data-l="note" class="on">Notas</button><button data-l="int">Intervalos</button><button data-l="solf">Dó Ré Mi</button></span></label>
+          <button class="btn sm" id="fbPlay">▶ Tocar a escala</button>
+        </div>
+        <div class="fb-scroll" id="toolFb"></div>
+        <div class="row between"><div class="notes-row" id="fbNotes"></div><span class="muted" style="font-size:.85rem">Baixo de 4 cordas, afinação padrão (E A D G).<span class="sup" title="Suposição">S</span> Clique em qualquer casa para ouvir.</span></div>
+      </div>
+    </div>
+
+    <div class="tabpane" data-p="metro" hidden>
+      <div class="panel metro">
+        <div>
+          <div class="bpm tab-nums"><span id="mBpm">80</span> <span style="font-size:1rem;font-weight:600;color:var(--muted)">bpm</span></div>
+          <div class="beats" id="mBeats"></div>
+        </div>
+        <div class="stack" style="gap:14px">
+          <label for="mRange" class="eyebrow">Andamento</label>
+          <input type="range" id="mRange" min="40" max="220" value="80">
+          <div class="row">
+            <span class="seg" id="mSig"><button data-s="2">2/4</button><button data-s="3">3/4</button><button data-s="4" class="on">4/4</button></span>
+            <button class="btn sm" id="mTap">Tap</button>
+            <button class="btn sm" id="mMinus">−5</button><button class="btn sm" id="mPlus">+5</button>
+          </div>
+          <button class="btn primary" id="mStart" style="justify-content:center">▶ Iniciar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpane" data-p="afinador" hidden>
+      <div class="panel tun" id="tun">
+        <div class="row between">
+          <div class="tun-strings" id="tunStrings" role="group" aria-label="Corda"></div>
+          <div class="row"><button class="btn primary sm" id="tunMic">Ativar microfone</button><button class="btn sm" id="tunSim">Simular</button><button class="btn sm" id="tunRef">▶ Ouvir referência</button></div>
+        </div>
+        <div class="tun-read" aria-live="polite"><span id="tunHz" class="tab-nums">— Hz</span><b id="tunNote">–</b><span id="tunCents" class="tab-nums">— cents</span></div>
+        <div class="tun-track" id="tunTrack"><span class="zone"></span><span class="tun-target"></span><span class="tun-needle" id="tunNeedle"></span></div>
+        <div class="tun-scale"><span>−50</span><span>−25</span><span>0</span><span>+25</span><span>+50</span></div>
+        <p class="tun-msg" id="tunMsg">Ative o microfone e toque uma corda solta.</p>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:10px;max-width:75ch">O círculo do meio é a afinação certa. O círculo laranja é o que o microfone está ouvindo e fica verde a até 5 cents da nota. Em “Auto”, o afinador escolhe a corda mais próxima.</p>
+    </div>
+
+    <div class="tabpane" data-p="ouvido" hidden>
+      <div class="panel stack" style="gap:16px">
+        <div class="row between"><div><h3>Qual intervalo você ouviu?</h3><p class="muted">Duas notas, uma depois da outra, na região grave.</p></div><div class="row"><span class="chip tab-nums" id="earScore">0 de 0</span><span class="chip tab-nums" id="earRound">rodada 1/10</span></div></div>
+        <div class="row"><button class="btn primary" id="earPlay">▶ Ouvir</button><button class="btn sm" id="earNext">Próximo</button></div>
+        <div class="ear-opts" id="earOpts"></div>
+        <p class="muted" id="earMsg" style="min-height:1.5em"></p>
+      </div>
+    </div>
+  </div>
+  <div class="panel row between" style="background:var(--surface-2)"><div><h3>Gostou? A área do aluno usa essas ferramentas dentro de cada aula.</h3><p class="muted">O braço já abre na escala da aula e o metrônomo no andamento do exercício.</p></div><a class="btn primary" href="#planos">Conhecer os planos</a></div>
+</section>
+
+<!-- ================= PLANOS ================= -->
+<section class="view" id="v-planos" hidden>
+  <div><div class="eyebrow">Planos</div><h1 style="margin-top:8px;font-size:clamp(1.8rem,4vw,2.6rem)">Comece de graça. Assine quando quiser a trilha completa.</h1><p class="muted" style="margin-top:10px">Preços são placeholders para o protótipo.<span class="sup" title="Suposição">S</span></p></div>
+  <div class="grid g3">
+    <div class="panel plan"><div class="eyebrow">Aberto</div><div class="price">R$ 0</div><ul><li>Todas as ferramentas de estudo</li><li>3 primeiras aulas da trilha Fundamentos</li><li>Treino de ouvido sem limite</li><li class="no">PDFs e exercícios corrigidos</li><li class="no">Aulas ao vivo</li></ul><a class="btn" href="#ferramentas">Usar agora</a></div>
+    <div class="panel plan feat-plan"><div class="row between"><div class="eyebrow">Aluno anual</div><span class="chip acc">mais escolhido</span></div><div class="price tab-nums">R$ 29,90 <small>/mês</small></div><p class="muted" style="font-size:.85rem">R$ 358,80 por ano, no Pix ou em até 12× no cartão</p><ul><li>Todas as trilhas e aulas novas</li><li>PDFs, tablaturas e exercícios</li><li>Testes e jogos ligados às aulas</li><li>Aulas ao vivo e gravações</li><li>Envio de 1 vídeo por mês para correção</li></ul><a class="btn primary" href="#painel">Assinar (demo)</a></div>
+    <div class="panel plan"><div class="eyebrow">Aluno mensal</div><div class="price tab-nums">R$ 39,90 <small>/mês</small></div><p class="muted" style="font-size:.85rem">Cancele quando quiser</p><ul><li>Todas as trilhas e aulas novas</li><li>PDFs, tablaturas e exercícios</li><li>Testes e jogos ligados às aulas</li><li>Aulas ao vivo e gravações</li><li class="no">Correção de vídeo</li></ul><a class="btn" href="#painel">Assinar (demo)</a></div>
+  </div>
+  <p class="muted" style="font-size:.85rem;max-width:80ch">Compra online tem direito de arrependimento de 7 dias (CDC, art. 49), com devolução integral. Menores de 18 anos assinam com o consentimento de um responsável (LGPD, art. 14).</p>
+</section>
+
+<!-- ================= PAINEL ================= -->
+<section class="view" id="v-painel" hidden>
+  <div class="row between"><div><div class="eyebrow">Quinta-feira, 26 de novembro</div><h1 style="margin-top:6px;font-size:clamp(1.8rem,4vw,2.5rem)">Oi, Marina. Bora fechar o shape 1?</h1></div><span class="chip good">Plano anual ativo</span></div>
+  <div class="dash">
+    <div class="stack" style="gap:16px">
+      <div class="panel next">
+        <a class="thumb" href="#aula" aria-label="Continuar aula"><span class="play"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#1A0F04"/></svg></span></a>
+        <div class="stack" style="gap:6px">
+          <span class="eyebrow">Continuar de onde parou · 6:12 de 14:38</span>
+          <h2 style="font-size:1.35rem">Pentatônica menor em Lá: shape 1</h2>
+          <p class="muted">Módulo 2 · Aula 5 · Escalas e shapes</p>
+          <div class="bar"><i style="width:42%"></i></div>
+          <div class="row" style="margin-top:6px"><a class="btn primary sm" href="#aula">Continuar aula</a><span class="muted" style="font-size:.85rem">Depois: teste de 3 perguntas</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row between"><div><h3>Trilha: Fundamentos do contrabaixo</h3><p class="muted tab-nums" style="font-size:.88rem">10 de 27 aulas · 37%</p></div><span class="chip tab-nums">certificado aos 100%</span></div>
+        <div class="bar good" style="margin:12px 0 6px"><i style="width:37%"></i></div>
+        <div class="mod"><span class="st done">✓</span><div><b>1. Postura e mão direita</b><p class="muted" style="font-size:.85rem">Dois dedos, abafamento, alternância</p></div><span class="muted tab-nums" style="font-size:.85rem">6/6</span></div>
+        <div class="mod"><span class="st cur">2</span><div><b>2. Escalas e shapes</b><p class="muted" style="font-size:.85rem">Maior, menor, pentatônicas no braço todo</p></div><span class="muted tab-nums" style="font-size:.85rem">4/8</span></div>
+        <div class="mod"><span class="st">3</span><div><b>3. Groove em colcheias</b><p class="muted" style="font-size:.85rem">Travando com o bumbo e a caixa</p></div><span class="muted tab-nums" style="font-size:.85rem">0/7</span></div>
+        <div class="mod"><span class="st">4</span><div><b>4. Tablatura e partitura</b><p class="muted" style="font-size:.85rem">Leitura em clave de fá, figuras e pausas</p></div><span class="muted tab-nums" style="font-size:.85rem">0/6</span></div>
+      </div>
+    </div>
+    <div class="stack" style="gap:16px">
+      <div class="panel">
+        <div class="row between"><h3>Prática da semana</h3><span class="chip good tab-nums">meta batida</span></div>
+        <div class="kpis" style="margin-top:12px"><div><b class="tab-nums">165</b><span>minutos</span></div><div><b class="tab-nums">6</b><span>dias tocando</span></div><div><b class="tab-nums">86%</b><span>acerto nos testes</span></div></div>
+        <div class="week" id="week"></div>
+        <p class="muted" style="font-size:.78rem;margin-top:8px">Minutos registrados pelo metrônomo da aula e pelo registro manual.<span class="sup" title="Suposição">S</span></p>
+      </div>
+      <div class="panel">
+        <div class="row between"><h3>Próximas ao vivo</h3><a href="#ao-vivo" style="font-size:.85rem">Agenda →</a></div>
+        <div class="list-item"><div class="datebox"><b>3</b><small>dez</small></div><div><b>Plantão: pentatônica</b><p class="muted" style="font-size:.85rem">Qui · 20h · Prof. Davi</p></div><span class="chip acc">sua aula</span></div>
+        <div class="list-item"><div class="datebox"><b>5</b><small>dez</small></div><div><b>Masterclass: groove de samba</b><p class="muted" style="font-size:.85rem">Sáb · 10h · Prof. Lia</p></div><span></span></div>
+      </div>
+      <div class="panel">
+        <h3>Pendências</h3>
+        <div class="list-item"><span class="chip">teste</span><div>Shape 1: 3 perguntas</div><a href="#aula" style="font-size:.85rem">fazer</a></div>
+        <div class="list-item"><span class="chip">vídeo</span><div>Enviar groove 2 para correção</div><span class="muted" style="font-size:.82rem">até 30/11</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AULA ================= -->
+<section class="view" id="v-aula" hidden>
+  <div class="lesson">
+    <div class="stack" style="gap:18px">
+      <div><div class="eyebrow"><a href="#painel">Fundamentos</a> · Módulo 2 · Aula 5</div><h1 style="margin-top:6px;font-size:clamp(1.6rem,3.6vw,2.3rem)">Pentatônica menor em Lá: shape 1</h1></div>
+      <div class="player" id="player">
+        <div class="stage"></div>
+        <span class="label">Prof. Davi Rocha · vídeo fictício<span class="sup" style="border-color:#F6C389;color:#F6C389" title="Suposição: hospedagem de vídeo a definir">S</span></span>
+        <button class="big" id="pPlay" aria-label="Reproduzir"><svg width="24" height="24" viewBox="0 0 16 16" id="pIcon"><path d="M4 2l10 6-10 6z" fill="#1A0F04"/></svg></button>
+        <div class="ctrls"><div class="prog" id="pProg"><i id="pBar"></i></div><div class="meta"><span id="pTime" class="tab-nums">6:12 / 14:38</span><span>1× · legendas · HD</span></div></div>
+      </div>
+      <div class="chapters" id="chapters"></div>
+
+      <div>
+        <div class="tabs" id="lessonTabs"><button data-t="ex" class="on">Exercício</button><button data-t="pdf">Material</button><button data-t="teste">Teste</button><button data-t="duv">Dúvidas <span class="chip" style="margin-left:4px">3</span></button></div>
+        <div class="tabpane" data-lp="ex">
+          <div class="stack" style="gap:14px">
+            <p>Toque o shape subindo e descendo, uma nota por clique do metrônomo. Comece em 70 bpm e só suba quando sair limpo quatro vezes seguidas.</p>
+<pre class="tab-tab">G|-------------------5-7-|
+D|-------------5-7-------|
+A|-------5-7-------------|
+E|-5-8-------------------|
+   A C   D E   G A   C D</pre>
+            <div class="fb-scroll" id="lessonFb"></div>
+            <div class="row"><label class="row" for="exBpm" style="gap:8px;font-weight:600">Andamento <input type="number" id="exBpm" value="70" min="40" max="200" style="width:80px"></label><button class="btn primary sm" id="exPlay">▶ Tocar junto</button><button class="btn sm" id="exLog">Registrar 10 min de prática</button></div>
+          </div>
+        </div>
+        <div class="tabpane" data-lp="pdf" hidden>
+          <div class="stack">
+            <div class="panel pdf"><span class="sheet"></span><div><b>Shape 1 da pentatônica menor</b><p class="muted" style="font-size:.85rem">Tablatura, partitura em clave de fá e diagrama · 2 páginas</p></div><button class="btn sm" data-toast="No produto, baixa o PDF da aula.">Baixar</button></div>
+            <div class="panel pdf"><span class="sheet"></span><div><b>Plano de estudo da semana</b><p class="muted" style="font-size:.85rem">15 minutos por dia, 5 dias · 1 página</p></div><button class="btn sm" data-toast="No produto, baixa o PDF da aula.">Baixar</button></div>
+          </div>
+        </div>
+        <div class="tabpane" data-lp="teste" hidden>
+          <div id="quiz"></div>
+          <p class="muted tab-nums" id="quizScore" style="margin-top:10px"></p>
+        </div>
+        <div class="tabpane" data-lp="duv" hidden>
+          <div class="comment"><span class="av">JP</span><div><b>João P.</b> <span class="muted" style="font-size:.8rem">há 2 dias</span><p>Na casa 8 da corda Mi eu uso o dedo 4 ou o 3?</p></div></div>
+          <div class="comment"><span class="av prof">DR</span><div><b>Prof. Davi</b> <span class="chip acc">professor</span><p>Dedo 4. No shape 1 cada dedo cuida de uma casa: indicador na 5, médio na 6, anelar na 7 e mindinho na 8.</p></div></div>
+          <div class="comment"><span class="av">AL</span><div><b>Ana L.</b> <span class="muted" style="font-size:.8rem">ontem</span><p>Consegui a 90 bpm! Agora tá começando a soar como música.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <aside class="stack" style="gap:16px">
+      <div class="panel lessons-nav">
+        <div class="row between" style="margin-bottom:8px"><h3>Módulo 2</h3><span class="muted tab-nums" style="font-size:.85rem">4/8</span></div>
+        <div id="lessonList"></div>
+      </div>
+      <button class="btn primary" id="doneBtn" style="justify-content:center">Marcar aula como concluída</button>
+      <div class="panel" style="background:var(--surface-2)"><span class="eyebrow">Ao vivo sobre esta aula</span><p style="margin-top:6px"><b>Plantão: pentatônica</b><br><span class="muted">Qui, 3 dez, 20h</span></p><a class="btn sm" href="#ao-vivo" style="margin-top:10px">Ver na agenda</a></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= AO VIVO ================= -->
+<section class="view" id="v-ao-vivo" hidden>
+  <div class="row between"><div><div class="eyebrow">Área do aluno</div><h1 style="margin-top:6px;font-size:clamp(1.8rem,4vw,2.5rem)">Aulas ao vivo</h1></div><span class="seg"><button class="on">Próximas</button><button data-toast="No produto, lista as gravações.">Gravações</button></span></div>
+  <div class="live">
+    <div class="stack" id="sessList"></div>
+    <div class="panel live-detail stack" style="gap:14px" id="sessDetail"></div>
+  </div>
+</section>
+
+<!-- ================= SUPOSIÇÕES ================= -->
+<section class="view" id="v-suposicoes" hidden>
+  <div><div class="eyebrow">Para revisar</div><h1 style="margin-top:6px;font-size:clamp(1.8rem,4vw,2.5rem)">Suposições e riscos deste protótipo</h1><p class="muted" style="margin-top:10px;max-width:70ch">Tudo aqui foi decidido para conseguir desenhar as telas. Nada disso é decisão de produto até você confirmar.</p></div>
+  <div>
+    <div class="assume"><span class="k">S1</span><div><b>Nome e marca “Tônica” são provisórios.</b><p class="muted">É uma palavra comum em música e provavelmente já tem registros parecidos. Antes de usar, buscar no INPI (classes 41 e 9) e checar domínio .com.br.</p></div></div>
+    <div class="assume"><span class="k">S2</span><div><b>Contrabaixo elétrico de 4 cordas, afinação padrão.</b><p class="muted">“Contrabaixo” no Brasil costuma significar o elétrico. Baixo de 5 cordas e acústico ficam fora da v1.</p></div></div>
+    <div class="assume"><span class="k">S3</span><div><b>Preços de R$ 39,90/mês e R$ 358,80/ano são placeholders.</b><p class="muted">Precisam vir da análise de concorrência que está rodando em paralelo, não deste protótipo.</p></div></div>
+    <div class="assume"><span class="k">S4</span><div><b>Aula ao vivo acontece numa ferramenta externa.</b><p class="muted">O botão “Entrar na sala” abriria Zoom, Meet ou YouTube não listado. Streaming próprio é caro e não diferencia na v1.</p></div></div>
+    <div class="assume"><span class="k">S5</span><div><b>Vídeo hospedado em serviço com proteção contra download.</b><p class="muted">Panda Video, Vimeo ou Mux. O player aqui é só uma maquete.</p></div></div>
+    <div class="assume"><span class="k">S6</span><div><b>Afinador lê o microfone no navegador.</b><p class="muted">O visualizador de artifacts do Claude bloqueia o microfone, então ali só o modo “Simular” funciona. Aberto direto no navegador (ou no site real), o microfone funciona. Detecção de nota única é viável; corrigir ritmo e notas em sequência continua fora da v1.</p></div></div>
+    <div class="assume"><span class="k">S7</span><div><b>Prática semanal medida pelo metrônomo da aula e registro manual.</b><p class="muted">É autodeclarada. Serve para engajamento, não como prova de evolução.</p></div></div>
+    <div class="assume"><span class="k">S8</span><div><b>Uma aula ao vivo por semana e 1 correção de vídeo por mês no anual.</b><p class="muted">Isso custa hora de professor e escala mal. O número tem que caber na margem antes de virar promessa na landing.</p></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="panel risk stack"><h3>O que eu não colocaria na v1</h3><p class="muted">Jogos que ouvem o aluno tocar pelo microfone e corrigem nota e ritmo. É o que mais impressiona numa demo e o mais caro de fazer funcionar com baixo (frequências graves, ruído, latência de celular). As telas mostram testes e treino de ouvido, que se fazem bem com HTML e JS.</p></div>
+    <div class="panel risk stack"><h3>Repertório tem custo jurídico</h3><p class="muted">Ensinar linhas de músicas conhecidas exige licença de editora para a transcrição. O protótipo usa só exercícios autorais. Músicas famosas, se entrarem, precisam de acordo antes.</p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap row between"><span>Tônica · protótipo de telas · novembro de 2026</span><span>Dados fictícios, nada aqui é cobrado.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const SOLF=['Dó','Dó#','Ré','Ré#','Mi','Fá','Fá#','Sol','Sol#','Lá','Lá#','Si'];
+const INTS=['1','b2','2','b3','3','4','b5','5','b6','6','b7','7'];
+const SCALES={
+ 'Pentatônica menor':[0,3,5,7,10],'Pentatônica maior':[0,2,4,7,9],'Maior (jônio)':[0,2,4,5,7,9,11],
+ 'Menor natural':[0,2,3,5,7,8,10],'Blues':[0,3,5,6,7,10],'Mixolídio':[0,2,4,5,7,9,10],
+ 'Dórico':[0,2,3,5,7,9,10],'Arpejo maior 7':[0,4,7,11],'Arpejo menor 7':[0,3,7,10],'Arpejo dominante 7':[0,4,7,10]};
+const STRINGS=[{n:'G',m:43,w:1.6},{n:'D',m:38,w:2.2},{n:'A',m:33,w:2.8},{n:'E',m:28,w:3.4}];
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+$$('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+
+/* ---------- áudio ---------- */
+let ctx=null;
+function ac(){ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();} if(ctx.state==='suspended')ctx.resume(); return ctx;}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function pluck(m,when,dur){
+  const c=ac(); const t=when||c.currentTime; dur=dur||1.1;
+  const out=c.createGain(); out.gain.setValueAtTime(0.0001,t); out.gain.exponentialRampToValueAtTime(0.32,t+0.006); out.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  const f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=2; f.frequency.setValueAtTime(1400,t); f.frequency.exponentialRampToValueAtTime(220,t+dur*0.7);
+  const o1=c.createOscillator(); o1.type='sawtooth'; o1.frequency.value=hz(m);
+  const o2=c.createOscillator(); o2.type='sine'; o2.frequency.value=hz(m+12);
+  const g2=c.createGain(); g2.gain.value=0.6;
+  o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(out); out.connect(c.destination);
+  o1.start(t); o2.start(t); o1.stop(t+dur+0.05); o2.stop(t+dur+0.05);
+  return {stop(){const n=c.currentTime; out.gain.cancelScheduledValues(n); out.gain.setValueAtTime(Math.max(out.gain.value,0.0001),n); out.gain.exponentialRampToValueAtTime(0.0001,n+0.06); try{o1.stop(n+0.08);o2.stop(n+0.08)}catch(e){}}};
+}
+function click(when,accent){
+  const c=ac(); const o=c.createOscillator(), g=c.createGain();
+  o.frequency.value=accent?1600:1000; g.gain.setValueAtTime(0.0001,when); g.gain.exponentialRampToValueAtTime(accent?0.5:0.3,when+0.002); g.gain.exponentialRampToValueAtTime(0.0001,when+0.05);
+  o.connect(g); g.connect(c.destination); o.start(when); o.stop(when+0.06);
+}
+
+/* ---------- braço ---------- */
+function renderFb(el,opt){
+  const compact=!!opt.compact, frets=12;
+  const set=new Set(opt.scale.map(i=>(opt.root+i)%12));
+  const only=opt.positions; // opcional: lista de [corda,casa]
+  let h='<div class="fb'+(compact?' compact':'')+'">';
+  STRINGS.forEach((s,si)=>{
+    for(let f=0;f<=frets;f++){
+      const m=s.m+f, pc=m%12, rel=(pc-opt.root+12)%12;
+      let show=set.has(pc); if(only) show=only.some(p=>p[0]===si&&p[1]===f);
+      const lab=opt.labels==='int'?INTS[rel]:opt.labels==='solf'?SOLF[pc]:NOTES[pc];
+      const cls='cell'+(f===0?' nut':'')+(show?'':' ghost');
+      h+='<button class="'+cls+'" style="--sw:'+s.w+'px" data-m="'+m+'" aria-label="Corda '+s.n+', casa '+f+', nota '+NOTES[pc]+'">';
+      if(f===0&&!show) h+='<span class="sname">'+s.n+'</span>';
+      if(show) h+='<span class="dot'+(rel===0?' root':'')+'">'+lab+'</span>';
+      h+='</button>';
+    }
+  });
+  h+='</div><div class="fb-marks'+(compact?' compact':'')+'">';
+  for(let f=0;f<=frets;f++){
+    const mk=[3,5,7,9].includes(f)?'<i></i>':f===12?'<i class="dbl"></i>':'<i class="no"></i>';
+    h+='<span>'+mk+(f===0?'':f)+'</span>';
+  }
+  h+='</div>';
+  el.innerHTML=h;
+  el.querySelectorAll('.cell').forEach(b=>b.addEventListener('click',()=>{pluck(+b.dataset.m);b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),180)}));
+}
+function flashM(el,m){const b=el.querySelector('.cell[data-m="'+m+'"]:has(.dot)')||el.querySelector('.cell[data-m="'+m+'"]'); if(b){b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),200)}}
+
+const AMIN_SHAPE=[[3,5],[3,8],[2,5],[2,7],[1,5],[1,7],[0,5],[0,7]];
+renderFb($('#heroFb'),{root:9,scale:SCALES['Pentatônica menor'],labels:'note',compact:true});
+
+const fbState={root:4,scale:'Pentatônica menor',labels:'note'};
+NOTES.forEach((n,i)=>$('#fbRoot').insertAdjacentHTML('beforeend','<option value="'+i+'">'+n+' · '+SOLF[i]+'</option>'));
+Object.keys(SCALES).forEach(k=>$('#fbScale').insertAdjacentHTML('beforeend','<option>'+k+'</option>'));
+$('#fbRoot').value=fbState.root; $('#fbScale').value=fbState.scale;
+function drawTool(){
+  renderFb($('#toolFb'),{root:fbState.root,scale:SCALES[fbState.scale],labels:fbState.labels});
+  $('#fbNotes').innerHTML=SCALES[fbState.scale].map(i=>{const pc=(fbState.root+i)%12;return '<span class="'+(i===0?'r':'')+'">'+NOTES[pc]+' <small class="muted">'+INTS[i]+'</small></span>'}).join('');
+}
+$('#fbRoot').addEventListener('change',e=>{fbState.root=+e.target.value;drawTool()});
+$('#fbScale').addEventListener('change',e=>{fbState.scale=e.target.value;drawTool()});
+$$('#fbLabels button').forEach(b=>b.addEventListener('click',()=>{$$('#fbLabels button').forEach(x=>x.classList.toggle('on',x===b));fbState.labels=b.dataset.l;drawTool()}));
+$('#fbPlay').addEventListener('click',()=>{
+  const c=ac(); const base=28+((fbState.root-4+12)%12); const ints=SCALES[fbState.scale].concat([12]);
+  ints.forEach((i,k)=>{const t=c.currentTime+0.05+k*0.34; pluck(base+i,t,0.6); setTimeout(()=>flashM($('#toolFb'),base+i),(t-c.currentTime)*1000)});
+});
+drawTool();
+
+/* ---------- abas de ferramentas ---------- */
+function setTool(t){ if(t!=='afinador'&&typeof TUN!=='undefined'&&TUN.mode) tunStop(); $$('.tabs button[data-t]').forEach(b=>{ if(b.closest('#lessonTabs'))return; b.classList.toggle('on',b.dataset.t===t)}); $$('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t); }
+$$('.tabs[role=tablist] button').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.t)));
+$$('[data-tool]').forEach(a=>a.addEventListener('click',()=>setTool(a.dataset.tool)));
+
+/* ---------- metrônomo ---------- */
+let bpm=80, sig=4, running=false, beat=0, nextT=0, timer=null, taps=[];
+function drawBeats(){ $('#mBeats').innerHTML=Array.from({length:sig},(_,i)=>'<i class="'+(i===0?'first':'')+'"></i>').join('') }
+function setBpm(v){ bpm=Math.max(40,Math.min(220,Math.round(v))); $('#mBpm').textContent=bpm; $('#mRange').value=bpm }
+function sched(){
+  const c=ac();
+  while(nextT<c.currentTime+0.12){
+    const b=beat; click(nextT,b===0);
+    const d=(nextT-c.currentTime)*1000;
+    setTimeout(()=>{ $$('#mBeats i').forEach((x,i)=>x.classList.toggle('on',i===b)) },Math.max(0,d));
+    nextT+=60/bpm; beat=(beat+1)%sig;
+  }
+}
+function startM(){ const c=ac(); running=true; beat=0; nextT=c.currentTime+0.06; timer=setInterval(sched,25); $('#mStart').textContent='■ Parar' }
+function stopM(){ running=false; clearInterval(timer); $('#mStart').textContent='▶ Iniciar'; $$('#mBeats i').forEach(x=>x.classList.remove('on')) }
+$('#mStart').addEventListener('click',()=>running?stopM():startM());
+$('#mRange').addEventListener('input',e=>setBpm(+e.target.value));
+$('#mMinus').addEventListener('click',()=>setBpm(bpm-5)); $('#mPlus').addEventListener('click',()=>setBpm(bpm+5));
+$$('#mSig button').forEach(b=>b.addEventListener('click',()=>{$$('#mSig button').forEach(x=>x.classList.toggle('on',x===b)); sig=+b.dataset.s; beat=0; drawBeats()}));
+$('#mTap').addEventListener('click',()=>{ const n=performance.now(); taps=taps.filter(t=>n-t<2500); taps.push(n); if(taps.length>1){ const d=(taps[taps.length-1]-taps[0])/(taps.length-1); setBpm(60000/d) } });
+drawBeats();
+
+/* ---------- afinador (microfone) ---------- */
+const TUN={target:'auto',mode:null,stream:null,src:null,an:null,buf:null,raf:0,osc:null,simT0:0,simIdx:0,hist:[],last:null,ref:null,refH:0,frame:0,lastHit:0};
+const tunEl=$('#tun');
+(function(){ let h='<button data-s="auto" class="on" aria-pressed="true"><b>Auto</b><span>4 cordas</span></button>';
+  STRINGS.slice().reverse().forEach(s=>{ h+='<button data-s="'+s.m+'" aria-pressed="false"><b>'+s.n+'</b><span>'+hz(s.m).toFixed(1)+' Hz</span></button>' });
+  $('#tunStrings').innerHTML=h;
+  let t=''; [0,12.5,25,37.5,50,62.5,75,87.5,100].forEach(x=>{ t+='<span class="tick" style="left:calc(18px + (100% - 36px)*'+(x/100)+')"></span>' });
+  $('#tunTrack').insertAdjacentHTML('afterbegin',t); })();
+$$('#tunStrings button').forEach(b=>b.addEventListener('click',()=>{ $$('#tunStrings button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}); TUN.target=b.dataset.s; TUN.hist=[] }));
+function tunTargetFor(f){ if(TUN.target!=='auto') return STRINGS.find(s=>s.m===+TUN.target);
+  const m=69+12*Math.log2(f/440); return STRINGS.reduce((a,s)=>Math.abs(s.m-m)<Math.abs(a.m-m)?s:a); }
+function tunRefStop(){ if(TUN.ref){TUN.ref.stop();TUN.ref=null} clearTimeout(TUN.refH); $('#tunRef').textContent='▶ Ouvir referência' }
+$('#tunRef').addEventListener('click',()=>{ if(TUN.ref){tunRefStop();return}
+  const s=TUN.target!=='auto'?STRINGS.find(x=>x.m===+TUN.target):(TUN.last||STRINGS[3]);
+  TUN.ref=pluck(s.m,null,2.6); $('#tunRef').textContent='■ Parar referência ('+s.n+')'; TUN.refH=setTimeout(tunRefStop,2600); });
+
+function yin(buf,sr){ // buf já reduzido
+  const n=buf.length; let rms=0; for(let i=0;i<n;i++) rms+=buf[i]*buf[i]; rms=Math.sqrt(rms/n); if(rms<0.008) return -1;
+  const minT=Math.floor(sr/380), maxT=Math.min(Math.floor(sr/32),(n/2)|0), W=n-maxT; const d=new Float32Array(maxT+1);
+  for(let t=1;t<=maxT;t++){ let sum=0; for(let i=0;i<W;i++){ const x=buf[i]-buf[i+t]; sum+=x*x } d[t]=sum }
+  let run=0; const cm=new Float32Array(maxT+1); cm[0]=1; for(let t=1;t<=maxT;t++){ run+=d[t]; cm[t]=run?d[t]*t/run:1 }
+  let tau=-1; for(let t=minT;t<=maxT;t++){ if(cm[t]<0.15){ while(t+1<=maxT&&cm[t+1]<cm[t]) t++; tau=t; break } }
+  if(tau<0){ let best=1,bt=-1; for(let t=minT;t<=maxT;t++) if(cm[t]<best){best=cm[t];bt=t} if(best>0.35) return -1; tau=bt }
+  if(tau>1&&tau<maxT){ const a=cm[tau-1],b=cm[tau],c=cm[tau+1],den=a+c-2*b; if(den) tau=tau+(a-c)/(2*den) }
+  return sr/tau; }
+function tunShow(f){
+  if(f<0){ tunEl.classList.remove('sig','ok'); $('#tunNeedle').style.left='50%'; $('#tunNote').textContent=TUN.last?TUN.last.n:'–';
+    $('#tunHz').textContent='— Hz'; $('#tunCents').textContent='— cents'; if(TUN.mode&&performance.now()-TUN.lastHit>1200) $('#tunMsg').textContent='Toque uma corda solta perto do microfone.'; 
+    $$('#tunStrings button').forEach(b=>b.classList.remove('hit')); return }
+  const s=tunTargetFor(f); TUN.last=s; TUN.lastHit=performance.now(); const c=1200*Math.log2(f/hz(s.m)); const cl=Math.max(-50,Math.min(50,c));
+  tunEl.classList.add('sig'); const ok=Math.abs(c)<=5; tunEl.classList.toggle('ok',ok);
+  $('#tunNeedle').style.left='calc(18px + (100% - 36px)*'+((cl+50)/100)+')';
+  $('#tunNote').textContent=s.n; $('#tunHz').textContent=f.toFixed(1)+' Hz'; $('#tunCents').textContent=(c>0?'+':'')+c.toFixed(0)+' cents';
+  $('#tunMsg').textContent=ok?'Afinada ✓':Math.abs(c)>50?(c<0?'Bem abaixo: aperte a tarraxa':'Bem acima: afrouxe a tarraxa')+' ('+s.n+')':c<0?'Um pouco baixa: aperte devagar':'Um pouco alta: afrouxe devagar';
+  $$('#tunStrings button').forEach(b=>b.classList.toggle('hit',+b.dataset.s===s.m)); }
+function tunLoop(){
+  TUN.raf=requestAnimationFrame(tunLoop); const c=ac();
+  if(TUN.mode==='sim'){ const t=(performance.now()-TUN.simT0)/1000; const cyc=Math.floor(t/9); const s=STRINGS[3-((TUN.simIdx+cyc)%4)];
+    const lt=t%9; const tgt=TUN.target!=='auto'?STRINGS.find(x=>x.m===+TUN.target):s;
+    const cents=44*Math.exp(-lt/1.6)*Math.cos(lt*1.9)+1.2*Math.sin(lt*6);
+    TUN.osc.frequency.setTargetAtTime(hz(tgt.m)*Math.pow(2,cents/1200),c.currentTime,0.02);
+    TUN.simGain.gain.setTargetAtTime(lt>7.6?0:0.5,c.currentTime,0.05); }
+  if(++TUN.frame%3) return;
+  TUN.an.getFloatTimeDomainData(TUN.buf); const k=4, sr=c.sampleRate/k, n=(TUN.buf.length/k)|0, ds=new Float32Array(n);
+  for(let i=0;i<n;i++){ let a=0; for(let j=0;j<k;j++) a+=TUN.buf[i*k+j]; ds[i]=a/k }
+  const f=yin(ds,sr);
+  if(f>0){ TUN.hist.push(f); if(TUN.hist.length>5) TUN.hist.shift(); const sorted=TUN.hist.slice().sort((a,b)=>a-b); tunShow(sorted[sorted.length>>1]) }
+  else { TUN.hist=[]; tunShow(-1) } }
+function tunWire(node){ const c=ac(); const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=700;
+  TUN.an=c.createAnalyser(); TUN.an.fftSize=8192; TUN.buf=new Float32Array(TUN.an.fftSize); node.connect(lp); lp.connect(TUN.an); TUN.frame=0; TUN.hist=[]; tunLoop(); }
+function tunStop(){ cancelAnimationFrame(TUN.raf); if(TUN.stream){TUN.stream.getTracks().forEach(t=>t.stop());TUN.stream=null}
+  if(TUN.src){try{TUN.src.disconnect()}catch(e){} TUN.src=null} if(TUN.osc){try{TUN.osc.stop()}catch(e){} TUN.osc=null}
+  TUN.mode=null; $('#tunMic').textContent='Ativar microfone'; $('#tunSim').textContent='Simular'; tunShow(-1); }
+$('#tunMic').addEventListener('click',async()=>{
+  if(TUN.mode==='mic'){ tunStop(); $('#tunMsg').textContent='Microfone desligado.'; return }
+  tunStop(); const c=ac();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $('#tunMsg').textContent='Este navegador não dá acesso ao microfone. Use “Simular” para ver o afinador.'; return }
+  $('#tunMsg').textContent='Pedindo acesso ao microfone…';
+  try{ TUN.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}) }
+  catch(e){ $('#tunMsg').textContent='O microfone foi bloqueado aqui. No visualizador do Claude isso é esperado: use “Simular” ou abra o arquivo direto no navegador.'; return }
+  TUN.src=c.createMediaStreamSource(TUN.stream); TUN.mode='mic'; $('#tunMic').textContent='Desligar microfone'; $('#tunMsg').textContent='Ouvindo… toque uma corda solta.'; tunWire(TUN.src); });
+$('#tunSim').addEventListener('click',()=>{
+  if(TUN.mode==='sim'){ tunStop(); return } tunStop(); const c=ac();
+  TUN.osc=c.createOscillator(); TUN.osc.type='sawtooth'; TUN.simGain=c.createGain(); TUN.simGain.gain.value=0.5; TUN.osc.connect(TUN.simGain); TUN.osc.start();
+  TUN.simT0=performance.now(); TUN.mode='sim'; $('#tunSim').textContent='Parar simulação'; $('#tunMsg').textContent='Simulando uma corda desafinada sendo ajustada…'; tunWire(TUN.simGain); });
+
+/* ---------- treino de ouvido ---------- */
+const IVS=[['3ª menor',3],['3ª maior',4],['4ª justa',5],['5ª justa',7],['6ª maior',9],['Oitava',12]];
+let ear={q:null,base:0,score:0,done:0,answered:false};
+function newEar(){ if(ear.done>=10){ear.score=0;ear.done=0} ear.q=IVS[Math.floor(Math.random()*IVS.length)]; ear.base=36+Math.floor(Math.random()*8); ear.answered=false;
+  $('#earOpts').innerHTML=IVS.map(v=>'<button data-v="'+v[1]+'">'+v[0]+'</button>').join(''); $('#earMsg').textContent='';
+  $('#earRound').textContent='rodada '+(ear.done+1)+'/10';
+  $$('#earOpts button').forEach(b=>b.addEventListener('click',()=>answerEar(b)));
+}
+function playEar(){ const c=ac(), t=c.currentTime+0.05; pluck(ear.base,t,0.9); pluck(ear.base+ear.q[1],t+0.75,1.1) }
+function answerEar(b){ if(ear.answered)return; ear.answered=true; ear.done++; const ok=+b.dataset.v===ear.q[1]; if(ok)ear.score++;
+  b.classList.add(ok?'right':'wrong'); if(!ok) $$('#earOpts button').find(x=>+x.dataset.v===ear.q[1]).classList.add('right');
+  $('#earScore').textContent=ear.score+' de '+ear.done; $('#earMsg').textContent=ok?'Isso. '+ear.q[0]+'.':'Era '+ear.q[0]+'. Ouça de novo antes de seguir.';
+  if(ear.done>=10) $('#earMsg').textContent+=' Rodada completa: '+ear.score+' de 10.';
+}
+$('#earPlay').addEventListener('click',playEar); $('#earNext').addEventListener('click',()=>{newEar();playEar()});
+newEar();
+
+/* ---------- painel: semana ---------- */
+(function(){ const d=[['seg',20],['ter',35],['qua',0],['qui',25],['sex',40],['sáb',15],['dom',30]]; const max=45, goal=150/7;
+  let h='<div class="goal-line" style="bottom:calc(22px + '+(goal/max*(130-22))+'px)">meta diária</div>';
+  d.forEach((x,i)=>{ h+='<div class="col"><div class="b'+(i===6?' today':'')+'" style="height:'+(x[1]/max*100)+'%" title="'+x[1]+' min"></div><small>'+x[0]+'</small></div>' });
+  $('#week').innerHTML=h; })();
+
+/* ---------- aula ---------- */
+const CH=[[0,'Abertura e o que vamos tocar'],[95,'Onde fica o shape no braço'],[260,'Dedilhado: um dedo por casa'],[372,'Subindo e descendo devagar'],[540,'Aplicando num groove em Lá menor'],[760,'Erros comuns e como corrigir']];
+const DUR=878; let pt=372, playing=false, ptimer=null;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function drawP(){ $('#pBar').style.width=(pt/DUR*100)+'%'; $('#pTime').textContent=fmt(pt)+' / '+fmt(DUR);
+  let cur=0; CH.forEach((c,i)=>{if(pt>=c[0])cur=i}); $$('#chapters button').forEach((b,i)=>b.classList.toggle('on',i===cur)) }
+$('#chapters').innerHTML=CH.map(c=>'<button data-s="'+c[0]+'"><span class="t">'+fmt(c[0])+'</span><span>'+c[1]+'</span></button>').join('');
+$('#pProg').innerHTML='<i id="pBar"></i>'+CH.slice(1).map(c=>'<b style="left:'+(c[0]/DUR*100)+'%"></b>').join('');
+$$('#chapters button').forEach(b=>b.addEventListener('click',()=>{pt=+b.dataset.s;drawP()}));
+$('#pProg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(); pt=Math.round((e.clientX-r.left)/r.width*DUR); drawP()});
+$('#pPlay').addEventListener('click',()=>{ playing=!playing;
+  $('#pIcon').innerHTML=playing?'<path d="M4 2h3v12H4zM9 2h3v12H9z" fill="#1A0F04"/>':'<path d="M4 2l10 6-10 6z" fill="#1A0F04"/>';
+  $('#pPlay').style.opacity=playing?.35:1;
+  if(playing){ ptimer=setInterval(()=>{pt=Math.min(DUR,pt+1);drawP()},1000); toast('Vídeo de maquete: só a barra anda.') } else clearInterval(ptimer) });
+drawP();
+
+renderFb($('#lessonFb'),{root:9,scale:SCALES['Pentatônica menor'],labels:'note',positions:AMIN_SHAPE});
+let exTimer=null;
+$('#exPlay').addEventListener('click',()=>{
+  const c=ac(), b=Math.max(40,Math.min(200,+$('#exBpm').value||70)), step=60/b; const t0=c.currentTime+0.1;
+  const seq=AMIN_SHAPE.map(p=>STRINGS[p[0]].m+p[1]); const full=seq.concat(seq.slice(0,-1).reverse());
+  for(let i=0;i<4;i++) click(t0+i*step,i===0);
+  full.forEach((m,k)=>{const t=t0+(4+k)*step; click(t,k%4===0); pluck(m,t,step*0.95); setTimeout(()=>flashM($('#lessonFb'),m),(t-c.currentTime)*1000)});
+  toast('Contagem de 4 e lá vai, a '+b+' bpm.');
+});
+$('#exLog').addEventListener('click',()=>toast('Registrado: +10 min na sua semana.'));
+
+const QZ=[
+ {q:'Quantas notas diferentes tem a pentatônica menor?',o:['5','6','7'],a:0,e:'Penta = cinco. Tônica, 3ª menor, 4ª, 5ª e 7ª menor.'},
+ {q:'Qual destas notas não faz parte de Lá menor pentatônica?',o:['C','D','F','G'],a:2,e:'As notas são A, C, D, E e G. O F aparece só na escala menor natural.'},
+ {q:'No shape 1, qual dedo toca a casa 8 da corda E?',o:['Anelar','Mindinho','Médio'],a:1,e:'Um dedo por casa: o mindinho cuida da 8ª.'}];
+const qAns={};
+$('#quiz').innerHTML=QZ.map((x,i)=>'<div class="q"><b>'+(i+1)+'. '+x.q+'</b><div class="opts">'+x.o.map((o,j)=>'<button data-q="'+i+'" data-o="'+j+'">'+o+'</button>').join('')+'</div><p class="fb-msg muted" id="qm'+i+'"></p></div>').join('');
+$$('#quiz button').forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.q, j=+b.dataset.o; if(i in qAns)return; qAns[i]=j===QZ[i].a;
+  b.classList.add(qAns[i]?'right':'wrong'); if(!qAns[i]) $$('#quiz button[data-q="'+i+'"]')[QZ[i].a].classList.add('right');
+  $('#qm'+i).textContent=(qAns[i]?'Certo. ':'Quase. ')+QZ[i].e;
+  const n=Object.keys(qAns).length; if(n===QZ.length){ const s=Object.values(qAns).filter(Boolean).length; $('#quizScore').textContent='Você acertou '+s+' de 3.'+(s===3?' Aula liberada para concluir.':' Revise o trecho 4:20 do vídeo e tente de novo amanhã.') } }));
+$$('#lessonTabs button').forEach(b=>b.addEventListener('click',()=>{ $$('#lessonTabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('[data-lp]').forEach(p=>p.hidden=p.dataset.lp!==b.dataset.t) }));
+
+const LS=[['Escala maior no braço',1,'11:20'],['Menor natural',1,'9:45'],['Intervalos que o baixo mais usa',1,'12:05'],['Pentatônica maior',1,'10:30'],['Pentatônica menor: shape 1',0,'14:38'],['Pentatônica menor: shapes 2 e 3',2,'13:10'],['Ligando os shapes',2,'15:00'],['Desafio do módulo',2,'8:00']];
+$('#lessonList').innerHTML=LS.map((l,i)=>'<div class="li'+(l[1]===0?' cur':'')+'"><span class="ck'+(l[1]===1?' done':'')+'">'+(l[1]===1?'✓':'')+'</span><span>'+(i+1)+'. '+l[0]+'</span><span class="muted mono" style="font-size:.75rem">'+l[2]+'</span></div>').join('');
+$('#doneBtn').addEventListener('click',e=>{ e.currentTarget.textContent='Aula concluída ✓'; e.currentTarget.classList.remove('primary'); toast('Boa! Próxima: shapes 2 e 3.') });
+
+/* ---------- ao vivo ---------- */
+const SS=[
+ {d:'3',m:'dez',w:'Qui',h:'20h00',t:'Plantão de dúvidas: pentatônica',p:'Prof. Davi Rocha',k:'Plantão',dur:'60 min',desc:'Traga sua dúvida do Módulo 2. O professor toca junto e corrige posição de mão pela câmera. Perguntas podem ser enviadas antes.',n:38,mine:true},
+ {d:'5',m:'dez',w:'Sáb',h:'10h00',t:'Masterclass: groove de samba no baixo',p:'Prof. Lia Matos',k:'Masterclass',dur:'90 min',desc:'Do surdo ao baixo: como a linha de samba conversa com a percussão. Com PDF de 4 levadas.',n:112},
+ {d:'8',m:'dez',w:'Ter',h:'19h30',t:'Correção dos vídeos dos alunos',p:'Prof. Davi Rocha',k:'Correção',dur:'60 min',desc:'O professor assiste aos vídeos enviados no mês e comenta ao vivo. Seu vídeo do groove 2 pode entrar se for enviado até 30/11.',n:54},
+ {d:'10',m:'dez',w:'Qui',h:'20h00',t:'Walking bass para iniciantes',p:'Prof. Lia Matos',k:'Masterclass',dur:'75 min',desc:'Primeiro contato com walking: arpejo, nota de aproximação e um blues em Fá.',n:87}];
+let sel=0;
+function drawS(){
+  $('#sessList').innerHTML=SS.map((s,i)=>'<button class="sess'+(i===sel?' on':'')+'" data-i="'+i+'"><div class="datebox"><b>'+s.d+'</b><small>'+s.m+'</small></div><div><b>'+s.t+'</b><p class="muted" style="font-size:.85rem">'+s.w+' · '+s.h+' · '+s.p+'</p></div><span class="chip'+(s.mine?' acc':'')+'">'+s.k+'</span></button>').join('');
+  $$('#sessList .sess').forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;drawS()}));
+  const s=SS[sel];
+  $('#sessDetail').innerHTML='<div class="row between"><span class="chip'+(s.mine?' acc':'')+'">'+s.k+'</span><span class="livetag">'+(sel===0?'em 7 dias':'agendada')+'</span></div>'+
+   '<div class="when tab-nums">'+s.w+', '+s.d+' de dezembro · '+s.h+'</div><h2 style="font-size:1.4rem">'+s.t+'</h2>'+
+   '<p class="muted">'+s.p+' · '+s.dur+' · horário de Brasília</p><p>'+s.desc+'</p>'+
+   '<div class="row muted tab-nums" style="font-size:.85rem">'+s.n+' alunos confirmados</div>'+
+   '<div class="row"><button class="btn primary" id="sJoin">Confirmar presença</button><button class="btn" id="sCal">Adicionar à agenda</button></div>'+
+   '<div class="panel" style="background:var(--surface-2)"><span class="eyebrow">Enviar pergunta antes</span><textarea id="sQ" rows="3" style="width:100%;margin-top:8px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px" placeholder="Ex.: no shape 1, por que meu mindinho fica tenso?"></textarea><button class="btn sm" id="sSend" style="margin-top:8px">Enviar</button></div>'+
+   '<p class="muted" style="font-size:.8rem">A sala abre 10 minutos antes, num link externo.<span class="sup" title="Suposição">S</span> A gravação fica disponível em até 24 h.</p>';
+  $('#sJoin').addEventListener('click',e=>{e.currentTarget.textContent='Presença confirmada ✓';toast('Te lembramos 1 hora antes.')});
+  $('#sCal').addEventListener('click',()=>toast('No produto, gera o convite para Google Agenda.'));
+  $('#sSend').addEventListener('click',()=>{ if(!$('#sQ').value.trim()){toast('Escreva a pergunta antes de enviar.');return} $('#sQ').value=''; toast('Pergunta enviada para o professor.') });
+}
+drawS();
+
+/* ---------- rotas ---------- */
+const VIEWS=['inicio','ferramentas','planos','painel','aula','ao-vivo','suposicoes'];
+function route(){ const h=(location.hash||'').slice(1); const v=VIEWS.includes(h)?h:'inicio';
+  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v); $$('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  const on=$('nav.main a.on'); if(on) on.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(v!=='ferramentas'){ if(running) stopM(); if(TUN.mode) tunStop() } window.scrollTo(0,0); }
+window.addEventListener('hashchange',route); route();
+})();
+</script>

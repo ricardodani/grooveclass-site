@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="palco" data-gc-tema-padrao="palco">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afinador GrooveClass</title>
+<meta name="description" content="Afinador de baixo grátis pelo microfone: 4, 5 e 6 cordas, drop D e afinações baixas.">
+<link rel="icon" href="../design-system/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Big+Shoulders+Display:wght@600..900&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/components.css">
+<script src="../design-system/gc-tema.js"></script>
+<style>
+  
+  .top{padding:var(--gc-s-6) 0 var(--gc-s-5);display:flex;flex-wrap:wrap;gap:var(--gc-s-4);align-items:end;justify-content:space-between}
+  .top p{margin:var(--gc-s-2) 0 0;color:var(--gc-text-2);max-width:52ch}
+  .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gc-s-6);padding-bottom:var(--gc-s-8)}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+  /* painel do medidor: face de amplificador */
+  .face{align-self:start;background:var(--gc-raw-tolex);color:var(--gc-raw-papel);border-top:var(--gc-bw-heavy) solid var(--gc-accent-2);position:relative}
+  :root[data-theme="palco"] .face{box-shadow:inset 0 0 0 1px var(--gc-raw-tolex-4)}
+  .face__grade{padding:var(--gc-s-5) var(--gc-s-5) 0}
+  .face__top{display:flex;justify-content:space-between;align-items:center;gap:var(--gc-s-3);padding:var(--gc-s-3) var(--gc-s-5);border-bottom:1px solid var(--gc-raw-tolex-4)}
+  .face__top .gc-label{color:var(--gc-raw-cinza-2)}
+  .led{width:10px;height:10px;border-radius:50%;background:#3A332A;display:inline-block;margin-right:8px;vertical-align:middle}
+  .led.on{background:var(--gc-raw-vermelho-l);box-shadow:0 0 0 3px rgb(240 98 75 / .25)}
+  .medidor{width:100%;height:auto;display:block}
+  .medidor .tick{stroke:var(--gc-raw-cinza-2);stroke-width:2}
+  .medidor .tick.maior{stroke:var(--gc-raw-papel);stroke-width:3}
+  .medidor text{fill:var(--gc-raw-cinza-2);font:700 15px var(--gc-font-mono)}
+  .medidor .zona{fill:none;stroke:var(--gc-raw-verde-l);stroke-width:10}
+  .medidor .agulha{stroke:var(--gc-raw-mostarda);stroke-width:4;transition:transform 120ms linear;transform-origin:300px 300px}
+  .medidor .eixo{fill:var(--gc-raw-mostarda)}
+  .leitura{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--gc-s-3);padding:0 var(--gc-s-5) var(--gc-s-5)}
+  .seta{font:800 1rem/1.2 var(--gc-font-body);font-stretch:75%;letter-spacing:.06em;text-transform:uppercase;color:var(--gc-raw-cinza-2);display:flex;align-items:center;gap:6px;min-height:44px}
+  .seta.ativa{color:var(--gc-raw-vermelho-l)}
+  .seta--dir{justify-content:flex-end}
+  .seta svg{width:22px;height:22px}
+  .seta--esq svg{transform:scaleX(-1)}
+  .nota{font:900 clamp(5rem,14vw,8.5rem)/1 var(--gc-font-display);text-align:center;min-width:2.2ch;color:var(--gc-raw-papel)}
+  .nota sub{font-size:.32em;vertical-align:baseline;color:var(--gc-raw-cinza-2);margin-left:2px}
+  .nota.afinada{color:var(--gc-raw-verde-l)}
+  .rodape{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--gc-raw-tolex-4)}
+  .rodape div{padding:var(--gc-s-3) var(--gc-s-5)}
+  .rodape div + div{border-left:1px solid var(--gc-raw-tolex-4)}
+  .rodape .gc-label{color:var(--gc-raw-cinza-2);display:block;margin-bottom:2px}
+  .rodape b{font:700 1.15rem/1.3 var(--gc-font-mono);font-variant-numeric:tabular-nums}
+  .status{padding:var(--gc-s-3) var(--gc-s-5);font-weight:700;font-stretch:87.5%;min-height:52px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--gc-raw-tolex-4)}
+  .status svg{width:22px;height:22px}
+  .status.ok{background:var(--gc-raw-verde);color:var(--gc-raw-papel)}
+
+  /* cravelhas */
+  .cravelhas{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;margin-top:var(--gc-s-2)}
+  .cravelha{display:grid;border:var(--gc-bw) solid var(--gc-text);background:var(--gc-surface);color:var(--gc-text)}
+  .cravelha button{border:0;background:transparent;color:inherit;cursor:pointer;font:inherit}
+  .cravelha .sel{padding:10px 4px 6px;display:grid;justify-items:center;gap:0;min-height:72px}
+  .cravelha .sel b{font:900 2rem/1 var(--gc-font-display)}
+  .cravelha .sel small{font:400 .78rem/1.3 var(--gc-font-mono);color:var(--gc-text-2)}
+  .cravelha .ref{border-top:1px solid var(--gc-rule-soft);min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font:700 .72rem/1 var(--gc-font-body);font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
+  .cravelha .ref svg{width:16px;height:16px}
+  .cravelha.alvo{background:var(--gc-text);color:var(--gc-bg)}
+  .cravelha.alvo .sel small{color:inherit;opacity:.8}
+  .cravelha.alvo .ref{border-top-color:var(--gc-bg)}
+  .cravelha.feita .sel b::after{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--gc-ok);margin-left:4px;vertical-align:top}
+  .cravelha.alvo.feita .sel b::after{background:var(--gc-raw-verde)}
+  @media (max-width:560px){.cravelhas[data-n="5"],.cravelhas[data-n="6"]{grid-template-columns:repeat(3,1fr)} .rodape b{font-size:.95rem} .rodape div{padding:10px 12px}}
+  .painel{display:grid;gap:var(--gc-s-5);align-content:start}
+  .controles{display:grid;grid-template-columns:1fr 1fr;gap:var(--gc-s-4)}
+  @media (max-width:480px){.controles{grid-template-columns:1fr}}
+  .dicas{border-top:2px solid var(--gc-rule);padding-top:var(--gc-s-4)}
+  .dicas ol{margin:var(--gc-s-2) 0 0;padding-left:1.2em;color:var(--gc-text-2)}
+  .dicas li{margin-bottom:6px}
+  .sim{border:var(--gc-bw) dashed var(--gc-rule-soft);padding:var(--gc-s-4)}
+  .hz{width:110px}
+</style>
+</head>
+<body>
+<script src="../design-system/icons.js"></script>
+<header class="gc-nav">
+  <div class="gc-wrap gc-nav__in">
+    <a href="../index.html" aria-label="GrooveClass, início">
+      <img class="gc-nav__logo logo-papel" src="../design-system/logo-horizontal.svg" alt="GrooveClass">
+      <img class="gc-nav__logo logo-palco" src="../design-system/logo-horizontal-palco.svg" alt="GrooveClass">
+    </a>
+    <nav class="gc-nav__links" aria-label="Ferramentas">
+      <a href="afinador.html" aria-current="page">Afinador</a>
+      <a href="acordes.html">Acordes</a>
+      <a href="exercicios.html">Exercícios</a>
+      <a href="../roadmap/gerador.html">Roadmap</a>
+    </nav>
+    <button class="gc-btn gc-btn--contorno gc-btn--sm" type="button" data-gc-tema>Tema</button>
+  </div>
+</header>
+
+<main class="gc-wrap">
+  <div class="top">
+    <div>
+      <h1 class="gc-h1">Afinador</h1>
+      <p>Toque uma corda solta por vez, deixe soar. Funciona com o microfone do celular ou do notebook; nada é gravado nem enviado.</p>
+    </div>
+    <button class="gc-btn gc-btn--accent gc-btn--lg" id="micBtn" type="button"><svg class="gc-i"><use href="#gc-mic"/></svg><span>Ligar microfone</span></button>
+  </div>
+
+  <div class="layout">
+    <section class="face" aria-label="Medidor de afinação">
+      <div class="face__top">
+        <span class="gc-label"><span class="led" id="led"></span><span id="fonte">Microfone desligado</span></span>
+        <span class="gc-label" id="modoTxt">Automático</span>
+      </div>
+      <div class="face__grade">
+        <svg class="medidor" viewBox="0 0 600 330" aria-hidden="true" id="medidor"></svg>
+      </div>
+      <div class="leitura">
+        <span class="seta seta--esq" id="setaBaixo"><svg class="gc-i"><use href="#gc-seta"/></svg><span>Grave: aperte</span></span>
+        <div class="nota" id="nota">–</div>
+        <span class="seta seta--dir" id="setaAlto"><span>Agudo: solte</span><svg class="gc-i"><use href="#gc-seta"/></svg></span>
+      </div>
+      <div class="rodape">
+        <div><span class="gc-label">Medido</span><b id="hz">— Hz</b></div>
+        <div><span class="gc-label">Alvo</span><b id="alvoHz">— Hz</b></div>
+        <div><span class="gc-label">Desvio</span><b id="cents">— ¢</b></div>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"><svg class="gc-i"><use href="#gc-info"/></svg><span>Ligue o microfone ou use a simulação abaixo.</span></div>
+    </section>
+
+    <section class="painel" aria-label="Ajustes">
+      <div class="controles">
+        <div class="gc-field"><label class="gc-label" for="inst">Instrumento</label><select class="gc-select" id="inst"></select></div>
+        <div class="gc-field"><label class="gc-label" for="afin">Afinação</label><select class="gc-select" id="afin"></select></div>
+      </div>
+      <div>
+        <p class="gc-label" style="margin:0" id="cordasLbl">Cordas, da mais grave para a mais aguda</p>
+        <div class="cravelhas" id="cravelhas" role="group" aria-labelledby="cordasLbl"></div>
+      </div>
+      <div class="controles">
+        <fieldset style="border:0;margin:0;padding:0"><legend class="gc-label" style="margin-bottom:6px">Modo</legend>
+          <div class="gc-chave"><input type="radio" name="modo" id="mAuto" value="auto" checked><label for="mAuto">Automático</label><input type="radio" name="modo" id="mFixo" value="fixo"><label for="mFixo">Corda fixa</label></div>
+        </fieldset>
+        <div class="gc-field"><label class="gc-label" for="la">Lá de referência (A4)</label><div style="display:flex;gap:8px;align-items:center"><input class="gc-input hz" type="number" id="la" min="430" max="450" step="1" value="440"><span class="gc-muted">Hz</span></div></div>
+      </div>
+      <label class="gc-check"><input type="checkbox" id="harm"><span>Estou tocando o <strong>harmônico da 12ª casa</strong> <span class="gc-muted">(melhor para B e E graves no celular)</span></span></label>
+
+      <div class="sim">
+        <p class="gc-label" style="margin:0 0 6px">Sem baixo por perto? Simule uma corda</p>
+        <div style="display:flex;gap:var(--gc-s-3);align-items:center;flex-wrap:wrap">
+          <button class="gc-btn gc-btn--contorno gc-btn--sm" type="button" id="simBtn" aria-pressed="false">Simular</button>
+          <label class="gc-label" for="simCents" style="flex:1;min-width:180px">Desafinação: <span id="simVal">+18</span> ¢<input class="gc-range" type="range" id="simCents" min="-60" max="60" value="18"></label>
+        </div>
+      </div>
+
+      <div class="dicas">
+        <h2 class="gc-h3">Grave de verdade num microfone pequeno</h2>
+        <ol>
+          <li>Microfone de celular corta quase tudo abaixo de 80–100 Hz. As cordas B (31 Hz) e E (41 Hz) chegam só pelos harmônicos: o afinador mede pelo período da onda e acerta mesmo assim, mas precisa de som limpo.</li>
+          <li>Se a leitura pular, toque o harmônico da 12ª casa e marque a opção acima. Ou use <strong>Corda fixa</strong>, que evita erro de oitava.</li>
+          <li>Baixo plugado: encoste o celular a um palmo do alto-falante, volume médio, sem efeitos.</li>
+          <li>Toque com a polpa do dedo, perto do braço, e deixe a nota soar 2 segundos. O ataque da corda sempre sai um pouco agudo.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="sons-baixo.js"></script>
+<script src="gc-musica.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var st={inst:'baixo-eletrico-4',afin:'padrao',alvo:0,modo:'auto',la:440,harm:false,feitas:{}};
+  try{var q=new URLSearchParams(location.search);if(q.get('instrumento')&&GC.INSTRUMENTOS[q.get('instrumento')])st.inst=q.get('instrumento')}catch(e){}
+
+  /* ---------- medidor SVG ---------- */
+  (function desenhar(){
+    var s='',cx=300,cy=300,r=250;
+    function pt(c,rad){var a=(-90+c*1.6)*Math.PI/180;return [cx+rad*Math.cos(a),cy+rad*Math.sin(a)]}
+    var z1=pt(-3,r+18),z2=pt(3,r+18);
+    s+='<path class="zona" d="M'+z1[0]+' '+z1[1]+' A'+(r+18)+' '+(r+18)+' 0 0 1 '+z2[0]+' '+z2[1]+'"/>';
+    for(var c=-50;c<=50;c+=5){var maior=c%25===0,a=pt(c,r),b=pt(c,r-(maior?34:18));s+='<line class="tick'+(maior?' maior':'')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';
+      if(maior){var t=pt(c,r-58);s+='<text x="'+t[0]+'" y="'+(t[1]+5)+'" text-anchor="middle">'+(c>0?'+':'')+c+'</text>'}}
+    s+='<g class="agulha" id="agulha"><line x1="300" y1="300" x2="300" y2="62"/></g><circle class="eixo" cx="300" cy="300" r="12"/>';
+    $('medidor').innerHTML=s;
+  })();
+
+  /* ---------- controles ---------- */
+  function cordas(){return GC.INSTRUMENTOS[st.inst].afinacoes[st.afin].cordas.map(function(n){var m=GC.nomeParaMidi(n);return{nome:n,midi:m,f:GC.midiParaFreq(m,st.la)}})}
+  function montarSelects(){
+    $('inst').innerHTML=Object.keys(GC.INSTRUMENTOS).map(function(k){return '<option value="'+k+'"'+(k===st.inst?' selected':'')+'>'+GC.INSTRUMENTOS[k].nome+'</option>'}).join('');
+    var af=GC.INSTRUMENTOS[st.inst].afinacoes;if(!af[st.afin])st.afin='padrao';
+    $('afin').innerHTML=Object.keys(af).map(function(k){return '<option value="'+k+'"'+(k===st.afin?' selected':'')+'>'+af[k].nome+'</option>'}).join('');
+    montarCravelhas();
+  }
+  function montarCravelhas(){
+    var cs=cordas();if(st.alvo>=cs.length)st.alvo=0;
+    $('cravelhas').style.setProperty('--n',cs.length);$('cravelhas').dataset.n=cs.length;
+    $('cravelhas').innerHTML=cs.map(function(c,i){var nm=GC.midiNome(c.midi,{bemol:/b/.test(c.nome),semOitava:true});
+      return '<div class="cravelha'+(i===st.alvo&&st.modo==='fixo'?' alvo':'')+(st.feitas[c.nome]?' feita':'')+'"><button class="sel" type="button" data-i="'+i+'" aria-pressed="'+(i===st.alvo&&st.modo==='fixo')+'" aria-label="Corda '+(cs.length-i)+', '+nm+', '+c.f.toFixed(1)+' hertz"><b>'+nm+'</b><small>'+c.f.toFixed(1)+' Hz</small></button><button class="ref" type="button" data-ref="'+i+'" aria-label="Ouvir '+nm+'"><svg class="gc-i"><use href="#gc-som"/></svg>Ouvir</button></div>'}).join('');
+    $('cordasLbl').textContent='Cordas, da mais grave para a mais aguda'+(st.modo==='fixo'?' · toque para escolher o alvo':'');
+  }
+  $('inst').onchange=function(){st.inst=this.value;st.afin='padrao';st.feitas={};montarSelects();ajustarFiltro()};
+  $('afin').onchange=function(){st.afin=this.value;st.feitas={};montarCravelhas();ajustarFiltro()};
+  $('la').onchange=function(){var v=+this.value;if(v>=430&&v<=450)st.la=v;else this.value=st.la;montarCravelhas()};
+  $('harm').onchange=function(){st.harm=this.checked};
+  document.querySelectorAll('input[name=modo]').forEach(function(r){r.onchange=function(){st.modo=this.value;$('modoTxt').textContent=st.modo==='auto'?'Automático':'Corda fixa';montarCravelhas()}});
+  $('cravelhas').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.ref!=null){tocarRef(+b.dataset.ref);return}
+    st.alvo=+b.dataset.i;if(st.modo!=='fixo'){$('mFixo').checked=true;st.modo='fixo';$('modoTxt').textContent='Corda fixa'}montarCravelhas();
+  });
+
+  /* ---------- áudio ---------- */
+  var ctx=null,analyser=null,hp=null,lp=null,micStream=null,micSrc=null,sim=null,buf=null,rodando=false;
+  function garantirCtx(){
+    if(ctx)return ctx;
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=25;
+    lp=ctx.createBiquadFilter();lp.type='lowpass';lp.Q.value=0.5;
+    analyser=ctx.createAnalyser();analyser.fftSize=4096;analyser.smoothingTimeConstant=0;
+    hp.connect(lp);lp.connect(analyser);buf=new Float32Array(analyser.fftSize);
+    ajustarFiltro();return ctx;
+  }
+  function ajustarFiltro(){if(!lp)return;var cs=cordas();var topo=cs[cs.length-1].f;lp.frequency.value=Math.max(420,topo*4.5)}
+  function tocarRef(i){garantirCtx();ctx.resume();var c=cordas()[i];var go=function(){GC.tocarNota(ctx,ctx.destination,c.f,ctx.currentTime+0.02,2.4,0.8)};GC.prepararSons(ctx).then(go,go)}
+
+  $('micBtn').onclick=async function(){
+    var btn=this;
+    if(micStream){pararMic();return}
+    garantirCtx();await ctx.resume();
+    btn.setAttribute('aria-busy','true');
+    try{
+      micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+      micSrc=ctx.createMediaStreamSource(micStream);micSrc.connect(hp);
+      pararSim();$('led').classList.add('on');$('fonte').textContent='Microfone ligado';
+      btn.querySelector('span').textContent='Desligar microfone';btn.classList.remove('gc-btn--accent');btn.classList.add('gc-btn--contorno');
+      falar('Microfone ligado. Toque uma corda solta.','info');iniciar();
+    }catch(err){
+      var msg=err&&err.name==='NotAllowedError'?'O navegador bloqueou o microfone. Libere no cadeado ao lado do endereço e tente de novo.':(err&&err.name==='NotFoundError'?'Nenhum microfone encontrado neste aparelho.':'Não deu para abrir o microfone ('+(err&&err.name||'erro')+'). Abra esta página em https ou localhost.');
+      falar(msg,'erro');
+    }finally{btn.removeAttribute('aria-busy')}
+  };
+  function pararMic(){if(micStream){micStream.getTracks().forEach(function(t){t.stop()});micSrc.disconnect();micStream=null}
+    $('led').classList.remove('on');$('fonte').textContent='Microfone desligado';var b=$('micBtn');b.querySelector('span').textContent='Ligar microfone';b.classList.add('gc-btn--accent');b.classList.remove('gc-btn--contorno');if(!sim)rodando=false;}
+
+  /* simulação: corda sintética com fundamental fraca, como chega num celular */
+  function iniciarSim(){
+    garantirCtx();ctx.resume();pararMic();pararSim();
+    var c=cordas()[st.modo==='fixo'?st.alvo:0],f=c.f*Math.pow(2,(+$('simCents').value)/1200)*(st.harm?2:1);
+    var g=ctx.createGain();g.gain.value=0.25;g.connect(hp);
+    var oscs=[[1,.15],[2,.6],[3,.45],[4,.3],[5,.15]].map(function(h){var o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=f*h[0];og.gain.value=h[1];o.connect(og);og.connect(g);o.start();return o});
+    sim={oscs:oscs,g:g,base:c.f};$('simBtn').setAttribute('aria-pressed','true');$('simBtn').textContent='Parar simulação';
+    $('led').classList.add('on');$('fonte').textContent='Simulação';iniciar();
+  }
+  function pararSim(){if(!sim)return;sim.oscs.forEach(function(o){o.stop()});sim.g.disconnect();sim=null;$('simBtn').setAttribute('aria-pressed','false');$('simBtn').textContent='Simular';if(!micStream){$('led').classList.remove('on');$('fonte').textContent='Microfone desligado';rodando=false}}
+  $('simBtn').onclick=function(){sim?pararSim():iniciarSim()};
+  $('simCents').oninput=function(){$('simVal').textContent=(this.value>0?'+':'')+this.value;if(sim){var c=sim.base*Math.pow(2,this.value/1200)*(st.harm?2:1);sim.oscs.forEach(function(o,i){o.frequency.setTargetAtTime(c*(i+1),ctx.currentTime,0.05)})}};
+
+  /* ---------- laço de análise ---------- */
+  var hist=[],ultimo=0,agulha=0,ultimaFala='',ultimaFalaT=0,afinadoDesde=0;
+  function iniciar(){if(rodando)return;rodando=true;hist=[];requestAnimationFrame(passo)}
+  function mediana(a){var b=a.slice().sort(function(x,y){return x-y});return b[b.length>>1]}
+  function passo(t){
+    if(!rodando){limpar();return}
+    requestAnimationFrame(passo);
+    if(t-ultimo<45)return;ultimo=t;
+    analyser.getFloatTimeDomainData(buf);
+    var cs=cordas(),fMin=cs[0].f*0.7,fMax=cs[cs.length-1].f*(st.harm?2:1)*3.2;
+    var r=GC.yin(buf,ctx.sampleRate,{fMin:Math.max(22,fMin),fMax:Math.min(1500,fMax),gate:0.004});
+    if(!r.freq||r.clareza<0.75){if(hist.length&&t-hist.t>600)hist=[];mostrar(null);return}
+    var f=r.freq;if(st.harm)f/=2;
+    var alvo;
+    if(st.modo==='fixo'){alvo=cs[st.alvo];f=GC.dobrarOitava(f,alvo.f)}
+    else{alvo=cs.reduce(function(m,c){return Math.abs(GC.cents(f,c.f))<Math.abs(GC.cents(f,m.f))?c:m},cs[0])}
+    if(hist.length&&Math.abs(GC.cents(f,mediana(hist)))>80)hist=[];
+    hist.push(f);if(hist.length>5)hist.shift();hist.t=t;
+    mostrar(mediana(hist),alvo,cs);
+  }
+  function mostrar(f,alvo,cs){
+    if(!f){return}
+    var nota=$('nota'),c,longe=false,midi;
+    c=GC.cents(f,alvo.f);
+    if(Math.abs(c)>150){ // muito longe de qualquer corda: modo cromático
+      midi=Math.round(GC.freqParaMidi(f,st.la));c=GC.cents(f,GC.midiParaFreq(midi,st.la));longe=true;
+    } else midi=alvo.midi;
+    var nm=GC.midiNome(midi,{semOitava:true,bemol:/b/.test(alvo.nome)}),oit=Math.floor(midi/12)-1;
+    nota.innerHTML=nm+'<sub>'+oit+'</sub>';
+    var clamp=Math.max(-50,Math.min(50,c));agulha+=(clamp-agulha)*0.5;
+    $('agulha').style.transform='rotate('+(agulha*1.6)+'deg)';
+    $('hz').textContent=f.toFixed(2)+' Hz';
+    $('alvoHz').textContent=(longe?GC.midiParaFreq(midi,st.la):alvo.f).toFixed(2)+' Hz';
+    $('cents').textContent=(c>0?'+':'')+c.toFixed(0)+' ¢';
+    var ok=Math.abs(c)<=3&&!longe;
+    nota.classList.toggle('afinada',ok);
+    $('setaBaixo').classList.toggle('ativa',c<-3);$('setaAlto').classList.toggle('ativa',c>3);
+    var now=performance.now();
+    if(ok){if(!afinadoDesde)afinadoDesde=now;if(now-afinadoDesde>700&&!st.feitas[alvo.nome]){st.feitas[alvo.nome]=1;montarCravelhas()}}else afinadoDesde=0;
+    var txt=longe?('Nota '+nm+oit+': longe de qualquer corda desta afinação.'):ok?('Afinado: '+nm+oit+'.'):(c<0?nm+oit+' grave: aperte a tarraxa ('+Math.round(c)+' cents).':nm+oit+' agudo: solte a tarraxa (+'+Math.round(c)+' cents).');
+    var tipo=ok?'ok':'info';
+    var chave=(ok?'ok':c<0?'baixo':'alto')+nm;
+    if(chave!==ultimaFala||now-ultimaFalaT>2500){ultimaFala=chave;ultimaFalaT=now;falar(txt,tipo)}
+  }
+  function limpar(){$('nota').textContent='–';$('nota').classList.remove('afinada');$('agulha').style.transform='rotate(0deg)';agulha=0;$('hz').textContent='— Hz';$('cents').textContent='— ¢';$('setaBaixo').classList.remove('ativa');$('setaAlto').classList.remove('ativa')}
+  function falar(txt,tipo){var s=$('status');s.className='status'+(tipo==='ok'?' ok':'');s.style.color=tipo==='erro'?'var(--gc-raw-vermelho-l)':'';
+    s.innerHTML='<svg class="gc-i"><use href="#gc-'+(tipo==='ok'?'check':tipo==='erro'?'alerta':'info')+'"/></svg><span></span>';s.querySelector('span').textContent=txt}
+
+  montarSelects();
+  window.__gcAfinador={iniciarSim:iniciarSim,st:st};
+})();
+</script>
+</body>
+</html>

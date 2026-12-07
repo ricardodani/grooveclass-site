@@ -1,0 +1,197 @@
+/* =====================================================================
+   GrooveClass — tokens.css  (v0.1, nov/2026)
+   Fonte única de verdade para cor, tipo, espaço, raio, sombra e motion.
+   Temas: "papel" (claro, padrão de marketing) e "palco" (escuro, padrão
+   das ferramentas e da área do aluno). Escolha com data-theme no <html>;
+   sem atributo, segue a preferência do sistema.
+   Fontes (Google Fonts, OFL):
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Big+Shoulders+Display:wght@600..900&family=Courier+Prime:wght@400;700&display=swap">
+   ===================================================================== */
+
+:root {
+  /* ---------- Paleta crua (não use direto nos componentes) ---------- */
+  --gc-raw-tolex:    #16130F;  /* preto quente de gabinete de amplificador */
+  --gc-raw-tolex-2:  #221E19;
+  --gc-raw-tolex-3:  #2C2720;
+  --gc-raw-tolex-4:  #3A332A;
+  --gc-raw-papel:    #F1E8D4;  /* papel de pôster de show, não branco */
+  --gc-raw-papel-2:  #E7DCC3;
+  --gc-raw-papel-3:  #FAF5EA;
+  --gc-raw-cinza:    #5A5045;
+  --gc-raw-cinza-2:  #B3A78F;
+  --gc-raw-vermelho: #B3261A;  /* serigrafia, rock */
+  --gc-raw-vermelho-l:#F0624B;
+  --gc-raw-mostarda: #E9A825;  /* capa de LP de hard bop, latão */
+  --gc-raw-cobalto:  #2340A8;  /* azul de selo de jazz */
+  --gc-raw-cobalto-l:#8EA6F5;
+  --gc-raw-verde:    #2D6E42;  /* "afinado" */
+  --gc-raw-verde-l:  #6CC98A;
+
+  /* ---------- Tipografia ---------- */
+  --gc-font-display: "Big Shoulders Display", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --gc-font-body:    "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gc-font-mono:    "Courier Prime", "Courier New", ui-monospace, monospace;
+
+  /* escala fluida (mín 360px → máx 1280px) */
+  --gc-fs-cartaz: clamp(3.25rem, 1.6rem + 7.2vw, 7.5rem); /* só heróis */
+  --gc-fs-h1:     clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
+  --gc-fs-h2:     clamp(1.9rem, 1.5rem + 1.8vw, 2.9rem);
+  --gc-fs-h3:     clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --gc-fs-lead:   1.1875rem;
+  --gc-fs-body:   1rem;      /* 16px: nunca menor para texto corrido */
+  --gc-fs-small:  0.875rem;
+  --gc-fs-label:  0.8125rem; /* rótulos em caixa-alta, sempre ≥ 600 */
+
+  --gc-lh-tight: 1;     /* não aperte mais: acentos de Ã, Ô, É colidem com a linha de cima */
+  --gc-lh-head:  1.05;
+  --gc-lh-body:  1.55;
+
+  --gc-track-cartaz: -0.01em;
+  --gc-track-label:  0.08em;
+
+  /* ---------- Espaço (base 4) ---------- */
+  --gc-s-1: 4px;  --gc-s-2: 8px;  --gc-s-3: 12px; --gc-s-4: 16px;
+  --gc-s-5: 24px; --gc-s-6: 32px; --gc-s-7: 48px; --gc-s-8: 64px;
+  --gc-s-9: 96px; --gc-s-10: 128px;
+  --gc-gutter: clamp(16px, 4vw, 40px);
+  --gc-maxw: 1240px;
+  --gc-measure: 64ch;
+
+  /* ---------- Raio: quase nada. Equipamento, não app. ---------- */
+  --gc-r-0: 0;
+  --gc-r-1: 2px;       /* inputs, botões */
+  --gc-r-knob: 50%;    /* só controles circulares (knob, LED, nota no braço) */
+
+  /* ---------- Bordas ---------- */
+  --gc-bw-hair: 1px;
+  --gc-bw: 2px;
+  --gc-bw-heavy: 4px;   /* régua de topo de seção / card */
+
+  /* ---------- Sombra: sem blur decorativo ---------- */
+  --gc-shadow-none: none;
+  --gc-shadow-overlay: 0 18px 40px -12px rgb(0 0 0 / .45); /* só modal/popover */
+  --gc-shadow-press: inset 0 2px 0 rgb(0 0 0 / .25);       /* botão pressionado */
+
+  /* ---------- Motion ---------- */
+  --gc-dur-1: 90ms;   /* hover, foco */
+  --gc-dur-2: 160ms;  /* toggles, troca de estado */
+  --gc-dur-3: 280ms;  /* painéis, entrada de conteúdo */
+  --gc-ease: cubic-bezier(.2, .7, .2, 1);
+  --gc-ease-swing: cubic-bezier(.34, 1.3, .64, 1); /* leve "balanço", 1 vez por tela */
+
+  /* ---------- Camadas ---------- */
+  --gc-z-nav: 10; --gc-z-pop: 20; --gc-z-modal: 30; --gc-z-toast: 40;
+
+  /* ---------- Níveis (tags Dymo) ---------- */
+  --gc-nivel-1: "Garagem";
+  --gc-nivel-2: "Ensaio";
+  --gc-nivel-3: "Palco";
+  --gc-nivel-4: "Estúdio";
+  --gc-nivel-5: "Turnê";
+}
+
+/* ======================= Tema PAPEL (claro) ======================= */
+:root,
+:root[data-theme="papel"],
+:root[data-theme="light"] {
+  --gc-logo-papel: block; --gc-logo-palco: none;
+  color-scheme: light;
+  --gc-bg:        var(--gc-raw-papel);
+  --gc-bg-sunken: var(--gc-raw-papel-2);
+  --gc-surface:   var(--gc-raw-papel-3);
+  --gc-surface-2: var(--gc-raw-papel-2);
+  --gc-inverse:   var(--gc-raw-tolex);
+  --gc-on-inverse:var(--gc-raw-papel);
+
+  --gc-text:      var(--gc-raw-tolex);     /* 15.2:1 */
+  --gc-text-2:    var(--gc-raw-cinza);     /* 6.5:1  */
+  --gc-rule:      var(--gc-raw-tolex);
+  --gc-rule-soft: #CDBF9F;                 /* decorativo apenas */
+  --gc-border-input: #7A6E5C;              /* 4.6:1 sobre surface */
+
+  --gc-accent:       var(--gc-raw-vermelho); /* 5.4:1 texto */
+  --gc-on-accent:    var(--gc-raw-papel-3);
+  --gc-accent-2:     var(--gc-raw-mostarda); /* só como fundo, nunca texto sobre papel */
+  --gc-on-accent-2:  var(--gc-raw-tolex);
+  --gc-link:         var(--gc-raw-cobalto);
+  --gc-focus:        var(--gc-raw-cobalto);
+  --gc-ok:           var(--gc-raw-verde);
+  --gc-warn:         #8A5A00;
+  --gc-danger:       var(--gc-raw-vermelho);
+  --gc-info:         var(--gc-raw-cobalto);
+
+  --gc-fret-wood:    #2A1E16;
+  --gc-fret-metal:   #C9BFA9;
+  --gc-fret-string:  #A79C86;
+}
+
+/* ======================= Tema PALCO (escuro) ======================= */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="papel"]):not([data-theme="light"]) {
+    color-scheme: dark;
+    --gc-logo-papel: none; --gc-logo-palco: block;
+    --gc-bg:        var(--gc-raw-tolex);
+    --gc-bg-sunken: #0F0D0A;
+    --gc-surface:   var(--gc-raw-tolex-2);
+    --gc-surface-2: var(--gc-raw-tolex-3);
+    --gc-inverse:   var(--gc-raw-papel);
+    --gc-on-inverse:var(--gc-raw-tolex);
+    --gc-text:      var(--gc-raw-papel);
+    --gc-text-2:    var(--gc-raw-cinza-2);
+    --gc-rule:      var(--gc-raw-papel);
+    --gc-rule-soft: var(--gc-raw-tolex-4);
+    --gc-border-input: #8A7E6A;
+    --gc-accent:    var(--gc-raw-vermelho-l);
+    --gc-on-accent: var(--gc-raw-tolex);
+    --gc-accent-2:  var(--gc-raw-mostarda);
+    --gc-on-accent-2: var(--gc-raw-tolex);
+    --gc-link:      var(--gc-raw-cobalto-l);
+    --gc-focus:     var(--gc-raw-cobalto-l);
+    --gc-ok:        var(--gc-raw-verde-l);
+    --gc-warn:      var(--gc-raw-mostarda);
+    --gc-danger:    var(--gc-raw-vermelho-l);
+    --gc-info:      var(--gc-raw-cobalto-l);
+    --gc-fret-wood:   #2A1E16;
+    --gc-fret-metal:  #8C8371;
+    --gc-fret-string: #9A8F79;
+  }
+}
+:root[data-theme="palco"],
+:root[data-theme="dark"] {
+  --gc-logo-papel: none; --gc-logo-palco: block;
+  color-scheme: dark;
+  --gc-bg:        var(--gc-raw-tolex);
+  --gc-bg-sunken: #0F0D0A;
+  --gc-surface:   var(--gc-raw-tolex-2);
+  --gc-surface-2: var(--gc-raw-tolex-3);
+  --gc-inverse:   var(--gc-raw-papel);
+  --gc-on-inverse:var(--gc-raw-tolex);
+  --gc-text:      var(--gc-raw-papel);
+  --gc-text-2:    var(--gc-raw-cinza-2);
+  --gc-rule:      var(--gc-raw-papel);
+  --gc-rule-soft: var(--gc-raw-tolex-4);
+  --gc-border-input: #8A7E6A;
+  --gc-accent:    var(--gc-raw-vermelho-l);
+  --gc-on-accent: var(--gc-raw-tolex);
+  --gc-accent-2:  var(--gc-raw-mostarda);
+  --gc-on-accent-2: var(--gc-raw-tolex);
+  --gc-link:      var(--gc-raw-cobalto-l);
+  --gc-focus:     var(--gc-raw-cobalto-l);
+  --gc-ok:        var(--gc-raw-verde-l);
+  --gc-warn:      var(--gc-raw-mostarda);
+  --gc-danger:    var(--gc-raw-vermelho-l);
+  --gc-info:      var(--gc-raw-cobalto-l);
+  --gc-fret-wood:   #2A1E16;
+  --gc-fret-metal:  #8C8371;
+  --gc-fret-string: #9A8F79;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --gc-dur-1: 0ms; --gc-dur-2: 0ms; --gc-dur-3: 0ms; --gc-ease-swing: linear; }
+}
+
+/* Logo: a versão certa segue o tema ativo (inclusive quando o tema vem do sistema) */
+.logo-papel { display: var(--gc-logo-papel, block); }
+.logo-palco { display: var(--gc-logo-palco, none); }

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="palco" data-gc-tema-padrao="palco">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primeiro Contato GrooveClass</title>
+<meta name="description" content="Exercícios para os primeiros dias no baixo: mão direita alternada, um dedo por casa, 1-2-3-4 e a primeira levada, com metrônomo e o braço mostrando cada nota.">
+<link rel="icon" href="../design-system/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Big+Shoulders+Display:wght@600..900&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/components.css">
+<script src="../design-system/gc-tema.js"></script>
+<style>
+  
+  /* cores dos dedos da mão esquerda: fixas nos dois temas (vivem sobre a madeira) */
+  :root{--d1:#F0624B;--d2:#E9A825;--d3:#F1E8D4;--d4:#8EA6F5}
+  .top{padding:var(--gc-s-6) 0 var(--gc-s-4);display:flex;flex-wrap:wrap;gap:var(--gc-s-4);align-items:end;justify-content:space-between}
+  .top p{margin:var(--gc-s-2) 0 0;color:var(--gc-text-2);max-width:62ch}
+  .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--gc-s-6);padding-bottom:var(--gc-s-8);align-items:start}
+  @media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.lista{order:2}}
+  /* setlist de exercícios */
+  .lista{border-top:var(--gc-bw-heavy) solid var(--gc-rule);position:sticky;top:84px}
+  @media (max-width:980px){.lista{position:static}}
+  .lista ol{list-style:none;margin:0;padding:0}
+  .lista button{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:transparent;color:var(--gc-text);border:0;border-bottom:1px solid var(--gc-rule-soft);padding:10px 8px 10px 0;cursor:pointer;font:inherit;min-height:52px}
+  .lista button:hover{background:var(--gc-surface)}
+  .lista button[aria-current="true"]{background:var(--gc-text);color:var(--gc-bg)}
+  .lista button[aria-current="true"] small{color:var(--gc-bg);opacity:.8}
+  .lista b{font:900 1.5rem/1 var(--gc-font-display);text-align:right}
+  .lista span{font-weight:700;font-stretch:87.5%;line-height:1.25}
+  .lista small{display:block;font-weight:400;font-stretch:100%;color:var(--gc-text-2);font-size:.8rem;margin-top:2px}
+  .feito{width:20px;height:20px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;opacity:.5}
+  .feito.sim{opacity:1;background:var(--gc-ok);border-color:var(--gc-ok);color:var(--gc-raw-tolex)}
+  .feito svg{width:14px;height:14px}
+  .etapa{padding:14px 0 6px;color:var(--gc-text-2)}
+
+  /* painel do exercício */
+  .ex__cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gc-s-4);align-items:end}
+  .ex__cab .gc-h2{text-transform:uppercase}
+  .ex__obj{margin:6px 0 0;color:var(--gc-text-2);max-width:68ch}
+  .ex__meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .braco-wrap{margin-top:var(--gc-s-4);overflow-x:auto;border:2px solid var(--gc-rule);background:var(--gc-bg-sunken)}
+  .braco{display:block;min-width:640px;width:100%;height:auto}
+  .braco .madeira{fill:var(--gc-fret-wood)}
+  .braco .traste{stroke:var(--gc-fret-metal);stroke-width:3}
+  .braco .pestana{fill:#E9DFC9}
+  .braco .corda{stroke:var(--gc-fret-string)}
+  .braco .marca{fill:#3E3228}
+  .braco .num,.braco .ncorda{fill:var(--gc-text-2);font:700 14px var(--gc-font-mono)}
+  .braco .pos{fill:#E9A825;opacity:.13}
+  .braco .dedo .pele{fill:url(#pele);stroke:#7A4B33;stroke-width:1.5}
+  .braco .dedo .dobra{fill:none;stroke:#8A5639;stroke-width:1.3;opacity:.55;stroke-linecap:round}
+  .braco .dedo .unha{fill:url(#unha);stroke:#B98466;stroke-width:1}
+  .braco .dedo .sombra{fill:#000;opacity:.35}
+  .braco .dedo text{font:800 17px var(--gc-font-body);font-stretch:75%;fill:#3A2418}
+  .braco .dedo:not(.aperta){opacity:.92}
+  .braco .polegar{fill:none;stroke:var(--gc-text-2);stroke-width:2;stroke-dasharray:5 4}
+  .braco .poltx{fill:var(--gc-text-2);font:600 13px var(--gc-font-body)}
+  .braco .nt circle{stroke:#16130F;stroke-width:1.5}
+  .braco .nt text{font:800 15px var(--gc-font-body);font-stretch:75%;fill:#16130F;pointer-events:none}
+  .braco .nt.longe{opacity:.38}
+  .braco .nt.solta circle{fill:none;stroke:#F1E8D4;stroke-width:3}
+  .braco .nt.solta text{fill:#F1E8D4}
+  .braco .agora circle{stroke:#F1E8D4;stroke-width:4}
+  .braco .agora{animation:bate .22s var(--gc-ease)}
+  .braco .nt{transform-box:fill-box;transform-origin:center}
+  @keyframes bate{from{transform:scale(1.4)}}
+  @media (prefers-reduced-motion:reduce){.braco .agora{animation:none}}
+  .abas-mao{margin-top:var(--gc-s-4)}
+  .mao-painel .braco-wrap{margin-top:0;border-top:0}
+  .mao-painel[hidden]{display:none}
+  .braco .corpo{fill:#1F1A15}
+  .braco .zona{fill:#E9A825;opacity:.12}
+  .braco .zonatx{fill:#E9A825;font:700 12px var(--gc-font-mono);letter-spacing:.06em}
+  .braco .captador{fill:#0B0907;stroke:#3A322A;stroke-width:2}
+  .braco .ima{fill:#7D7466}
+  .braco .ponte{fill:#8C8578}
+  .braco .rastilho{fill:#B9B2A4}
+  .braco .corda.on{stroke:#F1E8D4}
+  #bracoMD .dedo .pele{fill:url(#peleD)} #bracoMD .dedo .unha{fill:url(#unhaD)}
+  .braco .seta{fill:none;stroke:#F1E8D4;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .braco .setatx,.braco .maotx{fill:#F1E8D4;font:600 13px var(--gc-font-body)}
+  .braco .maotx{fill:var(--gc-text-2)}
+  .braco .apoio{fill:none;stroke:#F1E8D4;stroke-width:2.5;stroke-dasharray:4 3}
+  .legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.88rem;color:var(--gc-text-2)}
+  .legenda span{display:inline-flex;gap:7px;align-items:center}
+  .legenda i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:800 12px/1 var(--gc-font-body);font-style:normal;color:#16130F;border:1.5px solid #16130F}
+
+  /* agora: as duas mãos */
+  .agora-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--gc-s-4);border:2px solid var(--gc-rule)}
+  .agora-box > div{padding:12px 14px;min-width:0}
+  .agora-box > div + div{border-left:2px solid var(--gc-rule)}
+  .agora-box .gc-label{color:var(--gc-text-2);display:block;margin-bottom:4px}
+  .agora-box strong{font:900 clamp(1.6rem,4vw,2.4rem)/1 var(--gc-font-display);text-transform:uppercase;display:block}
+  .agora-box small{color:var(--gc-text-2);font-size:.85rem}
+  .md{display:flex;gap:6px;margin-top:6px}
+  .md i{font:800 .9rem/1 var(--gc-font-body);font-style:normal;padding:6px 10px;border:2px solid var(--gc-text-2);color:var(--gc-text-2)}
+  .md i.on{background:var(--gc-accent-2);color:var(--gc-on-accent-2);border-color:var(--gc-accent-2)}
+  @media (max-width:560px){.agora-box{grid-template-columns:1fr 1fr}.agora-box > div:first-child{grid-column:1/-1}.agora-box > div:nth-child(2){border-left:0;border-top:2px solid var(--gc-rule)}.agora-box > div:nth-child(3){border-top:2px solid var(--gc-rule)}}
+
+  /* tira de notas (tablatura) */
+  .tira-wrap{position:relative;overflow-x:auto;margin-top:var(--gc-s-4);border-top:2px solid var(--gc-rule)}
+  .tira{display:flex;gap:0;padding:8px 0 4px;min-width:max-content}
+  .tira div{display:grid;justify-items:center;gap:2px;width:44px;padding:4px 0;font-family:var(--gc-font-mono);border-left:1px solid transparent}
+  .tira div.tempo1{border-left-color:var(--gc-rule-soft)}
+  .tira b{font-size:1.05rem}
+  .tira em{font-style:normal;font-size:.75rem;color:var(--gc-text-2)}
+  .tira u{text-decoration:none;font:800 .8rem/1 var(--gc-font-body)}
+  .tira div.cab{width:64px;justify-items:start;position:sticky;left:0;background:var(--gc-bg);z-index:1;padding-left:2px}
+  .tira div.cab b,.tira div.cab u,.tira div.cab em{font:700 .72rem/1.5 var(--gc-font-body);font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;color:var(--gc-text-2)}
+  .tira div.cab b{line-height:1.9}
+  .tira div.on{background:var(--gc-accent-2);color:var(--gc-on-accent-2)}
+  .tira div.on em{color:inherit}
+
+  .controles{display:flex;flex-wrap:wrap;gap:var(--gc-s-3) var(--gc-s-5);align-items:center;margin-top:var(--gc-s-4);padding:var(--gc-s-4) 0;border-top:1px solid var(--gc-rule-soft);border-bottom:1px solid var(--gc-rule-soft)}
+  .controles .bpm{flex:1;min-width:220px}
+  .contagem{font:900 2rem/1 var(--gc-font-display);min-width:2ch;color:var(--gc-accent)}
+  .dicas{display:grid;grid-template-columns:1fr 1fr;gap:var(--gc-s-5);margin-top:var(--gc-s-5)}
+  @media (max-width:720px){.dicas{grid-template-columns:1fr}}
+  .dicas ul{margin:8px 0 0;padding-left:1.1em;color:var(--gc-text-2)}
+  .dicas li{margin-bottom:6px}
+  .dicas h3{display:flex;gap:8px;align-items:center}
+  .dicas h3 svg{width:20px;height:20px}
+  .navex{display:flex;justify-content:space-between;gap:var(--gc-s-3);margin-top:var(--gc-s-5);flex-wrap:wrap}
+</style>
+</head>
+<body>
+<script src="../design-system/icons.js"></script>
+<header class="gc-nav">
+  <div class="gc-wrap gc-nav__in">
+    <a href="../index.html" aria-label="GrooveClass, início">
+      <img class="gc-nav__logo logo-papel" src="../design-system/logo-horizontal.svg" alt="GrooveClass">
+      <img class="gc-nav__logo logo-palco" src="../design-system/logo-horizontal-palco.svg" alt="GrooveClass">
+    </a>
+    <nav class="gc-nav__links" aria-label="Ferramentas">
+      <a href="afinador.html">Afinador</a>
+      <a href="acordes.html">Acordes</a>
+      <a href="exercicios.html" aria-current="page">Exercícios</a>
+      <a href="../roadmap/gerador.html">Roadmap</a>
+    </nav>
+    <button class="gc-btn gc-btn--contorno gc-btn--sm" type="button" data-gc-tema>Tema</button>
+  </div>
+</header>
+
+<main class="gc-wrap">
+  <div class="top">
+    <div>
+      <p class="gc-nivel" data-nivel="1" style="margin:0 0 10px"><b>1</b> Garagem</p>
+      <h1 class="gc-h1">Primeiro contato</h1>
+      <p>Onze exercícios para a primeira semana com o baixo. Cada um acrescenta uma coisa só. Toque devagar, junto com o metrônomo, e só passe para o próximo quando sair limpo três vezes seguidas.</p>
+    </div>
+    <a class="gc-btn gc-btn--contorno gc-btn--sm" href="afinador.html"><svg class="gc-i"><use href="#gc-afinador"/></svg>Afine antes</a>
+  </div>
+
+  <div class="layout">
+    <nav class="lista" aria-label="Exercícios"><ol id="lista"></ol></nav>
+
+    <section aria-labelledby="exT">
+      <div class="ex__cab">
+        <div>
+          <p class="gc-label gc-muted" id="exN" style="margin:0"></p>
+          <h2 class="gc-h2" id="exT"></h2>
+          <p class="ex__obj" id="exObj"></p>
+          <div class="ex__meta" id="exMeta"></div>
+        </div>
+      </div>
+
+      <div class="gc-abas abas-mao" role="tablist" aria-label="Visualização">
+        <button type="button" role="tab" id="abaME" aria-selected="true" aria-controls="painelME">Mão esquerda</button>
+        <button type="button" role="tab" id="abaMD" aria-selected="false" aria-controls="painelMD">Mão direita</button>
+      </div>
+      <div class="mao-painel" id="painelME" role="tabpanel" aria-labelledby="abaME">
+      <div class="braco-wrap"><svg class="braco" id="braco" role="img"></svg></div>
+      <div class="legenda">
+        <span><i style="background:var(--d1)">1</i>Indicador</span>
+        <span><i style="background:var(--d2)">2</i>Médio</span>
+        <span><i style="background:var(--d3)">3</i>Anelar</span>
+        <span><i style="background:var(--d4)">4</i>Mínimo</span>
+        <span><i style="background:transparent;border:2.5px solid var(--gc-text);color:var(--gc-text)">0</i>Corda solta</span>
+        <span>Cada dedo fica em cima da sua casa; o que está apertando desce até a corda.</span>
+      </div>
+      </div>
+      <div class="mao-painel" id="painelMD" role="tabpanel" aria-labelledby="abaMD" hidden>
+      <div class="braco-wrap" id="mdWrap"><svg class="braco" id="bracoMD" role="img"></svg></div>
+      <div class="legenda">
+        <span><b>i</b>&nbsp;indicador</span><span><b>m</b>&nbsp;médio</span>
+        <span>Toque com apoio: o dedo puxa a corda em direção à corda de cima (a mais grossa) e descansa nela. Enquanto um dedo toca, o outro já volta.</span>
+      </div>
+      </div>
+
+      <div class="agora-box" aria-live="off">
+        <div><span class="gc-label">Agora</span><strong id="aNota">–</strong><small id="aOnde">Aperte tocar</small></div>
+        <div><span class="gc-label">Mão esquerda</span><strong id="aDedo">–</strong><small id="aDedoN"></small></div>
+        <div><span class="gc-label">Mão direita</span><div class="md"><i id="mdI">i</i><i id="mdM">m</i></div><small id="aMd">indicador e médio alternados</small></div>
+      </div>
+
+      <div class="tira-wrap"><div class="tira" id="tira" aria-label="Sequência de notas"></div></div>
+
+      <div class="controles">
+        <button class="gc-btn gc-btn--accent" type="button" id="play"><svg class="gc-i"><use href="#gc-play"/></svg><span>Tocar</span></button>
+        <span class="contagem" id="cont" aria-live="polite"></span>
+        <label class="gc-label bpm" for="bpm">Andamento · <span id="bpmV"></span> bpm<input class="gc-range" type="range" id="bpm" min="40" max="140" step="2"></label>
+        <label class="gc-check"><input type="checkbox" id="somBaixo" checked><span>Som do baixo</span></label>
+        <label class="gc-check"><input type="checkbox" id="loop" checked><span>Repetir</span></label>
+      </div>
+
+      <div class="dicas">
+        <div><h3 class="gc-h3"><svg class="gc-i"><use href="#gc-check"/></svg>Preste atenção</h3><ul id="foco"></ul></div>
+        <div><h3 class="gc-h3"><svg class="gc-i"><use href="#gc-alerta"/></svg>Erros comuns</h3><ul id="erros"></ul></div>
+      </div>
+
+      <div class="navex">
+        <button class="gc-btn gc-btn--contorno" type="button" id="ant">Anterior</button>
+        <button class="gc-btn gc-btn--contorno" type="button" id="ok"><svg class="gc-i"><use href="#gc-check"/></svg><span>Saiu limpo 3 vezes</span></button>
+        <button class="gc-btn" type="button" id="prox">Próximo<svg class="gc-i"><use href="#gc-seta"/></svg></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="sons-baixo.js"></script>
+<script src="gc-musica.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var CORDAS=['E1','A1','D2','G2'].map(GC.nomeParaMidi), NOMEC=['E','A','D','G'];
+  var DEDO=['Solta','Indicador','Médio','Anelar','Mínimo'];
+
+  /* ---------- construtores de sequência ----------
+     nota = [corda (0=E grave … 3=G), casa, dedo da mão esquerda (0 = solta)] */
+  function soltas(c,n){var r=[];for(var i=0;i<n;i++)r.push([c,0,0]);return r}
+  function quatro(c,pos,ordem){return (ordem||[1,2,3,4]).map(function(d){return [c,pos+d-1,d]})}
+  function cat(){return [].concat.apply([],arguments)}
+
+  var EX=[
+    {etapa:'Mão direita',t:'Corda solta: indicador e médio',obj:'Só a mão direita. Toque a corda E solta alternando indicador (i) e médio (m), uma nota por tempo.',bpm:60,sub:1,
+     notas:soltas(0,8),
+     foco:['Polegar apoiado no captador, dedos relaxados.','Puxe a corda em direção à corda de cima e deixe o dedo descansar nela (toque com apoio).','i, m, i, m: nunca o mesmo dedo duas vezes.'],
+     erros:['Puxar a corda para fora: ela bate no traste e "estala".','Usar sempre o indicador.','Apertar a corda com força. Leveza dá tempo.']},
+    {etapa:'Mão direita',t:'Todas as cordas soltas',obj:'Quatro notas em cada corda, do grave ao agudo e de volta. A alternância continua mesmo na troca de corda.',bpm:64,sub:1,
+     notas:cat(soltas(0,4),soltas(1,4),soltas(2,4),soltas(3,4),soltas(2,4),soltas(1,4)),
+     foco:['Ao subir de corda, o polegar pode descer para a corda E e abafá-la.','O som das quatro cordas deve ter o mesmo volume.'],
+     erros:['Reiniciar no indicador a cada corda nova.','Deixar a corda anterior soando por baixo.']},
+    {etapa:'Mão direita',t:'Uma nota por corda',obj:'Agora a troca de corda acontece a cada tempo. É o movimento que você vai usar em qualquer linha de baixo.',bpm:60,sub:1,
+     notas:[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[3,0,0],[2,0,0],[1,0,0],[0,0,0]],
+     foco:['Subindo (E → G), o dedo que toca descansa na próxima corda: vai no caminho.','Descendo, cuide para a corda aguda não continuar soando.'],
+     erros:['Mão inteira pulando junto com o dedo. Só os dedos se movem.']},
+    {etapa:'Mão esquerda',t:'Um dedo por casa na corda E',obj:'Entra a mão esquerda. Cada dedo cuida de uma casa: indicador na 1, médio na 2, anelar na 3, mínimo na 4.',bpm:56,sub:1,
+     notas:cat(quatro(0,1),quatro(0,1)),
+     foco:['Polegar atrás do braço, mais ou menos atrás do dedo médio.','Pressione logo antes do traste, não em cima nem no meio da casa.','Os dedos que não estão tocando ficam perto da corda, prontos.'],
+     erros:['Mínimo "fugindo" para longe do braço.','Apertar com força demais: só o necessário para a nota soar limpa.','Polegar pendurado por cima do braço.']},
+    {etapa:'Mão esquerda',t:'1-2-3-4 em todas as cordas',obj:'O mesmo desenho em cada corda, do grave ao agudo. A mão não sai do lugar: só os dedos trocam de corda.',bpm:60,sub:1,
+     notas:cat(quatro(0,1),quatro(1,1),quatro(2,1),quatro(3,1)),
+     foco:['Mão direita continua alternando i e m sem parar.','Na troca de corda, o indicador já pode ir para a casa 1 da corda seguinte enquanto o mínimo ainda soa.'],
+     erros:['Mexer o polegar a cada corda.','Pausa na troca de corda: o tempo não espera.']},
+    {etapa:'Mão esquerda',t:'Ida e volta: 1-2-3-4-4-3-2-1',obj:'Sobe 1-2-3-4 em cada corda e desce 4-3-2-1. Descendo, os dedos já estão no lugar antes de soltar.',bpm:60,sub:1,
+     notas:cat(quatro(0,1),quatro(1,1),quatro(2,1),quatro(3,1),quatro(3,1,[4,3,2,1]),quatro(2,1,[4,3,2,1]),quatro(1,1,[4,3,2,1]),quatro(0,1,[4,3,2,1])),
+     foco:['Na descida, deixe os quatro dedos apoiados e vá tirando um por vez.','Repare na nota mudando sem "buraco" de silêncio.'],
+     erros:['Levantar os dedos muito alto da corda.']},
+    {etapa:'Coordenação',t:'Escada: mudando de posição',obj:'A cada corda, a mão anda uma casa para a direita. Na volta, uma casa para a esquerda. Você aprende a mover a mão sem perder o tempo.',bpm:56,sub:1,
+     notas:cat(quatro(0,1),quatro(1,2),quatro(2,3),quatro(3,4),quatro(3,4,[4,3,2,1]),quatro(2,3,[4,3,2,1]),quatro(1,2,[4,3,2,1]),quatro(0,1,[4,3,2,1])),
+     foco:['A mão inteira desliza junto, polegar incluído.','A faixa amarela no braço mostra onde a mão deve estar em cada momento.'],
+     erros:['Esticar os dedos em vez de mover a mão.']},
+    {etapa:'Coordenação',t:'Permutação 1-3-2-4',obj:'A ordem dos dedos muda e o cérebro precisa pensar. Mesma posição, sequência 1-3-2-4 em cada corda.',bpm:52,sub:1,
+     notas:cat(quatro(0,1,[1,3,2,4]),quatro(1,1,[1,3,2,4]),quatro(2,1,[1,3,2,4]),quatro(3,1,[1,3,2,4])),
+     foco:['Devagar: errar rápido só treina o erro.','Anelar e mínimo são os mais preguiçosos: preste atenção neles.'],
+     erros:['Voltar sem querer para 1-2-3-4.']},
+    {etapa:'Coordenação',t:'1-2-3-4 em colcheias',obj:'O mesmo exercício 5, agora com duas notas por tempo. O metrônomo não muda: suas notas é que dobram.',bpm:56,sub:2,
+     notas:cat(quatro(0,1),quatro(1,1),quatro(2,1),quatro(3,1)),
+     foco:['Conte "1 e 2 e 3 e 4 e": cada nota cai num número ou num "e".','Se embolar, desça o andamento de 4 em 4 bpm.'],
+     erros:['Acelerar no meio da corda e frear na troca.']},
+    {etapa:'Música',t:'Escala de Dó maior',obj:'Sua primeira escala, em um desenho só: começa na casa 3 da corda A. Os mesmos dedos, agora fazendo música.',bpm:60,sub:1,
+     notas:[[1,3,2],[1,5,4],[2,2,1],[2,3,2],[2,5,4],[3,2,1],[3,4,3],[3,5,4],[3,4,3],[3,2,1],[2,5,4],[2,3,2],[2,2,1],[1,5,4],[1,3,2]],
+     foco:['Mão na posição da casa 2: indicador na 2, mínimo na 5.','Cante as notas: dó, ré, mi, fá, sol, lá, si, dó.'],
+     erros:['Usar o anelar na casa 5: aqui é o mínimo.']},
+    {etapa:'Música',t:'Primeira levada: tônicas em colcheias',obj:'C, G, Am, F: quatro acordes que estão em centenas de músicas. Você toca só a tônica de cada um, oito colcheias por acorde.',bpm:72,sub:2,
+     notas:cat([[1,3,2],[1,3,2],[1,3,2],[1,3,2],[1,3,2],[1,3,2],[1,3,2],[1,3,2]],[[0,3,2],[0,3,2],[0,3,2],[0,3,2],[0,3,2],[0,3,2],[0,3,2],[0,3,2]],[[0,5,4],[0,5,4],[0,5,4],[0,5,4],[0,5,4],[0,5,4],[0,5,4],[0,5,4]],[[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1]]),
+     cifras:['C','G','Am','F'],
+     foco:['Solte um pouco a pressão no fim de cada acorde: a nota para de soar exatamente na troca.','Para o F, a mão desliza uma casa para trás.'],
+     erros:['Atrasar a troca de acorde. Prepare o dedo na última colcheia.']}
+  ];
+
+  var st={i:0,tocando:false,passo:-1};
+  var feitos={};try{feitos=JSON.parse(localStorage.getItem('gc-ex-feitos')||'{}')}catch(e){}
+  function salvar(){try{localStorage.setItem('gc-ex-feitos',JSON.stringify(feitos))}catch(e){}}
+  function nomeNota(c,casa){return GC.midiNome(CORDAS[c]+casa,{semOitava:true})}
+  function mdDe(k){return k%2===0?'i':'m'}
+
+  /* ---------- lista ---------- */
+  function renderLista(){
+    var h='',et='';
+    EX.forEach(function(e,i){
+      if(e.etapa!==et){et=e.etapa;h+='<li class="gc-label etapa">'+et+'</li>'}
+      h+='<li><button type="button" data-i="'+i+'" aria-current="'+(i===st.i)+'"><b>'+(i+1)+'</b><span>'+e.t+'<small>'+e.bpm+' bpm · '+(e.sub===2?'colcheias':'semínimas')+'</small></span><i class="feito'+(feitos[i]?' sim':'')+'" aria-label="'+(feitos[i]?'concluído':'não concluído')+'">'+(feitos[i]?'<svg class="gc-i"><use href="#gc-check"/></svg>':'')+'</i></button></li>'});
+    $('lista').innerHTML=h;
+  }
+  $('lista').onclick=function(e){var b=e.target.closest('button');if(!b)return;abrir(+b.dataset.i)};
+
+  /* ---------- braço ---------- */
+  var G={x0:70,y0:118,trastes:9,W:1000};
+  function fretX(f){var tot=1-Math.pow(2,-G.trastes/12);return G.x0+(1-Math.pow(2,-f/12))/tot*(G.W-G.x0-20)}
+  function noteX(f){return f===0?G.x0-22:(fretX(f-1)+fretX(f))/2}
+  var esp=44;
+  function y(c){return G.y0+esp*(3-c)}
+  function posDe(n){return n[2]>0?n[1]-n[2]+1:null}
+  function renderBraco(){
+    var e=EX[st.i],n=e.notas,atual=st.passo>=0?n[st.passo]:null,H=G.y0+esp*3+84,s='';
+    // posição da mão: a do passo atual, ou a primeira com dedo
+    var pos=atual&&posDe(atual)||posDe(n.filter(function(x){return x[2]>0})[0]||[0,0,0]);
+    s+='<rect class="madeira" x="'+G.x0+'" y="'+(G.y0-18)+'" width="'+(G.W-G.x0-20)+'" height="'+(esp*3+36)+'"/>';
+    if(pos){s+='<rect class="pos" x="'+fretX(pos-1)+'" y="'+(G.y0-18)+'" width="'+(fretX(pos+3)-fretX(pos-1))+'" height="'+(esp*3+36)+'"/>';
+}
+    var mid=G.y0+esp*1.5;
+    [3,5,7,9].forEach(function(f){s+='<circle class="marca" cx="'+noteX(f)+'" cy="'+mid+'" r="7"/>'});
+    s+='<rect class="pestana" x="'+(G.x0-6)+'" y="'+(G.y0-18)+'" width="8" height="'+(esp*3+36)+'"/>';
+    for(var f=1;f<=G.trastes;f++){var x=fretX(f);s+='<line class="traste" x1="'+x+'" y1="'+(G.y0-18)+'" x2="'+x+'" y2="'+(G.y0+esp*3+18)+'"/>';s+='<text class="num" x="'+noteX(f)+'" y="'+(H-8)+'" text-anchor="middle">'+f+'</text>'}
+    // polegar: atrás do braço, mais ou menos embaixo do dedo médio
+    if(pos){var tx=noteX(pos+1),ty=G.y0+esp*3+18;s+='<path class="polegar" d="M'+(tx-34)+' '+(ty+30)+' Q'+(tx-30)+' '+(ty+4)+' '+tx+' '+(ty+2)+' Q'+(tx+30)+' '+(ty+4)+' '+(tx+34)+' '+(ty+30)+'"/><text class="poltx" x="'+(tx+42)+'" y="'+(ty+26)+'">polegar atrás do braço</text>'}
+    for(var c=0;c<4;c++){s+='<line class="corda" x1="'+(G.x0-6)+'" y1="'+y(c)+'" x2="'+(G.W-20)+'" y2="'+y(c)+'" stroke-width="'+(4.2-c*0.7)+'"/><text class="ncorda" x="18" y="'+(y(c)+5)+'">'+NOMEC[c]+'</text>'}
+    // notas únicas do exercício
+    var vistos={},pa=atual&&atual[2]>0?posDe(atual):null;
+    n.forEach(function(x){var k=x[0]+':'+x[1];if(!vistos[k]||(pa&&posDe(x)===pa&&posDe(vistos[k])!==pa))vistos[k]=x});
+    Object.keys(vistos).forEach(function(k){var x=vistos[k];
+      var eAgora=atual&&atual[0]===x[0]&&atual[1]===x[1];if(eAgora)x=atual;
+      var longe=pa&&!eAgora&&x[2]>0&&posDe(x)!==pa;
+      var cls='nt'+(x[2]===0?' solta':'')+(eAgora?' agora':'')+(longe?' longe':'');
+      s+='<g class="'+cls+'"><circle cx="'+noteX(x[1])+'" cy="'+y(x[0])+'" r="'+(eAgora?19:15)+'" fill="'+(x[2]?'var(--d'+x[2]+')':'none')+'"/><text x="'+noteX(x[1])+'" y="'+(y(x[0])+5)+'" text-anchor="middle">'+(longe?'':(x[2]||'0'))+'</text></g>'});
+    // dedos da mão esquerda: vêm do lado da corda G e pousam na casa de cada um
+    if(pos){
+      var aperta=atual&&atual[2]>0?atual[2]:0;
+      s+='<defs><linearGradient id="pele" x1="0" x2="1"><stop offset="0" stop-color="#E7B896"/><stop offset=".55" stop-color="#D49C76"/><stop offset="1" stop-color="#A8704F"/></linearGradient>'+
+         '<linearGradient id="unha" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F6DCCD"/><stop offset="1" stop-color="#E9BFA8"/></linearGradient><mask id="fadeE" maskContentUnits="objectBoundingBox"><linearGradient id="fadeEg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/></linearGradient><rect x="-.2" y="0" width="1.4" height="1.1" fill="url(#fadeEg)"/></mask></defs>';
+      // desenha primeiro os dedos parados, por último o que aperta (fica por cima)
+      [1,2,3,4].sort(function(a,b){return (a===aperta)-(b===aperta)}).forEach(function(d){
+        var fx=noteX(pos+d-1),press=d===aperta,tip=press?y(atual[0])+8:G.y0-24;
+        var larg={1:27,2:29,3:28,4:23}[d],wb=larg+5,wt=larg,base=tip-(press?140:118),r=wt/2;
+        var corpo='M'+(fx-wb/2)+' '+base+' C'+(fx-wb/2)+' '+(base+40)+' '+(fx-wt/2-1)+' '+(tip-60)+' '+(fx-wt/2)+' '+(tip-r)+
+          ' A'+r+' '+(r*1.1)+' 0 0 0 '+(fx+wt/2)+' '+(tip-r)+' C'+(fx+wt/2+1)+' '+(tip-60)+' '+(fx+wb/2)+' '+(base+40)+' '+(fx+wb/2)+' '+base+' Z';
+        var dobra=function(cy,k){return '<path class="dobra" d="M'+(fx-wt/2+4)+' '+cy+' Q'+fx+' '+(cy+k)+' '+(fx+wt/2-4)+' '+cy+'"/>'};
+        s+='<g class="dedo'+(press?' aperta':'')+'" mask="url(#fadeE)">'+
+           (press?'<ellipse class="sombra" cx="'+(fx+5)+'" cy="'+(tip-2)+'" rx="'+(wt/2+2)+'" ry="9"/>':'')+
+           '<path class="pele" d="'+corpo+'"/>'+
+           dobra(tip-40,4)+dobra(tip-44,3)+dobra(tip-80,5)+
+           '<rect class="unha" x="'+(fx-wt/2+5)+'" y="'+(tip-r-9)+'" width="'+(wt-10)+'" height="'+(r+5)+'" rx="'+((wt-10)/2)+'"/>'+
+           '<text x="'+fx+'" y="'+(tip-55)+'" text-anchor="middle">'+d+'</text></g>';
+      });
+    }
+    var b=$('braco');b.setAttribute('viewBox','0 0 '+G.W+' '+H);b.innerHTML=s;
+    // celular: o braço rola de lado; mantém a mão à vista
+    var wr=b.parentNode;if(pos&&wr.scrollWidth>wr.clientWidth){var sw=wr.scrollWidth,esq=fretX(Math.max(0,pos-1))/G.W*sw-30,dir=fretX(Math.min(G.trastes,pos+3))/G.W*sw+20;if(dir>wr.scrollLeft+wr.clientWidth)wr.scrollLeft=dir-wr.clientWidth;if(esq<wr.scrollLeft)wr.scrollLeft=Math.max(0,esq)}
+    b.setAttribute('aria-label','Braço do baixo com as notas do exercício e o dedo de cada uma');
+  }
+
+  /* ---------- mão direita: vista de cima da região do captador ---------- */
+  var MD={xi:420,xm:480,cap:[286,342],cap2:[650,706],ponte:[880,940]};
+  function dedoSvg(tx,ty,ang,len,larg,rot,cls,ld){
+    // dedo desenhado apontando para baixo com a ponta em (0,0), depois girado e posicionado
+    len=Math.min(len,ld?140:118);var wt=larg,wb=larg+6,r=wt/2,b=-len;
+    var corpo='M'+(-wb/2)+' '+b+' C'+(-wb/2)+' '+(b+len*.35)+' '+(-wt/2-1)+' '+(-len*.4)+' '+(-wt/2)+' '+(-r)+
+      ' A'+r+' '+(r*1.1)+' 0 0 0 '+(wt/2)+' '+(-r)+' C'+(wt/2+1)+' '+(-len*.4)+' '+(wb/2)+' '+(b+len*.35)+' '+(wb/2)+' '+b+' Z';
+    var dobra=function(cy,k){return '<path class="dobra" d="M'+(-wt/2+4)+' '+cy+' Q0 '+(cy+k)+' '+(wt/2-4)+' '+cy+'"/>'};
+    var g='<g class="dedo '+(cls||'')+'" mask="url(#fadeD)" transform="translate('+tx+' '+ty+') rotate('+ang+')">'+
+      '<path class="pele" d="'+corpo+'"/>'+(len>70?dobra(-38,4)+dobra(-42,3):'')+(len>110?dobra(-76,5):'')+
+      '<rect class="unha" x="'+(-wt/2+5)+'" y="'+(-r-9)+'" width="'+(wt-10)+'" height="'+(r+5)+'" rx="'+((wt-10)/2)+'"/>';
+    if(rot)g+='<text transform="translate(0 '+(-Math.min(len*.5,58))+') rotate('+(-ang)+')" y="6" text-anchor="middle">'+rot+'</text>';
+    return g+'</g>';
+  }
+  function renderMD(){
+    var e=EX[st.i],k=Math.max(0,st.passo),x=e.notas[k],c=x[0],md=mdDe(k),H=G.y0+esp*3+150,s='';
+    var topo=G.y0-18,fundo=G.y0+esp*3+18,base=H+40;
+    s+='<defs><linearGradient id="peleD" x1="0" x2="1"><stop offset="0" stop-color="#E7B896"/><stop offset=".55" stop-color="#D49C76"/><stop offset="1" stop-color="#A8704F"/></linearGradient>'+
+       '<linearGradient id="unhaD" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F6DCCD"/><stop offset="1" stop-color="#E9BFA8"/></linearGradient><mask id="fadeD" maskContentUnits="objectBoundingBox"><linearGradient id="fadeDg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/></linearGradient><rect x="-.2" y="0" width="1.4" height="1.1" fill="url(#fadeDg)"/></mask></defs>';
+    // fim do braço, corpo do baixo, captador e ponte
+    s+='<rect class="corpo" x="0" y="'+(topo-30)+'" width="'+G.W+'" height="'+(fundo-topo+60)+'"/>';
+    s+='<rect class="madeira" x="0" y="'+topo+'" width="170" height="'+(fundo-topo)+'"/>';
+    [40,105].forEach(function(fx){s+='<line class="traste" x1="'+fx+'" y1="'+topo+'" x2="'+fx+'" y2="'+fundo+'"/>'});
+    s+='<rect class="zona" x="'+(MD.cap[1]+14)+'" y="'+topo+'" width="'+(MD.cap2[0]-MD.cap[1]-40)+'" height="'+(fundo-topo)+'"/>';
+    s+='<text class="zonatx" x="'+(MD.cap[1]+20)+'" y="'+(topo+14)+'">TOQUE AQUI</text>';
+    s+='<rect class="captador" x="'+MD.cap[0]+'" y="'+(topo-6)+'" width="'+(MD.cap[1]-MD.cap[0])+'" height="'+(fundo-topo+12)+'" rx="10"/>';
+    s+='<rect class="captador" x="'+MD.cap2[0]+'" y="'+(topo-6)+'" width="'+(MD.cap2[1]-MD.cap2[0])+'" height="'+(fundo-topo+12)+'" rx="10"/>';
+    s+='<rect class="ponte" x="'+MD.ponte[0]+'" y="'+(topo-8)+'" width="'+(MD.ponte[1]-MD.ponte[0])+'" height="'+(fundo-topo+16)+'" rx="3"/>';
+    for(var i=0;i<4;i++){
+      [MD.cap[0]+18,MD.cap[1]-18,MD.cap2[0]+18,MD.cap2[1]-18].forEach(function(px){s+='<circle class="ima" cx="'+px+'" cy="'+y(i)+'" r="4.5"/>'});
+      s+='<rect class="rastilho" x="'+(MD.ponte[0]+8+i*6)+'" y="'+(y(i)-6)+'" width="22" height="12" rx="2"/>';
+      s+='<line class="corda'+(i===c?' on':'')+'" x1="0" y1="'+y(i)+'" x2="'+(MD.ponte[0]+20)+'" y2="'+y(i)+'" stroke-width="'+(4.2-i*0.7)+'"/>';
+      s+='<text class="ncorda" x="'+(G.W-38)+'" y="'+(y(i)+5)+'">'+NOMEC[i]+'</text>';
+    }
+    // i e m: o que toca encosta na corda; o outro está voltando, abaixo da corda E
+    var tocaX=md==='i'?MD.xi:MD.xm,voltaX=md==='i'?MD.xm:MD.xi,yt=y(c)-9,yv=fundo+6;
+    s+=dedoSvg(voltaX,yv,180,base-yv,md==='i'?27:25,md==='i'?'m':'i','volta',58);
+    s+=dedoSvg(tocaX,yt,180,base-yt,md==='i'?25:27,md,'aperta',Math.max(44,fundo+40-yt));
+    // seta: direção do toque, em direção à corda de cima
+    var sx=tocaX+(md==='i'?-30:30),y1=y(c)-4,y2=c>0?y(c-1)-4:y(c)+26;
+    s+='<path class="seta" d="M'+sx+' '+y1+' L'+sx+' '+y2+' M'+(sx-6)+' '+(y2-8)+' L'+sx+' '+y2+' L'+(sx+6)+' '+(y2-8)+'"/>';
+    var lx=MD.cap[0];
+    s+='<text class="setatx" x="'+lx+'" y="26" style="font-weight:800">'+(md==='i'?'Indicador':'Médio')+' toca a corda '+NOMEC[c]+', '+(c>0?'puxa e descansa na corda '+NOMEC[c-1]:'puxa em direção ao corpo')+'</text>';
+    s+='<text class="maotx" x="'+lx+'" y="48">'+(md==='i'?'O médio já volta para a próxima nota.':'O indicador já volta para a próxima nota.')+'</text>';
+    var b=$('bracoMD');b.setAttribute('viewBox','0 0 '+G.W+' '+H);b.innerHTML=s;
+    b.setAttribute('aria-label','Mão direita: '+(md==='i'?'indicador':'médio')+' toca a corda '+NOMEC[c]);
+    var wr=$('mdWrap');if(wr.scrollWidth>wr.clientWidth){wr.scrollLeft=Math.max(0,(MD.cap[0]-16)/G.W*wr.scrollWidth)}
+  }
+  function renderMaos(){renderBraco();renderMD()}
+  var pref='ME';try{pref=localStorage.getItem('gc-ex-aba')||'ME'}catch(e){}
+  function mostrarAba(a,lembrar){['ME','MD'].forEach(function(z){$('aba'+z).setAttribute('aria-selected',String(z===a));$('painel'+z).hidden=z!==a});
+    if(lembrar){pref=a;try{localStorage.setItem('gc-ex-aba',a)}catch(e){}}renderMD()}
+  $('abaME').onclick=function(){mostrarAba('ME',true)};$('abaMD').onclick=function(){mostrarAba('MD',true)};
+
+  /* ---------- tira de notas ---------- */
+  function renderTira(){
+    var e=EX[st.i];
+    $('tira').innerHTML='<div class="cab" aria-hidden="true"><em>corda</em><b>casa</b><u>dedo</u><em>mão dir.</em></div>'+e.notas.map(function(x,k){var tempo1=(k%(4*e.sub))===0;
+      var cif=e.cifras&&k%8===0?e.cifras[k/8]:'';
+      return '<div class="'+(tempo1?'tempo1':'')+(k===st.passo?' on':'')+'" data-k="'+k+'"><em>'+(cif||NOMEC[x[0]])+'</em><b>'+x[1]+'</b><u>'+(x[2]||'0')+'</u><em>'+mdDe(k)+'</em></div>'}).join('');
+  }
+  function renderAgora(){
+    var e=EX[st.i],x=st.passo>=0?e.notas[st.passo]:e.notas[0],k=Math.max(0,st.passo);
+    $('aNota').textContent=nomeNota(x[0],x[1]);
+    $('aOnde').textContent='Corda '+NOMEC[x[0]]+(x[1]?', casa '+x[1]:', solta');
+    $('aDedo').textContent=x[2]?String(x[2]):'0';$('aDedoN').textContent=DEDO[x[2]];
+    $('aDedo').style.color=x[2]?'var(--d'+x[2]+')':'';
+    var md=mdDe(k);$('mdI').classList.toggle('on',md==='i');$('mdM').classList.toggle('on',md==='m');
+    $('aMd').textContent=md==='i'?'indicador':'médio';
+    [].forEach.call(document.querySelectorAll('#tira div'),function(d){d.classList.toggle('on',+d.dataset.k===st.passo)});
+    var on=document.querySelector('#tira div.on');if(on){var w=on.parentNode.parentNode;var l=on.offsetLeft-w.clientWidth/2+22;w.scrollLeft=Math.max(0,l)}
+  }
+
+  function abrir(i){
+    parar();st.i=i;st.passo=-1;var e=EX[i];
+    $('exN').textContent='Exercício '+(i+1)+' de '+EX.length+' · '+e.etapa;
+    $('exT').textContent=e.t;$('exObj').textContent=e.obj;
+    $('exMeta').innerHTML='<span class="gc-chip"><svg class="gc-i"><use href="#gc-metronomo"/></svg>'+e.bpm+' bpm para começar</span><span class="gc-chip">'+(e.sub===2?'Colcheias: 2 notas por clique':'Semínimas: 1 nota por clique')+'</span><span class="gc-chip">'+e.notas.length+' notas</span>';
+    $('bpm').value=e.bpm;$('bpmV').textContent=e.bpm;
+    $('foco').innerHTML=e.foco.map(function(t){return '<li>'+t+'</li>'}).join('');
+    $('erros').innerHTML=e.erros.map(function(t){return '<li>'+t+'</li>'}).join('');
+    $('ant').disabled=i===0;$('prox').disabled=i===EX.length-1;
+    $('ok').querySelector('span').textContent=feitos[i]?'Concluído':'Saiu limpo 3 vezes';
+    renderLista();renderTira();renderMaos();renderAgora();
+    // exercícios só de mão direita abrem direto nessa aba
+    mostrarAba(e.notas.every(function(x){return x[2]===0})?'MD':pref,false);
+    try{history.replaceState(null,'','#ex-'+(i+1))}catch(err){}
+  }
+  $('ant').onclick=function(){if(st.i>0)abrir(st.i-1)};
+  $('prox').onclick=function(){if(st.i<EX.length-1)abrir(st.i+1)};
+  $('ok').onclick=function(){feitos[st.i]=!feitos[st.i];if(!feitos[st.i])delete feitos[st.i];salvar();abrir(st.i);if(feitos[st.i]&&st.i<EX.length-1)setTimeout(function(){abrir(st.i+1)},350)};
+  $('bpm').oninput=function(){$('bpmV').textContent=this.value};
+
+  /* ---------- áudio: metrônomo + baixo, agendados no relógio do áudio ---------- */
+  var ctx=null,master=null,timer=null,prox=0,idx=0,visuais=[];
+  function audio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.9;master.connect(ctx.destination)}return ctx.resume().then(function(){return GC.prepararSons(ctx)})}
+  function clique(t,forte){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=forte?1800:1200;g.gain.setValueAtTime(forte?0.5:0.28,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.06)}
+  function agendarVisual(t,fn){var ms=(t-ctx.currentTime)*1000;visuais.push(setTimeout(fn,Math.max(0,ms)))}
+  // linha do tempo: 4 cliques de contagem e depois as notas
+  function tocar(){
+    audio().then(function(){
+      st.tocando=true;$('play').querySelector('span').textContent='Parar';$('play').querySelector('use').setAttribute('href','#gc-stop');
+      idx=-4*EX[st.i].sub;prox=ctx.currentTime+0.15;agenda();
+    });
+  }
+  function agenda(){
+    var e=EX[st.i],beat=60/(+$('bpm').value),passoDur=beat/e.sub;
+    while(prox<ctx.currentTime+0.12){
+      var k=idx,t=prox;
+      if(k<0){ // contagem: só cliques nos tempos
+        if((k+4*e.sub)%e.sub===0){var num=(k+4*e.sub)/e.sub+1;clique(t,num===1);agendarVisual(t,function(n){return function(){$('cont').textContent=n}}(num))}
+      }else{
+        if(k%e.sub===0)clique(t,(k/e.sub)%4===0);
+        var x=e.notas[k];
+        if($('somBaixo').checked)GC.tocarNota(ctx,master,GC.midiParaFreq(CORDAS[x[0]]+x[1]),t,passoDur*0.92,0.75);
+        agendarVisual(t,function(kk){return function(){$('cont').textContent='';st.passo=kk;renderMaos();renderAgora()}}(k));
+      }
+      prox+=passoDur;idx++;
+      if(idx>=e.notas.length){if($('loop').checked){idx=0}else{agendarVisual(prox,function(){parar()});timer=null;return}}
+    }
+    timer=setTimeout(agenda,25);
+  }
+  function parar(){
+    if(timer)clearTimeout(timer);timer=null;visuais.forEach(clearTimeout);visuais=[];
+    if(ctx&&master){master.disconnect();master=ctx.createGain();master.gain.value=0.9;master.connect(ctx.destination)}
+    st.tocando=false;$('cont').textContent='';
+    $('play').querySelector('span').textContent='Tocar';$('play').querySelector('use').setAttribute('href','#gc-play');
+  }
+  $('play').onclick=function(){st.tocando?parar():tocar()};
+  $('tira').onclick=function(ev){var d=ev.target.closest('[data-k]');if(!d||st.tocando)return;st.passo=+d.dataset.k;renderMaos();renderAgora();
+    var x=EX[st.i].notas[st.passo];audio().then(function(){GC.tocarNota(ctx,master,GC.midiParaFreq(CORDAS[x[0]]+x[1]),ctx.currentTime+0.02,1.2,0.8)})};
+
+  var m=/^#ex-(\d+)$/.exec(location.hash);abrir(m?Math.min(EX.length,Math.max(1,+m[1]))-1:0);
+  window.__gcEx={st:st,EX:EX,abrir:abrir};
+})();
+</script>
+</body>
+</html>
