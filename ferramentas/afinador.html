@@ -74,8 +74,6 @@
   .dicas{border-top:2px solid var(--gc-rule);padding-top:var(--gc-s-4)}
   .dicas ol{margin:var(--gc-s-2) 0 0;padding-left:1.2em;color:var(--gc-text-2)}
   .dicas li{margin-bottom:6px}
-  .sim{border:var(--gc-bw) dashed var(--gc-rule-soft);padding:var(--gc-s-4)}
-  .hz{width:110px}
 </style>
 </head>
 <body>
@@ -109,7 +107,7 @@
     <section class="face" aria-label="Medidor de afinação">
       <div class="face__top">
         <span class="gc-label"><span class="led" id="led"></span><span id="fonte">Microfone desligado</span></span>
-        <span class="gc-label" id="modoTxt">Automático</span>
+        <span class="gc-label">A4 = 440 Hz</span>
       </div>
       <div class="face__grade">
         <svg class="medidor" viewBox="0 0 600 330" aria-hidden="true" id="medidor"></svg>
@@ -124,7 +122,7 @@
         <div><span class="gc-label">Alvo</span><b id="alvoHz">— Hz</b></div>
         <div><span class="gc-label">Desvio</span><b id="cents">— ¢</b></div>
       </div>
-      <div class="status" id="status" role="status" aria-live="polite"><svg class="gc-i"><use href="#gc-info"/></svg><span>Ligue o microfone ou use a simulação abaixo.</span></div>
+      <div class="status" id="status" role="status" aria-live="polite"><svg class="gc-i"><use href="#gc-info"/></svg><span>Ligue o microfone e toque uma corda solta.</span></div>
     </section>
 
     <section class="painel" aria-label="Ajustes">
@@ -136,27 +134,12 @@
         <p class="gc-label" style="margin:0" id="cordasLbl">Cordas, da mais grave para a mais aguda</p>
         <div class="cravelhas" id="cravelhas" role="group" aria-labelledby="cordasLbl"></div>
       </div>
-      <div class="controles">
-        <fieldset style="border:0;margin:0;padding:0"><legend class="gc-label" style="margin-bottom:6px">Modo</legend>
-          <div class="gc-chave"><input type="radio" name="modo" id="mAuto" value="auto" checked><label for="mAuto">Automático</label><input type="radio" name="modo" id="mFixo" value="fixo"><label for="mFixo">Corda fixa</label></div>
-        </fieldset>
-        <div class="gc-field"><label class="gc-label" for="la">Lá de referência (A4)</label><div style="display:flex;gap:8px;align-items:center"><input class="gc-input hz" type="number" id="la" min="430" max="450" step="1" value="440"><span class="gc-muted">Hz</span></div></div>
-      </div>
-      <label class="gc-check"><input type="checkbox" id="harm"><span>Estou tocando o <strong>harmônico da 12ª casa</strong> <span class="gc-muted">(melhor para B e E graves no celular)</span></span></label>
-
-      <div class="sim">
-        <p class="gc-label" style="margin:0 0 6px">Sem baixo por perto? Simule uma corda</p>
-        <div style="display:flex;gap:var(--gc-s-3);align-items:center;flex-wrap:wrap">
-          <button class="gc-btn gc-btn--contorno gc-btn--sm" type="button" id="simBtn" aria-pressed="false">Simular</button>
-          <label class="gc-label" for="simCents" style="flex:1;min-width:180px">Desafinação: <span id="simVal">+18</span> ¢<input class="gc-range" type="range" id="simCents" min="-60" max="60" value="18"></label>
-        </div>
-      </div>
 
       <div class="dicas">
         <h2 class="gc-h3">Grave de verdade num microfone pequeno</h2>
         <ol>
           <li>Microfone de celular corta quase tudo abaixo de 80–100 Hz. As cordas B (31 Hz) e E (41 Hz) chegam só pelos harmônicos: o afinador mede pelo período da onda e acerta mesmo assim, mas precisa de som limpo.</li>
-          <li>Se a leitura pular, toque o harmônico da 12ª casa e marque a opção acima. Ou use <strong>Corda fixa</strong>, que evita erro de oitava.</li>
+          <li>Se a leitura pular, toque o harmônico da 12ª casa: o afinador reconhece a oitava sozinho e mostra a corda certa.</li>
           <li>Baixo plugado: encoste o celular a um palmo do alto-falante, volume médio, sem efeitos.</li>
           <li>Toque com a polpa do dedo, perto do braço, e deixe a nota soar 2 segundos. O ataque da corda sempre sai um pouco agudo.</li>
         </ol>
@@ -171,8 +154,11 @@
 (function(){
   'use strict';
   var $=function(id){return document.getElementById(id)};
-  var st={inst:'baixo-eletrico-4',afin:'padrao',alvo:0,modo:'auto',la:440,harm:false,feitas:{}};
-  try{var q=new URLSearchParams(location.search);if(q.get('instrumento')&&GC.INSTRUMENTOS[q.get('instrumento')])st.inst=q.get('instrumento')}catch(e){}
+  var LA=440; // A4 fixo
+  /* só baixo: 4, 5 e 6 cordas (gc-musica.js também tem violão e ukulele, usados em outras telas) */
+  var BAIXOS=Object.keys(GC.INSTRUMENTOS).filter(function(k){return GC.INSTRUMENTOS[k].familia==='baixo'});
+  var st={inst:'baixo-eletrico-4',afin:'padrao',alvo:-1,feitas:{}};
+  try{var q=new URLSearchParams(location.search);if(BAIXOS.indexOf(q.get('instrumento'))>=0)st.inst=q.get('instrumento')}catch(e){}
 
   /* ---------- medidor SVG ---------- */
   (function desenhar(){
@@ -187,33 +173,27 @@
   })();
 
   /* ---------- controles ---------- */
-  function cordas(){return GC.INSTRUMENTOS[st.inst].afinacoes[st.afin].cordas.map(function(n){var m=GC.nomeParaMidi(n);return{nome:n,midi:m,f:GC.midiParaFreq(m,st.la)}})}
+  function cordas(){return GC.INSTRUMENTOS[st.inst].afinacoes[st.afin].cordas.map(function(n){var m=GC.nomeParaMidi(n);return{nome:n,midi:m,f:GC.midiParaFreq(m,LA)}})}
   function montarSelects(){
-    $('inst').innerHTML=Object.keys(GC.INSTRUMENTOS).map(function(k){return '<option value="'+k+'"'+(k===st.inst?' selected':'')+'>'+GC.INSTRUMENTOS[k].nome+'</option>'}).join('');
+    $('inst').innerHTML=BAIXOS.map(function(k){return '<option value="'+k+'"'+(k===st.inst?' selected':'')+'>'+GC.INSTRUMENTOS[k].nome+'</option>'}).join('');
     var af=GC.INSTRUMENTOS[st.inst].afinacoes;if(!af[st.afin])st.afin='padrao';
     $('afin').innerHTML=Object.keys(af).map(function(k){return '<option value="'+k+'"'+(k===st.afin?' selected':'')+'>'+af[k].nome+'</option>'}).join('');
     montarCravelhas();
   }
   function montarCravelhas(){
-    var cs=cordas();if(st.alvo>=cs.length)st.alvo=0;
+    var cs=cordas();if(st.alvo>=cs.length)st.alvo=-1;
     $('cravelhas').style.setProperty('--n',cs.length);$('cravelhas').dataset.n=cs.length;
     $('cravelhas').innerHTML=cs.map(function(c,i){var nm=GC.midiNome(c.midi,{bemol:/b/.test(c.nome),semOitava:true});
-      return '<div class="cravelha'+(i===st.alvo&&st.modo==='fixo'?' alvo':'')+(st.feitas[c.nome]?' feita':'')+'"><button class="sel" type="button" data-i="'+i+'" aria-pressed="'+(i===st.alvo&&st.modo==='fixo')+'" aria-label="Corda '+(cs.length-i)+', '+nm+', '+c.f.toFixed(1)+' hertz"><b>'+nm+'</b><small>'+c.f.toFixed(1)+' Hz</small></button><button class="ref" type="button" data-ref="'+i+'" aria-label="Ouvir '+nm+'"><svg class="gc-i"><use href="#gc-som"/></svg>Ouvir</button></div>'}).join('');
-    $('cordasLbl').textContent='Cordas, da mais grave para a mais aguda'+(st.modo==='fixo'?' · toque para escolher o alvo':'');
+      return '<div class="cravelha'+(i===st.alvo?' alvo':'')+(st.feitas[c.nome]?' feita':'')+'"><div class="sel" role="img" aria-label="Corda '+(cs.length-i)+', '+nm+', '+c.f.toFixed(1)+' hertz'+(st.feitas[c.nome]?', afinada':'')+'"><b>'+nm+'</b><small>'+c.f.toFixed(1)+' Hz</small></div><button class="ref" type="button" data-ref="'+i+'" aria-label="Ouvir '+nm+'"><svg class="gc-i"><use href="#gc-som"/></svg>Ouvir</button></div>'}).join('');
   }
-  $('inst').onchange=function(){st.inst=this.value;st.afin='padrao';st.feitas={};montarSelects();ajustarFiltro()};
-  $('afin').onchange=function(){st.afin=this.value;st.feitas={};montarCravelhas();ajustarFiltro()};
-  $('la').onchange=function(){var v=+this.value;if(v>=430&&v<=450)st.la=v;else this.value=st.la;montarCravelhas()};
-  $('harm').onchange=function(){st.harm=this.checked};
-  document.querySelectorAll('input[name=modo]').forEach(function(r){r.onchange=function(){st.modo=this.value;$('modoTxt').textContent=st.modo==='auto'?'Automático':'Corda fixa';montarCravelhas()}});
+  $('inst').onchange=function(){st.inst=this.value;st.afin='padrao';st.feitas={};st.alvo=-1;montarSelects();ajustarFiltro()};
+  $('afin').onchange=function(){st.afin=this.value;st.feitas={};st.alvo=-1;montarCravelhas();ajustarFiltro()};
   $('cravelhas').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    if(b.dataset.ref!=null){tocarRef(+b.dataset.ref);return}
-    st.alvo=+b.dataset.i;if(st.modo!=='fixo'){$('mFixo').checked=true;st.modo='fixo';$('modoTxt').textContent='Corda fixa'}montarCravelhas();
+    var b=e.target.closest('button[data-ref]');if(b)tocarRef(+b.dataset.ref);
   });
 
   /* ---------- áudio ---------- */
-  var ctx=null,analyser=null,hp=null,lp=null,micStream=null,micSrc=null,sim=null,buf=null,rodando=false;
+  var ctx=null,analyser=null,hp=null,lp=null,micStream=null,micSrc=null,buf=null,rodando=false;
   function garantirCtx(){
     if(ctx)return ctx;
     ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -234,7 +214,7 @@
     try{
       micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
       micSrc=ctx.createMediaStreamSource(micStream);micSrc.connect(hp);
-      pararSim();$('led').classList.add('on');$('fonte').textContent='Microfone ligado';
+      $('led').classList.add('on');$('fonte').textContent='Microfone ligado';
       btn.querySelector('span').textContent='Desligar microfone';btn.classList.remove('gc-btn--accent');btn.classList.add('gc-btn--contorno');
       falar('Microfone ligado. Toque uma corda solta.','info');iniciar();
     }catch(err){
@@ -243,20 +223,7 @@
     }finally{btn.removeAttribute('aria-busy')}
   };
   function pararMic(){if(micStream){micStream.getTracks().forEach(function(t){t.stop()});micSrc.disconnect();micStream=null}
-    $('led').classList.remove('on');$('fonte').textContent='Microfone desligado';var b=$('micBtn');b.querySelector('span').textContent='Ligar microfone';b.classList.add('gc-btn--accent');b.classList.remove('gc-btn--contorno');if(!sim)rodando=false;}
-
-  /* simulação: corda sintética com fundamental fraca, como chega num celular */
-  function iniciarSim(){
-    garantirCtx();ctx.resume();pararMic();pararSim();
-    var c=cordas()[st.modo==='fixo'?st.alvo:0],f=c.f*Math.pow(2,(+$('simCents').value)/1200)*(st.harm?2:1);
-    var g=ctx.createGain();g.gain.value=0.25;g.connect(hp);
-    var oscs=[[1,.15],[2,.6],[3,.45],[4,.3],[5,.15]].map(function(h){var o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=f*h[0];og.gain.value=h[1];o.connect(og);og.connect(g);o.start();return o});
-    sim={oscs:oscs,g:g,base:c.f};$('simBtn').setAttribute('aria-pressed','true');$('simBtn').textContent='Parar simulação';
-    $('led').classList.add('on');$('fonte').textContent='Simulação';iniciar();
-  }
-  function pararSim(){if(!sim)return;sim.oscs.forEach(function(o){o.stop()});sim.g.disconnect();sim=null;$('simBtn').setAttribute('aria-pressed','false');$('simBtn').textContent='Simular';if(!micStream){$('led').classList.remove('on');$('fonte').textContent='Microfone desligado';rodando=false}}
-  $('simBtn').onclick=function(){sim?pararSim():iniciarSim()};
-  $('simCents').oninput=function(){$('simVal').textContent=(this.value>0?'+':'')+this.value;if(sim){var c=sim.base*Math.pow(2,this.value/1200)*(st.harm?2:1);sim.oscs.forEach(function(o,i){o.frequency.setTargetAtTime(c*(i+1),ctx.currentTime,0.05)})}};
+    $('led').classList.remove('on');$('fonte').textContent='Microfone desligado';var b=$('micBtn');b.querySelector('span').textContent='Ligar microfone';b.classList.add('gc-btn--accent');b.classList.remove('gc-btn--contorno');rodando=false;}
 
   /* ---------- laço de análise ---------- */
   var hist=[],ultimo=0,agulha=0,ultimaFala='',ultimaFalaT=0,afinadoDesde=0;
@@ -267,30 +234,36 @@
     requestAnimationFrame(passo);
     if(t-ultimo<45)return;ultimo=t;
     analyser.getFloatTimeDomainData(buf);
-    var cs=cordas(),fMin=cs[0].f*0.7,fMax=cs[cs.length-1].f*(st.harm?2:1)*3.2;
+    var cs=cordas(),fMin=cs[0].f*0.7,fMax=cs[cs.length-1].f*3.2;
     var r=GC.yin(buf,ctx.sampleRate,{fMin:Math.max(22,fMin),fMax:Math.min(1500,fMax),gate:0.004});
     if(!r.freq||r.clareza<0.75){if(hist.length&&t-hist.t>600)hist=[];mostrar(null);return}
-    var f=r.freq;if(st.harm)f/=2;
-    var alvo;
-    if(st.modo==='fixo'){alvo=cs[st.alvo];f=GC.dobrarOitava(f,alvo.f)}
-    else{alvo=cs.reduce(function(m,c){return Math.abs(GC.cents(f,c.f))<Math.abs(GC.cents(f,m.f))?c:m},cs[0])}
+    var f=r.freq,alvo=maisPerto(f,cs);
+    /* longe de toda corda: tenta uma oitava abaixo e acima. Cobre o harmônico da 12ª casa
+       e o erro de oitava comum no B e no E graves pelo microfone do celular. */
+    if(Math.abs(GC.cents(f,alvo.f))>100){
+      [f/2,f*2].some(function(g){var a=maisPerto(g,cs);if(Math.abs(GC.cents(g,a.f))<=50){f=g;alvo=a;return true}});
+    }
     if(hist.length&&Math.abs(GC.cents(f,mediana(hist)))>80)hist=[];
     hist.push(f);if(hist.length>5)hist.shift();hist.t=t;
     mostrar(mediana(hist),alvo,cs);
   }
+  function maisPerto(f,cs){return cs.reduce(function(m,c){return Math.abs(GC.cents(f,c.f))<Math.abs(GC.cents(f,m.f))?c:m},cs[0])}
+  /* destaca a corda que o afinador reconheceu */
+  function marcarAlvo(i){if(i===st.alvo)return;st.alvo=i;var els=$('cravelhas').children;for(var k=0;k<els.length;k++)els[k].classList.toggle('alvo',k===i)}
   function mostrar(f,alvo,cs){
     if(!f){return}
     var nota=$('nota'),c,longe=false,midi;
     c=GC.cents(f,alvo.f);
     if(Math.abs(c)>150){ // muito longe de qualquer corda: modo cromático
-      midi=Math.round(GC.freqParaMidi(f,st.la));c=GC.cents(f,GC.midiParaFreq(midi,st.la));longe=true;
+      midi=Math.round(GC.freqParaMidi(f,LA));c=GC.cents(f,GC.midiParaFreq(midi,LA));longe=true;
     } else midi=alvo.midi;
+    marcarAlvo(longe?-1:cs.indexOf(alvo));
     var nm=GC.midiNome(midi,{semOitava:true,bemol:/b/.test(alvo.nome)}),oit=Math.floor(midi/12)-1;
     nota.innerHTML=nm+'<sub>'+oit+'</sub>';
     var clamp=Math.max(-50,Math.min(50,c));agulha+=(clamp-agulha)*0.5;
     $('agulha').style.transform='rotate('+(agulha*1.6)+'deg)';
     $('hz').textContent=f.toFixed(2)+' Hz';
-    $('alvoHz').textContent=(longe?GC.midiParaFreq(midi,st.la):alvo.f).toFixed(2)+' Hz';
+    $('alvoHz').textContent=(longe?GC.midiParaFreq(midi,LA):alvo.f).toFixed(2)+' Hz';
     $('cents').textContent=(c>0?'+':'')+c.toFixed(0)+' ¢';
     var ok=Math.abs(c)<=3&&!longe;
     nota.classList.toggle('afinada',ok);
@@ -302,12 +275,11 @@
     var chave=(ok?'ok':c<0?'baixo':'alto')+nm;
     if(chave!==ultimaFala||now-ultimaFalaT>2500){ultimaFala=chave;ultimaFalaT=now;falar(txt,tipo)}
   }
-  function limpar(){$('nota').textContent='–';$('nota').classList.remove('afinada');$('agulha').style.transform='rotate(0deg)';agulha=0;$('hz').textContent='— Hz';$('cents').textContent='— ¢';$('setaBaixo').classList.remove('ativa');$('setaAlto').classList.remove('ativa')}
+  function limpar(){marcarAlvo(-1);$('nota').textContent='–';$('nota').classList.remove('afinada');$('agulha').style.transform='rotate(0deg)';agulha=0;$('hz').textContent='— Hz';$('cents').textContent='— ¢';$('setaBaixo').classList.remove('ativa');$('setaAlto').classList.remove('ativa')}
   function falar(txt,tipo){var s=$('status');s.className='status'+(tipo==='ok'?' ok':'');s.style.color=tipo==='erro'?'var(--gc-raw-vermelho-l)':'';
     s.innerHTML='<svg class="gc-i"><use href="#gc-'+(tipo==='ok'?'check':tipo==='erro'?'alerta':'info')+'"/></svg><span></span>';s.querySelector('span').textContent=txt}
 
   montarSelects();
-  window.__gcAfinador={iniciarSim:iniciarSim,st:st};
 })();
 </script>
 </body>
