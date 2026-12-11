@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Primeiro Contato GrooveClass</title>
-<meta name="description" content="Exercícios para os primeiros dias no baixo: mão direita alternada, um dedo por casa, 1-2-3-4 e a primeira levada, com metrônomo e o braço mostrando cada nota.">
+<meta name="description" content="Exercícios em quatro níveis para os primeiros dias no baixo: mão direita, os quatro dedos, escada de posições, escalas maiores e menores e levadas, com metrônomo ou bateria e o braço mostrando cada nota.">
 <link rel="icon" href="../design-system/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,16 @@
   .feito{width:20px;height:20px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;opacity:.5}
   .feito.sim{opacity:1;background:var(--gc-ok);border-color:var(--gc-ok);color:var(--gc-raw-tolex)}
   .feito svg{width:14px;height:14px}
-  .etapa{padding:14px 0 6px;color:var(--gc-text-2)}
+  .lista .grupo{padding:10px 0 4px 50px;color:var(--gc-text-2)}
+  .lista button.nv{grid-template-columns:minmax(0,1fr) auto;padding:14px 8px 10px 0;border-bottom:2px solid var(--gc-rule);min-height:0}
+  .lista button.nv[aria-expanded="true"]{background:transparent;color:var(--gc-text)}
+  .lista .nv-t{display:block;font:900 1.35rem/1.1 var(--gc-font-display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:2px}
+  .nv .nv-mais{font:900 1.3rem/1 var(--gc-font-display);width:20px;text-align:center}
+  @media (min-width:981px){.lista{max-height:calc(100vh - 100px);overflow-y:auto}}
+  .aviso{display:flex;gap:10px;align-items:flex-start;margin:var(--gc-s-3) 0 0;color:var(--gc-text-2);font-size:.92rem;max-width:72ch}
+  .aviso svg{flex:none;width:18px;height:18px;margin-top:2px}
+  .ritmo{display:flex;flex-direction:column;gap:4px}
+  .ritmo .gc-select{min-width:230px}
 
   /* painel do exercício */
   .ex__cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gc-s-4);align-items:end}
@@ -150,7 +159,7 @@
     <div>
       <p class="gc-nivel" data-nivel="1" style="margin:0 0 10px"><b>1</b> Garagem</p>
       <h1 class="gc-h1">Primeiro contato</h1>
-      <p>Onze exercícios para a primeira semana com o baixo. Cada um acrescenta uma coisa só. Toque devagar, junto com o metrônomo, e só passe para o próximo quando sair limpo três vezes seguidas.</p>
+      <p>Exercícios em quatro níveis para os primeiros dias com o baixo. Cada um acrescenta uma coisa só. Toque junto com o metrônomo e só passe para o próximo quando sair limpo três vezes seguidas.</p>
     </div>
     <a class="gc-btn gc-btn--contorno gc-btn--sm" href="afinador.html"><svg class="gc-i"><use href="#gc-afinador"/></svg>Afine antes</a>
   </div>
@@ -203,9 +212,17 @@
         <button class="gc-btn gc-btn--accent" type="button" id="play"><svg class="gc-i"><use href="#gc-play"/></svg><span>Tocar</span></button>
         <span class="contagem" id="cont" aria-live="polite"></span>
         <label class="gc-label bpm" for="bpm">Andamento · <span id="bpmV"></span> bpm<input class="gc-range" type="range" id="bpm" min="40" max="140" step="2"></label>
+        <label class="gc-label ritmo" for="ritmo">Marcação<select class="gc-select" id="ritmo">
+          <option value="clique">Metrônomo (clique)</option>
+          <option value="rock">Bateria: rock</option>
+          <option value="metal">Bateria: metal (bumbo duplo)</option>
+          <option value="balada">Bateria: balada (meio tempo)</option>
+        </select></label>
         <label class="gc-check"><input type="checkbox" id="somBaixo" checked><span>Som do baixo</span></label>
         <label class="gc-check"><input type="checkbox" id="loop" checked><span>Repetir</span></label>
       </div>
+
+      <p class="aviso"><svg class="gc-i" aria-hidden="true"><use href="#gc-metronomo"/></svg><span>O andamento indicado é só o ponto de partida. Pratique na velocidade do metrônomo em que você toca limpo e relaxado, mesmo que seja mais devagar. Suba de 4 em 4 bpm só depois de três repetições seguidas sem erro: velocidade vem da precisão, não o contrário.</span></p>
 
       <div class="dicas">
         <div><h3 class="gc-h3"><svg class="gc-i"><use href="#gc-check"/></svg>Preste atenção</h3><ul id="foco"></ul></div>
@@ -235,70 +252,170 @@
   function soltas(c,n){var r=[];for(var i=0;i<n;i++)r.push([c,0,0]);return r}
   function quatro(c,pos,ordem){return (ordem||[1,2,3,4]).map(function(d){return [c,pos+d-1,d]})}
   function cat(){return [].concat.apply([],arguments)}
+  function rep(n,x){var r=[];for(var i=0;i<n;i++)r.push(x);return r}
+  function inv(o){return o.slice().reverse()}
+  // sobe em cada corda com a ordem dada e desce com a ordem ao contrário; pos(c) = casa do indicador na corda c
+  function vaiVolta(ordem,pos){
+    var r=[];[0,1,2,3].forEach(function(c){r=r.concat(quatro(c,pos(c),ordem))});
+    [3,2,1,0].forEach(function(c){r=r.concat(quatro(c,pos(c),inv(ordem)))});return r}
+  function fixa(c){return 1}
+  function escada(c){return c+1}
+  // sobe e desce e repete a tônica no fim: 16 notas, quatro compassos certinhos
+  function sobeDesce(up){return up.concat(up.slice(0,-1).reverse(),[up[0]])}
+  // escala maior de uma oitava, tônica no dedo 2 (corda c, casa r): o desenho do exercício de Dó maior
+  function escMaior(c,r){return sobeDesce([[c,r,2],[c,r+2,4],[c+1,r-1,1],[c+1,r,2],[c+1,r+2,4],[c+2,r-1,1],[c+2,r+1,3],[c+2,r+2,4]])}
+  // escala menor natural de uma oitava, tônica no dedo 1, um dedo por casa; r=0 usa as cordas soltas
+  function escMenor(c,r){
+    if(r===0)return sobeDesce([[c,0,0],[c,2,2],[c,3,3],[c+1,0,0],[c+1,2,2],[c+1,3,3],[c+2,0,0],[c+2,2,2]]);
+    return sobeDesce([[c,r,1],[c,r+2,3],[c,r+3,4],[c+1,r,1],[c+1,r+2,3],[c+1,r+3,4],[c+2,r,1],[c+2,r+2,3]])}
+
+  var NIVEIS={
+    1:{t:'Nível 1',d:'Mão direita e o primeiro dedo por casa'},
+    2:{t:'Nível 2',d:'Os quatro dedos, ida e volta'},
+    3:{t:'Nível 3',d:'Escada: mudando de posição'},
+    4:{t:'Nível 4',d:'Escalas maiores e menores e levadas'}
+  };
 
   var EX=[
-    {etapa:'Mão direita',t:'Corda solta: indicador e médio',obj:'Só a mão direita. Toque a corda E solta alternando indicador (i) e médio (m), uma nota por tempo.',bpm:60,sub:1,
+    {id:'md-solta',nivel:1,t:'Corda solta: indicador e médio',obj:'Só a mão direita. Toque a corda E solta alternando indicador (i) e médio (m), uma nota por tempo.',bpm:60,sub:1,
      notas:soltas(0,8),
      foco:['Polegar apoiado no captador, dedos relaxados.','Puxe a corda em direção à corda de cima e deixe o dedo descansar nela (toque com apoio).','i, m, i, m: nunca o mesmo dedo duas vezes.'],
      erros:['Puxar a corda para fora: ela bate no traste e "estala".','Usar sempre o indicador.','Apertar a corda com força. Leveza dá tempo.']},
-    {etapa:'Mão direita',t:'Todas as cordas soltas',obj:'Quatro notas em cada corda, do grave ao agudo e de volta. A alternância continua mesmo na troca de corda.',bpm:64,sub:1,
+    {id:'md-cordas',nivel:1,t:'Todas as cordas soltas',obj:'Quatro notas em cada corda, do grave ao agudo e de volta. A alternância continua mesmo na troca de corda.',bpm:64,sub:1,
      notas:cat(soltas(0,4),soltas(1,4),soltas(2,4),soltas(3,4),soltas(2,4),soltas(1,4)),
      foco:['Ao subir de corda, o polegar pode descer para a corda E e abafá-la.','O som das quatro cordas deve ter o mesmo volume.'],
      erros:['Reiniciar no indicador a cada corda nova.','Deixar a corda anterior soando por baixo.']},
-    {etapa:'Mão direita',t:'Uma nota por corda',obj:'Agora a troca de corda acontece a cada tempo. É o movimento que você vai usar em qualquer linha de baixo.',bpm:60,sub:1,
+    {id:'md-troca',nivel:1,t:'Uma nota por corda',obj:'Agora a troca de corda acontece a cada tempo. É o movimento que você vai usar em qualquer linha de baixo.',bpm:60,sub:1,
      notas:[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[3,0,0],[2,0,0],[1,0,0],[0,0,0]],
      foco:['Subindo (E → G), o dedo que toca descansa na próxima corda: vai no caminho.','Descendo, cuide para a corda aguda não continuar soando.'],
      erros:['Mão inteira pulando junto com o dedo. Só os dedos se movem.']},
-    {etapa:'Mão esquerda',t:'Um dedo por casa na corda E',obj:'Entra a mão esquerda. Cada dedo cuida de uma casa: indicador na 1, médio na 2, anelar na 3, mínimo na 4.',bpm:56,sub:1,
+    {id:'me-casa',nivel:1,t:'Um dedo por casa na corda E',obj:'Entra a mão esquerda. Cada dedo cuida de uma casa: indicador na 1, médio na 2, anelar na 3, mínimo na 4.',bpm:56,sub:1,
      notas:cat(quatro(0,1),quatro(0,1)),
      foco:['Polegar atrás do braço, mais ou menos atrás do dedo médio.','Pressione logo antes do traste, não em cima nem no meio da casa.','Os dedos que não estão tocando ficam perto da corda, prontos.'],
      erros:['Mínimo "fugindo" para longe do braço.','Apertar com força demais: só o necessário para a nota soar limpa.','Polegar pendurado por cima do braço.']},
-    {etapa:'Mão esquerda',t:'1-2-3-4 em todas as cordas',obj:'O mesmo desenho em cada corda, do grave ao agudo. A mão não sai do lugar: só os dedos trocam de corda.',bpm:60,sub:1,
+
+    {id:'dedos-1234',nivel:2,t:'1-2-3-4 em todas as cordas',obj:'O mesmo desenho em cada corda, do grave ao agudo. A mão não sai do lugar: só os dedos trocam de corda.',bpm:60,sub:1,
      notas:cat(quatro(0,1),quatro(1,1),quatro(2,1),quatro(3,1)),
      foco:['Mão direita continua alternando i e m sem parar.','Na troca de corda, o indicador já pode ir para a casa 1 da corda seguinte enquanto o mínimo ainda soa.'],
      erros:['Mexer o polegar a cada corda.','Pausa na troca de corda: o tempo não espera.']},
-    {etapa:'Mão esquerda',t:'Ida e volta: 1-2-3-4-4-3-2-1',obj:'Sobe 1-2-3-4 em cada corda e desce 4-3-2-1. Descendo, os dedos já estão no lugar antes de soltar.',bpm:60,sub:1,
-     notas:cat(quatro(0,1),quatro(1,1),quatro(2,1),quatro(3,1),quatro(3,1,[4,3,2,1]),quatro(2,1,[4,3,2,1]),quatro(1,1,[4,3,2,1]),quatro(0,1,[4,3,2,1])),
+    {id:'dedos-1234-volta',nivel:2,t:'Ida e volta: 1-2-3-4-4-3-2-1',obj:'Sobe 1-2-3-4 em cada corda e desce 4-3-2-1. Descendo, os dedos já estão no lugar antes de soltar.',bpm:60,sub:1,
+     notas:vaiVolta([1,2,3,4],fixa),
      foco:['Na descida, deixe os quatro dedos apoiados e vá tirando um por vez.','Repare na nota mudando sem "buraco" de silêncio.'],
      erros:['Levantar os dedos muito alto da corda.']},
-    {etapa:'Coordenação',t:'Escada: mudando de posição',obj:'A cada corda, a mão anda uma casa para a direita. Na volta, uma casa para a esquerda. Você aprende a mover a mão sem perder o tempo.',bpm:56,sub:1,
-     notas:cat(quatro(0,1),quatro(1,2),quatro(2,3),quatro(3,4),quatro(3,4,[4,3,2,1]),quatro(2,3,[4,3,2,1]),quatro(1,2,[4,3,2,1]),quatro(0,1,[4,3,2,1])),
+    {id:'dedos-1324-volta',nivel:2,t:'Ida e volta: 1-3-2-4-4-2-3-1',obj:'O mesmo caminho, com os dedos fora de ordem. Sobe 1-3-2-4 em cada corda e desce 4-2-3-1. A mão não sai da posição.',bpm:52,sub:1,
+     notas:vaiVolta([1,3,2,4],fixa),
+     foco:['Devagar: errar rápido só treina o erro.','Anelar e mínimo são os mais preguiçosos: preste atenção neles.'],
+     erros:['Voltar sem querer para 1-2-3-4.','Na descida, trocar 4-2-3-1 por 4-3-2-1.']},
+    {id:'dedos-1423-volta',nivel:2,t:'Ida e volta: 1-4-2-3-3-2-4-1',obj:'O mais difícil da série: do indicador direto para o mínimo, a mão abre inteira. Sobe 1-4-2-3 e desce 3-2-4-1.',bpm:52,sub:1,
+     notas:vaiVolta([1,4,2,3],fixa),
+     foco:['Do 1 para o 4 a mão abre sem o polegar sair do lugar.','Se o mínimo não alcança, confira se o polegar está atrás do dedo médio.'],
+     erros:['Girar o pulso para alcançar a casa 4.','Correr no trecho fácil (2-3) e atrasar no difícil (1-4).']},
+
+    {id:'escada-1234',nivel:3,t:'Escada 1-2-3-4',obj:'A cada corda, a mão anda uma casa para a direita. Na volta, uma casa para a esquerda. Você aprende a mover a mão sem perder o tempo.',bpm:56,sub:1,
+     notas:vaiVolta([1,2,3,4],escada),
      foco:['A mão inteira desliza junto, polegar incluído.','A faixa amarela no braço mostra onde a mão deve estar em cada momento.'],
      erros:['Esticar os dedos em vez de mover a mão.']},
-    {etapa:'Coordenação',t:'Permutação 1-3-2-4',obj:'A ordem dos dedos muda e o cérebro precisa pensar. Mesma posição, sequência 1-3-2-4 em cada corda.',bpm:52,sub:1,
-     notas:cat(quatro(0,1,[1,3,2,4]),quatro(1,1,[1,3,2,4]),quatro(2,1,[1,3,2,4]),quatro(3,1,[1,3,2,4])),
-     foco:['Devagar: errar rápido só treina o erro.','Anelar e mínimo são os mais preguiçosos: preste atenção neles.'],
-     erros:['Voltar sem querer para 1-2-3-4.']},
-    {etapa:'Coordenação',t:'1-2-3-4 em colcheias',obj:'O mesmo exercício 5, agora com duas notas por tempo. O metrônomo não muda: suas notas é que dobram.',bpm:56,sub:2,
-     notas:cat(quatro(0,1),quatro(1,1),quatro(2,1),quatro(3,1)),
-     foco:['Conte "1 e 2 e 3 e 4 e": cada nota cai num número ou num "e".','Se embolar, desça o andamento de 4 em 4 bpm.'],
-     erros:['Acelerar no meio da corda e frear na troca.']},
-    {etapa:'Música',t:'Escala de Dó maior',obj:'Sua primeira escala, em um desenho só: começa na casa 3 da corda A. Os mesmos dedos, agora fazendo música.',bpm:60,sub:1,
-     notas:[[1,3,2],[1,5,4],[2,2,1],[2,3,2],[2,5,4],[3,2,1],[3,4,3],[3,5,4],[3,4,3],[3,2,1],[2,5,4],[2,3,2],[2,2,1],[1,5,4],[1,3,2]],
-     foco:['Mão na posição da casa 2: indicador na 2, mínimo na 5.','Cante as notas: dó, ré, mi, fá, sol, lá, si, dó.'],
-     erros:['Usar o anelar na casa 5: aqui é o mínimo.']},
-    {etapa:'Música',t:'Primeira levada: tônicas em colcheias',obj:'C, G, Am, F: quatro acordes que estão em centenas de músicas. Você toca só a tônica de cada um, oito colcheias por acorde.',bpm:72,sub:2,
-     notas:cat([[1,3,2],[1,3,2],[1,3,2],[1,3,2],[1,3,2],[1,3,2],[1,3,2],[1,3,2]],[[0,3,2],[0,3,2],[0,3,2],[0,3,2],[0,3,2],[0,3,2],[0,3,2],[0,3,2]],[[0,5,4],[0,5,4],[0,5,4],[0,5,4],[0,5,4],[0,5,4],[0,5,4],[0,5,4]],[[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1]]),
-     cifras:['C','G','Am','F'],
-     foco:['Solte um pouco a pressão no fim de cada acorde: a nota para de soar exatamente na troca.','Para o F, a mão desliza uma casa para trás.'],
-     erros:['Atrasar a troca de acorde. Prepare o dedo na última colcheia.']}
+    {id:'escada-1324',nivel:3,t:'Escada 1-3-2-4',obj:'A mesma escada com a ordem 1-3-2-4 na subida e 4-2-3-1 na volta. Agora são duas coisas ao mesmo tempo: dedos fora de ordem e a mão mudando de casa.',bpm:52,sub:1,
+     notas:vaiVolta([1,3,2,4],escada),
+     foco:['Mude a mão de posição logo depois da última nota da corda, não antes.','Siga a faixa amarela: ela anda uma casa a cada corda.'],
+     erros:['Perder a ordem dos dedos justo na troca de posição.','Esticar os dedos em vez de mover a mão.']},
+    {id:'escada-1423',nivel:3,t:'Escada 1-4-2-3',obj:'A escada com a ordem mais difícil: 1-4-2-3 na subida, 3-2-4-1 na volta. Termine este e sua mão esquerda está pronta para escalas.',bpm:50,sub:1,
+     notas:vaiVolta([1,4,2,3],escada),
+     foco:['Abra a mão do 1 para o 4 já na posição nova.','Se travar, volte para a escada 1-3-2-4 por mais um dia.'],
+     erros:['Girar o pulso para alcançar o mínimo.','Mudar de posição no meio da corda.']}
   ];
 
+  /* Nível 4: escalas maiores e menores naturais de Dó a Si, todas com um desenho só que muda de casa */
+  var TONS=[ // [nota, nome, corda e casa da tônica na maior, idem na menor, usa bemóis na maior, na menor]
+    ['C','Dó',[1,3],[1,3],false,true],
+    ['D','Ré',[1,5],[1,5],false,true],
+    ['E','Mi',[1,7],[0,0],false,false],
+    ['F','Fá',[1,8],[0,1],true,true],
+    ['G','Sol',[0,3],[0,3],false,true],
+    ['A','Lá',[0,5],[0,5],false,false],
+    ['B','Si',[0,7],[1,2],false,false]];
+  var NOMEC_PT=['E','A','D','G'];
+  function cante(notas,bemol){
+    var up=notas.slice(0,8),pc=up.map(function(x){return (CORDAS[x[0]]+x[1])%12});
+    return 'Cante as notas: '+pc.map(function(p){return GC.classeNome(p,{solfejo:true,bemol:bemol}).toLowerCase()}).join(', ')+'.'}
+  function onde(c,r){return 'casa '+r+' da corda '+NOMEC_PT[c]}
+  TONS.forEach(function(T,k){
+    var c=T[2][0],r=T[2][1],n=escMaior(c,r);
+    EX.push({id:'escala-'+T[0].toLowerCase()+'-maior',nivel:4,grupo:'Escalas maiores',bemol:T[4],t:'Escala de '+T[1]+' maior',
+      obj:k===0?'Sua primeira escala, em um desenho só: começa na casa 3 da corda A. Os mesmos dedos, agora fazendo música.':
+        'O mesmo desenho de Dó maior, agora com a tônica na '+onde(c,r)+'. O desenho não muda: só a casa onde a mão fica.',bpm:60,sub:1,notas:n,
+      foco:['Mão na posição da casa '+(r-1)+': indicador na '+(r-1)+', mínimo na '+(r+2)+'.',cante(n,T[4])],
+      erros:k===0?['Usar o anelar na casa 5: aqui é o mínimo.']:['Mudar o desenho em vez de mudar a casa.','Usar o anelar onde o desenho pede o mínimo.']});
+  });
+  TONS.forEach(function(T,k){
+    var c=T[3][0],r=T[3][1],n=escMenor(c,r);
+    EX.push({id:'escala-'+T[0].toLowerCase()+'-menor',nivel:4,grupo:'Escalas menores',bemol:T[5],t:'Escala de '+T[1]+' menor',
+      obj:r===0?'Mi menor, o tom mais usado no metal: a tônica é a corda E solta. As cordas soltas entram no lugar do indicador.':
+        k===0?'A escala menor natural: um dedo por casa, indicador na tônica (casa 3 da corda A). Compare com Dó maior: mesmas cordas, clima bem mais escuro.':
+        'O mesmo desenho da escala menor, com a tônica na '+onde(c,r)+'. Indicador na tônica, um dedo por casa.',bpm:60,sub:1,notas:n,
+      foco:[r===0?'Mão na posição da casa 1: médio na 2, anelar na 3.':'Mão na posição da casa '+r+': indicador na '+r+', mínimo na '+(r+3)+'.',cante(n,T[5])],
+      erros:r===0?['Deixar as cordas soltas soando por cima da próxima nota.']:['Esticar o indicador para trás: aqui ninguém sai da posição.','Esquecer o dedo 2 parado: ele não toca, mas fica perto da corda.']});
+  });
+
+  /* Levadas: progressões conhecidas com linhas originais da GrooveClass (não são transcrições das gravações) */
+  EX.push(
+    {id:'levada-c-g-am-f',nivel:4,grupo:'Levadas',t:'Primeira levada: tônicas em colcheias',obj:'C, G, Am, F: quatro acordes que estão em centenas de músicas. Você toca só a tônica de cada um, oito colcheias por acorde.',bpm:72,sub:2,
+     notas:cat(rep(8,[1,3,2]),rep(8,[0,3,2]),rep(8,[0,5,4]),rep(8,[0,1,1])),
+     cifras:{0:'C',8:'G',16:'Am',24:'F'},
+     foco:['Solte um pouco a pressão no fim de cada acorde: a nota para de soar exatamente na troca.','Para o F, a mão desliza uma casa para trás.'],
+     erros:['Atrasar a troca de acorde. Prepare o dedo na última colcheia.']},
+    {id:'levada-balada-estadio',nivel:4,grupo:'Levadas',t:'Balada de estádio: G, D, Am',obj:'Os acordes de Knockin’ On Heaven’s Door (Bob Dylan, famosa com o Guns N’ Roses): G, D, Am e G, D, C. Linha nossa: tônica em colcheias e, nos acordes longos, a quinta no fim para preparar a troca.',bpm:64,sub:2,
+     notas:cat(rep(4,[0,3,2]),rep(4,[1,5,4]),rep(6,[0,5,4]),rep(2,[2,2,1]),rep(4,[0,3,2]),rep(4,[1,5,4]),rep(6,[1,3,2]),rep(2,[2,5,4])),
+     cifras:{0:'G',4:'D',8:'Am',16:'G',20:'D',24:'C'},
+     foco:['G e D duram só meio compasso: troque rápido, sem parar a mão direita.','A quinta (casa 2 da corda D no Am, casa 5 da corda D no C) prepara o próximo acorde.'],
+     erros:['Esticar o Am e atrasar a volta para o G.','Tocar forte demais: balada pede notas cheias e macias.']},
+    {id:'levada-pulso-arena',nivel:4,grupo:'Levadas',t:'Pulso de arena: D, A, Bm, G',obj:'Os acordes de With or Without You (U2): D, A, Bm, G, um compasso cada. Linha nossa: seis colcheias na tônica e duas na quinta, sempre no mesmo pulso.',bpm:80,sub:2,
+     notas:cat(rep(6,[1,5,4]),rep(2,[0,5,4]),rep(6,[0,5,4]),rep(2,[0,0,0]),rep(6,[1,2,1]),rep(2,[0,2,1]),rep(6,[0,3,2]),rep(2,[1,5,4])),
+     cifras:{0:'D',8:'A',16:'Bm',24:'G'},
+     foco:['O segredo é a constância: todas as colcheias com o mesmo volume.','A quinta fica na corda vizinha, na mesma casa ou perto: a mão quase não se move.'],
+     erros:['Acelerar quando a música "cresce" na cabeça.','Deixar a corda E solta soando por baixo do Bm.']},
+    {id:'levada-balada-sombria',nivel:4,grupo:'Levadas',t:'Balada sombria: Bm, A, E',obj:'Os acordes de Wicked Game (Chris Isaak), que o HIM levou para o metal: Bm, A e E, com o E durando dois compassos. Linha nossa em semínimas: tônica, quinta e uma caminhada de volta para o Bm.',bpm:60,sub:1,
+     notas:cat([[1,2,1],[1,2,1],[0,2,1],[1,2,1]],[[0,5,4],[0,5,4],[0,0,0],[0,5,4]],[[0,0,0],[0,0,0],[1,2,1],[0,0,0]],[[0,0,0],[0,0,0],[0,2,1],[0,5,4]]),
+     cifras:{0:'Bm',4:'A',8:'E'},
+     foco:['Deixe cada nota soar o tempo inteiro: o clima vem das notas longas.','No fim, F♯ e A caminham até o B do começo.'],
+     erros:['Abafar a corda E solta cedo demais.','Correr: balada lenta é onde o tempo mais aparece.']}
+  );
+
   var st={i:0,tocando:false,passo:-1};
-  var feitos={};try{feitos=JSON.parse(localStorage.getItem('gc-ex-feitos')||'{}')}catch(e){}
-  function salvar(){try{localStorage.setItem('gc-ex-feitos',JSON.stringify(feitos))}catch(e){}}
-  function nomeNota(c,casa){return GC.midiNome(CORDAS[c]+casa,{semOitava:true})}
+  var feitos={};
+  try{
+    var v2=localStorage.getItem('gc-ex-feitos-v2');
+    if(v2)feitos=JSON.parse(v2)||{};
+    else{ // versão anterior guardava por posição na lista de 11 exercícios
+      var velho=JSON.parse(localStorage.getItem('gc-ex-feitos')||'{}')||{},
+          IDS_V1=['md-solta','md-cordas','md-troca','me-casa','dedos-1234','dedos-1234-volta','escada-1234',null,null,'escala-c-maior','levada-c-g-am-f'];
+      Object.keys(velho).forEach(function(k){if(velho[k]&&IDS_V1[k])feitos[IDS_V1[k]]=true});
+    }
+  }catch(e){feitos={}}
+  function salvar(){try{localStorage.setItem('gc-ex-feitos-v2',JSON.stringify(feitos))}catch(e){}}
+  function feito(i){return !!feitos[EX[i].id]}
+  function nomeNota(c,casa){return GC.midiNome(CORDAS[c]+casa,{semOitava:true,bemol:!!EX[st.i].bemol})}
   function mdDe(k){return k%2===0?'i':'m'}
 
-  /* ---------- lista ---------- */
+  /* ---------- lista: níveis recolhíveis; abre o nível do exercício atual ---------- */
+  var aberto={};
   function renderLista(){
-    var h='',et='';
-    EX.forEach(function(e,i){
-      if(e.etapa!==et){et=e.etapa;h+='<li class="gc-label etapa">'+et+'</li>'}
-      h+='<li><button type="button" data-i="'+i+'" aria-current="'+(i===st.i)+'"><b>'+(i+1)+'</b><span>'+e.t+'<small>'+e.bpm+' bpm · '+(e.sub===2?'colcheias':'semínimas')+'</small></span><i class="feito'+(feitos[i]?' sim':'')+'" aria-label="'+(feitos[i]?'concluído':'não concluído')+'">'+(feitos[i]?'<svg class="gc-i"><use href="#gc-check"/></svg>':'')+'</i></button></li>'});
+    var h='';
+    Object.keys(NIVEIS).forEach(function(nv){
+      nv=+nv;var idx=[];EX.forEach(function(e,i){if(e.nivel===nv)idx.push(i)});
+      var nf=idx.filter(feito).length,ab=!!aberto[nv];
+      h+='<li><button type="button" class="nv" data-n="'+nv+'" aria-expanded="'+ab+'"><span><strong class="nv-t">'+NIVEIS[nv].t+'</strong>'+NIVEIS[nv].d+'<small>'+idx.length+' exercícios · '+nf+' concluído'+(nf===1?'':'s')+'</small></span><i class="nv-mais" aria-hidden="true">'+(ab?'−':'+')+'</i></button></li>';
+      if(!ab)return;
+      var gr='';
+      idx.forEach(function(i){var e=EX[i],f=feito(i);
+        if(e.grupo&&e.grupo!==gr){gr=e.grupo;h+='<li class="gc-label grupo">'+gr+'</li>'}
+        h+='<li><button type="button" data-i="'+i+'" aria-current="'+(i===st.i)+'"><b>'+(i+1)+'</b><span>'+e.t+'<small>'+e.bpm+' bpm · '+(e.sub===2?'colcheias':'semínimas')+'</small></span><i class="feito'+(f?' sim':'')+'" aria-label="'+(f?'concluído':'não concluído')+'">'+(f?'<svg class="gc-i"><use href="#gc-check"/></svg>':'')+'</i></button></li>'});
+    });
     $('lista').innerHTML=h;
   }
-  $('lista').onclick=function(e){var b=e.target.closest('button');if(!b)return;abrir(+b.dataset.i)};
+  $('lista').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.n){var n=+b.dataset.n;aberto[n]=!aberto[n];renderLista();var nb=document.querySelector('#lista button[data-n="'+n+'"]');if(nb)nb.focus();return}
+    abrir(+b.dataset.i)};
 
   /* ---------- braço ---------- */
   var G={x0:70,y0:118,trastes:9,W:1000};
@@ -309,13 +426,14 @@
   function posDe(n){return n[2]>0?n[1]-n[2]+1:null}
   function renderBraco(){
     var e=EX[st.i],n=e.notas,atual=st.passo>=0?n[st.passo]:null,H=G.y0+esp*3+84,s='';
+    G.trastes=Math.max(9,Math.max.apply(null,n.map(function(x){return x[1]})));
     // posição da mão: a do passo atual, ou a primeira com dedo
     var pos=atual&&posDe(atual)||posDe(n.filter(function(x){return x[2]>0})[0]||[0,0,0]);
     s+='<rect class="madeira" x="'+G.x0+'" y="'+(G.y0-18)+'" width="'+(G.W-G.x0-20)+'" height="'+(esp*3+36)+'"/>';
     if(pos){s+='<rect class="pos" x="'+fretX(pos-1)+'" y="'+(G.y0-18)+'" width="'+(fretX(pos+3)-fretX(pos-1))+'" height="'+(esp*3+36)+'"/>';
 }
     var mid=G.y0+esp*1.5;
-    [3,5,7,9].forEach(function(f){s+='<circle class="marca" cx="'+noteX(f)+'" cy="'+mid+'" r="7"/>'});
+    [3,5,7,9,12].filter(function(f){return f<=G.trastes}).forEach(function(f){s+='<circle class="marca" cx="'+noteX(f)+'" cy="'+mid+'" r="7"/>'});
     s+='<rect class="pestana" x="'+(G.x0-6)+'" y="'+(G.y0-18)+'" width="8" height="'+(esp*3+36)+'"/>';
     for(var f=1;f<=G.trastes;f++){var x=fretX(f);s+='<line class="traste" x1="'+x+'" y1="'+(G.y0-18)+'" x2="'+x+'" y2="'+(G.y0+esp*3+18)+'"/>';s+='<text class="num" x="'+noteX(f)+'" y="'+(H-8)+'" text-anchor="middle">'+f+'</text>'}
     // polegar: atrás do braço, mais ou menos embaixo do dedo médio
@@ -413,7 +531,7 @@
   function renderTira(){
     var e=EX[st.i];
     $('tira').innerHTML='<div class="cab" aria-hidden="true"><em>corda</em><b>casa</b><u>dedo</u><em>mão dir.</em></div>'+e.notas.map(function(x,k){var tempo1=(k%(4*e.sub))===0;
-      var cif=e.cifras&&k%8===0?e.cifras[k/8]:'';
+      var cif=e.cifras&&e.cifras[k]||'';
       return '<div class="'+(tempo1?'tempo1':'')+(k===st.passo?' on':'')+'" data-k="'+k+'"><em>'+(cif||NOMEC[x[0]])+'</em><b>'+x[1]+'</b><u>'+(x[2]||'0')+'</u><em>'+mdDe(k)+'</em></div>'}).join('');
   }
   function renderAgora(){
@@ -430,28 +548,51 @@
 
   function abrir(i){
     parar();st.i=i;st.passo=-1;var e=EX[i];
-    $('exN').textContent='Exercício '+(i+1)+' de '+EX.length+' · '+e.etapa;
+    if(!aberto[e.nivel]){aberto={};aberto[e.nivel]=true}
+    $('exN').textContent='Exercício '+(i+1)+' de '+EX.length+' · '+NIVEIS[e.nivel].t+(e.grupo?' · '+e.grupo:'');
     $('exT').textContent=e.t;$('exObj').textContent=e.obj;
     $('exMeta').innerHTML='<span class="gc-chip"><svg class="gc-i"><use href="#gc-metronomo"/></svg>'+e.bpm+' bpm para começar</span><span class="gc-chip">'+(e.sub===2?'Colcheias: 2 notas por clique':'Semínimas: 1 nota por clique')+'</span><span class="gc-chip">'+e.notas.length+' notas</span>';
     $('bpm').value=e.bpm;$('bpmV').textContent=e.bpm;
     $('foco').innerHTML=e.foco.map(function(t){return '<li>'+t+'</li>'}).join('');
     $('erros').innerHTML=e.erros.map(function(t){return '<li>'+t+'</li>'}).join('');
     $('ant').disabled=i===0;$('prox').disabled=i===EX.length-1;
-    $('ok').querySelector('span').textContent=feitos[i]?'Concluído':'Saiu limpo 3 vezes';
+    $('ok').querySelector('span').textContent=feito(i)?'Concluído':'Saiu limpo 3 vezes';
     renderLista();renderTira();renderMaos();renderAgora();
     // exercícios só de mão direita abrem direto nessa aba
     mostrarAba(e.notas.every(function(x){return x[2]===0})?'MD':pref,false);
-    try{history.replaceState(null,'','#ex-'+(i+1))}catch(err){}
+    try{history.replaceState(null,'','#'+e.id)}catch(err){}
   }
   $('ant').onclick=function(){if(st.i>0)abrir(st.i-1)};
   $('prox').onclick=function(){if(st.i<EX.length-1)abrir(st.i+1)};
-  $('ok').onclick=function(){feitos[st.i]=!feitos[st.i];if(!feitos[st.i])delete feitos[st.i];salvar();abrir(st.i);if(feitos[st.i]&&st.i<EX.length-1)setTimeout(function(){abrir(st.i+1)},350)};
+  $('ok').onclick=function(){var id=EX[st.i].id;if(feitos[id])delete feitos[id];else feitos[id]=true;salvar();abrir(st.i);if(feitos[id]&&st.i<EX.length-1)setTimeout(function(){abrir(st.i+1)},350)};
   $('bpm').oninput=function(){$('bpmV').textContent=this.value};
 
   /* ---------- áudio: metrônomo + baixo, agendados no relógio do áudio ---------- */
   var ctx=null,master=null,timer=null,prox=0,idx=0,visuais=[];
   function audio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.9;master.connect(ctx.destination)}return ctx.resume().then(function(){return GC.prepararSons(ctx)})}
   function clique(t,forte){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=forte?1800:1200;g.gain.setValueAtTime(forte?0.5:0.28,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.06)}
+  /* bateria sintetizada (Web Audio, sem amostras): 16 semicolcheias por compasso */
+  var LEVADAS={
+    rock:  {k:'x.......x.x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.'},
+    metal: {k:'xxxxxxxxxxxxxxxx',s:'....x.......x...',h:'x...x...x...x...'},
+    balada:{k:'x.........x.....',s:'........x.......',h:'x.x.x.x.x.x.x.x.'}
+  };
+  var ruido=null;
+  function bufRuido(){if(!ruido){ruido=ctx.createBuffer(1,ctx.sampleRate*0.3,ctx.sampleRate);var d=ruido.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}return ruido}
+  function bumbo(t){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+0.12);
+    g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.3)}
+  function chiado(t,freq,vol,dur){var n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=bufRuido();f.type='highpass';f.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+dur+0.01)}
+  function caixa(t){chiado(t,1200,0.45,0.16);var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=190;
+    g.gain.setValueAtTime(0.35,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.08);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.1)}
+  function prato(t,forte){chiado(t,7000,forte?0.22:0.14,0.05)}
+  // um tempo de bateria: as 4 semicolcheias do tempo tb (0 a 3) do compasso
+  function bateria(t,tb,beat,lv){for(var q=0;q<4;q++){var p=tb*4+q,tq=t+q*beat/4;
+    if(lv.k[p]==='x')bumbo(tq);if(lv.s[p]==='x')caixa(tq);if(lv.h[p]==='x')prato(tq,q===0)}}
+  var ritmo='clique';try{ritmo=localStorage.getItem('gc-ex-ritmo')||'clique'}catch(e){}
+  if(!LEVADAS[ritmo])ritmo='clique';$('ritmo').value=ritmo;
+  $('ritmo').onchange=function(){ritmo=this.value;try{localStorage.setItem('gc-ex-ritmo',ritmo)}catch(e){}};
+  function marcar(t,tb,beat){if(ritmo!=='clique'&&LEVADAS[ritmo])bateria(t,tb,beat,LEVADAS[ritmo]);else clique(t,tb===0)}
   function agendarVisual(t,fn){var ms=(t-ctx.currentTime)*1000;visuais.push(setTimeout(fn,Math.max(0,ms)))}
   // linha do tempo: 4 cliques de contagem e depois as notas
   function tocar(){
@@ -467,7 +608,7 @@
       if(k<0){ // contagem: só cliques nos tempos
         if((k+4*e.sub)%e.sub===0){var num=(k+4*e.sub)/e.sub+1;clique(t,num===1);agendarVisual(t,function(n){return function(){$('cont').textContent=n}}(num))}
       }else{
-        if(k%e.sub===0)clique(t,(k/e.sub)%4===0);
+        if(k%e.sub===0)marcar(t,(k/e.sub)%4,beat);
         var x=e.notas[k];
         if($('somBaixo').checked)GC.tocarNota(ctx,master,GC.midiParaFreq(CORDAS[x[0]]+x[1]),t,passoDur*0.92,0.75);
         agendarVisual(t,function(kk){return function(){$('cont').textContent='';st.passo=kk;renderMaos();renderAgora()}}(k));
@@ -487,7 +628,9 @@
   $('tira').onclick=function(ev){var d=ev.target.closest('[data-k]');if(!d||st.tocando)return;st.passo=+d.dataset.k;renderMaos();renderAgora();
     var x=EX[st.i].notas[st.passo];audio().then(function(){GC.tocarNota(ctx,master,GC.midiParaFreq(CORDAS[x[0]]+x[1]),ctx.currentTime+0.02,1.2,0.8)})};
 
-  var m=/^#ex-(\d+)$/.exec(location.hash);abrir(m?Math.min(EX.length,Math.max(1,+m[1]))-1:0);
+  var h=location.hash.slice(1),hi=-1,hv=/^ex-(\d+)$/.exec(h);EX.forEach(function(e,i){if(e.id===h)hi=i});
+  if(hi<0&&hv)hi=Math.min(EX.length,Math.max(1,+hv[1]))-1; // links antigos, por número
+  abrir(hi>=0?hi:0);
   window.__gcEx={st:st,EX:EX,abrir:abrir};
 })();
 </script>
