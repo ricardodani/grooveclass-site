@@ -69,7 +69,7 @@
   .braco .polegar{fill:none;stroke:var(--gc-text-2);stroke-width:2;stroke-dasharray:5 4}
   .braco .poltx{fill:var(--gc-text-2);font:600 13px var(--gc-font-body)}
   .braco .nt circle{stroke:#16130F;stroke-width:1.5}
-  .braco .nt text{font:800 15px var(--gc-font-body);font-stretch:75%;fill:#16130F;pointer-events:none}
+  .braco .nt text{font:800 15px var(--gc-font-body);font-stretch:75%;fill:#16130F;pointer-events:none;letter-spacing:-.02em}
   .braco .nt.longe{opacity:.38}
   .braco .nt.solta circle{fill:none;stroke:#F1E8D4;stroke-width:3}
   .braco .nt.solta text{fill:#F1E8D4}
@@ -188,8 +188,8 @@
         <span><i style="background:var(--d2)">2</i>Médio</span>
         <span><i style="background:var(--d3)">3</i>Anelar</span>
         <span><i style="background:var(--d4)">4</i>Mínimo</span>
-        <span><i style="background:transparent;border:2.5px solid var(--gc-text);color:var(--gc-text)">0</i>Corda solta</span>
-        <span>Cada dedo fica em cima da sua casa; o que está apertando desce até a corda.</span>
+        <span><i style="background:transparent;border:2.5px solid var(--gc-text);color:var(--gc-text)"></i>Corda solta</span>
+        <span>O círculo mostra a nota; a cor mostra o dedo. Cada dedo fica em cima da sua casa; o que está apertando desce até a corda.</span>
       </div>
       </div>
       <div class="mao-painel" id="painelMD" role="tabpanel" aria-labelledby="abaMD" hidden>
@@ -446,7 +446,7 @@
       var eAgora=atual&&atual[0]===x[0]&&atual[1]===x[1];if(eAgora)x=atual;
       var longe=pa&&!eAgora&&x[2]>0&&posDe(x)!==pa;
       var cls='nt'+(x[2]===0?' solta':'')+(eAgora?' agora':'')+(longe?' longe':'');
-      s+='<g class="'+cls+'"><circle cx="'+noteX(x[1])+'" cy="'+y(x[0])+'" r="'+(eAgora?19:15)+'" fill="'+(x[2]?'var(--d'+x[2]+')':'none')+'"/><text x="'+noteX(x[1])+'" y="'+(y(x[0])+5)+'" text-anchor="middle">'+(longe?'':(x[2]||'0'))+'</text></g>'});
+      s+='<g class="'+cls+'"><circle cx="'+noteX(x[1])+'" cy="'+y(x[0])+'" r="'+(eAgora?19:15)+'" fill="'+(x[2]?'var(--d'+x[2]+')':'none')+'"/><text x="'+noteX(x[1])+'" y="'+(y(x[0])+5)+'" text-anchor="middle">'+nomeNota(x[0],x[1])+'</text></g>'});
     // dedos da mão esquerda: vêm do lado da corda G e pousam na casa de cada um
     if(pos){
       var aperta=atual&&atual[2]>0?atual[2]:0;
