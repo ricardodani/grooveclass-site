@@ -96,6 +96,11 @@
   .braco .apoio{fill:none;stroke:#F1E8D4;stroke-width:2.5;stroke-dasharray:4 3}
   .legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.88rem;color:var(--gc-text-2)}
   .legenda span{display:inline-flex;gap:7px;align-items:center}
+  .notas-pt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+  .notas-pt div{display:flex;align-items:baseline;gap:5px;padding:4px 10px;border:1.5px solid var(--gc-rule-soft)}
+  .notas-pt dt{font:900 1.1rem/1 var(--gc-font-display)}
+  .notas-pt dd{margin:0;font-size:.88rem;color:var(--gc-text-2)}
+  .notas-acid{margin:6px 0 0;font-size:.82rem;color:var(--gc-text-2)}
   .legenda i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:800 12px/1 var(--gc-font-body);font-style:normal;color:#16130F;border:1.5px solid #16130F}
 
   /* agora: as duas mãos */
@@ -191,6 +196,10 @@
         <span><i style="background:transparent;border:2.5px solid var(--gc-text);color:var(--gc-text)"></i>Corda solta</span>
         <span>O círculo mostra a nota; a cor mostra o dedo. Cada dedo fica em cima da sua casa; o que está apertando desce até a corda.</span>
       </div>
+      <dl class="notas-pt" aria-label="Nomes das notas: cifra e português">
+        <div><dt>C</dt><dd>Dó</dd></div><div><dt>D</dt><dd>Ré</dd></div><div><dt>E</dt><dd>Mi</dd></div><div><dt>F</dt><dd>Fá</dd></div><div><dt>G</dt><dd>Sol</dd></div><div><dt>A</dt><dd>Lá</dd></div><div><dt>B</dt><dd>Si</dd></div>
+      </dl>
+      <p class="notas-acid">♯ sustenido: meia casa acima (F♯ = fá sustenido) · ♭ bemol: meia casa abaixo (B♭ = si bemol)</p>
       </div>
       <div class="mao-painel" id="painelMD" role="tabpanel" aria-labelledby="abaMD" hidden>
       <div class="braco-wrap" id="mdWrap"><svg class="braco" id="bracoMD" role="img"></svg></div>
@@ -537,7 +546,8 @@
   function renderAgora(){
     var e=EX[st.i],x=st.passo>=0?e.notas[st.passo]:e.notas[0],k=Math.max(0,st.passo);
     $('aNota').textContent=nomeNota(x[0],x[1]);
-    $('aOnde').textContent='Corda '+NOMEC[x[0]]+(x[1]?', casa '+x[1]:', solta');
+    var pt=GC.midiNome(CORDAS[x[0]]+x[1],{semOitava:true,solfejo:true,bemol:!!e.bemol});
+    $('aOnde').textContent=pt+' · corda '+NOMEC[x[0]]+(x[1]?', casa '+x[1]:', solta');
     $('aDedo').textContent=x[2]?String(x[2]):'0';$('aDedoN').textContent=DEDO[x[2]];
     $('aDedo').style.color=x[2]?'var(--d'+x[2]+')':'';
     var md=mdDe(k);$('mdI').classList.toggle('on',md==='i');$('mdM').classList.toggle('on',md==='m');
